@@ -102,6 +102,7 @@ pipeline {
                             -e SONAR_HOST_URL="$SONAR_HOST_URL" \
                             -e SONAR_TOKEN="$SONAR_AUTH_TOKEN" \
                             sonarsource/sonar-scanner-cli:latest \
+                            -Dsonar.working.directory=.scannerwork \
                             -Dsonar.python.xunit.reportPaths=tmp/unit-tests.xml,tmp/functional-tests.xml
                     '''
                 }

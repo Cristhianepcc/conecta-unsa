@@ -38,3 +38,4 @@ tmp/
 
 # Archivos subidos por usuarios (logos/banners) — persisten en volumen, no en git
 media/
+.scannerwork/

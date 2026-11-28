@@ -1,8 +1,6 @@
 [run]
 branch = True
-source =
-    apps
-    conecta_unsa
+source = .
 relative_files = True
 
 [report]
@@ -11,3 +9,7 @@ omit =
     */tests.py
     */test_*.py
     functional_tests/*
+    manage.py
+    htmlcov/*
+    staticfiles/*
+    .venv/*
