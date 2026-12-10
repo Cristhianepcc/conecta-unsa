@@ -1,31 +1,27 @@
-import { backend, cerrarSesion, cuentaActual } from "./api.js";
-import { credencialPublica, google, inicio, login, perfil } from "./paginas.js";
-import { dashboardEmpresa, editorConvocatoria, perfilEmpresa, registroEmpresa } from "./empresa.js";
+import { api, cerrarSesion, cuentaActual } from "./api.js";
+import { credencialPropia, credencialPublica, google, inicio, login, perfil, perfilDni, ubicacion } from "./paginas.js";
+import { dashboardEmpresa, editorConvocatoria, formConvocatoria, perfilEmpresa, registroEmpresa, registroExito } from "./empresa.js";
 import { detalle, feed, listaConvocatorias } from "./ofertas.js";
-import { bandeja, notificaciones, revisar } from "./gestion.js";
-import { aviso, bloque, el, enlace } from "./ui.js";
+import { avisoVista, notificaciones } from "./avisos.js";
+import { bandeja, revisar } from "./gestion.js";
+import { aviso, registrarError } from "./ui.js";
+import { html, texto } from "./marcado.js";
+import { v_partials_sidebar_por_rol } from "./componentes-vista.js";
+import {
+  v_base_footer, v_base_header, v_dashboard_base_content,
+  v_usuarios_credencial_publica_footer, v_usuarios_credencial_publica_header,
+} from "./layouts-vista.js";
 
-const contenido = document.querySelector("#contenido");
-const navegacion = document.querySelector("#navegacion");
-document.querySelector("#logo").src = backend("/static/img/LOGO_UNSA.png");
-document.documentElement.style.setProperty("--hero", 'url("' + backend("/static/img/landing-pabello.jpg") + '")');
-document.querySelector("#enlaces").append(
-  enlace("Cómo funciona", backend("/como-funciona/")),
-  enlace("Privacidad", backend("/privacidad/")),
-  enlace("Términos", backend("/terminos/")),
-);
-document.querySelector(".salto").addEventListener("click", (evento) => {
-  evento.preventDefault();
-  contenido.focus();
-});
-
+const raiz = document.querySelector("#aplicacion");
 const rutas = [
   [/^$/, null, inicio],
   [/^login$/, null, login],
   [/^google$/, null, google],
   [/^registro$/, null, registroEmpresa],
+  [/^registro\/exito$/, null, registroExito],
   [/^credenciales-publicas\/([\w-]+)$/, null, credencialPublica],
   [/^perfil$/, "egresado", perfil],
+  [/^credencial$/, "egresado", credencialPropia],
   [/^feed$/, "egresado", feed],
   [/^(guardadas|historial)$/, "egresado", listaConvocatorias],
   [/^empresa$/, "reclutador", dashboardEmpresa],
@@ -36,85 +32,193 @@ const rutas = [
   [/^moderacion$/, "admin", bandeja],
   [/^moderacion\/([1-9]\d*)$/, "admin", revisar],
 ];
-const porRol = {
-  egresado: [["Mi perfil", "#/perfil"], ["Convocatorias", "#/feed"], ["Guardadas", "#/guardadas"], ["Historial", "#/historial"]],
-  reclutador: [["Dashboard", "#/empresa"], ["Perfil de empresa", "#/empresa/perfil"]],
-  admin: [["Moderación", "#/moderacion"], ["Django Admin", backend("/admin/")]],
-};
-let paginaActiva = 0;
-let mensajeSesion = "";
+
+const roles = { egresado: "Egresado", reclutador: "Reclutador", admin: "Administración" };
+let secuencia = 0;
+let acciones = {};
+let mensajeSiguiente = "";
+
+function contexto(cuenta, ruta, campana) {
+  const role = roles[cuenta?.rol] ?? "";
+  return {
+    destino: ubicacion(cuenta), ruta_filtros: "#/" + ruta,
+    vn: ruta === "" ? "core:home" : "",
+    user: { is_authenticated: Boolean(cuenta) },
+    request: { user: { perfil: { rol: cuenta?.rol }, get_full_name: role }, GET: {} },
+    ...campana,
+  };
+}
+
+function pintar(vista, cuenta, ruta, campana, privada, mensaje) {
+  const layout = vista.layout ?? (privada ? "dashboard" : "publico");
+  raiz.dataset.layout = layout;
+  const avisoRuta = mensaje ? aviso(mensaje) : "";
+  const datos = { ...contexto(cuenta, ruta, campana), ...vista.datos, seccion: vista.seccion,
+    html_mensaje: html(avisoRuta) };
+  const contenido = (layout === "libre" ? "" : avisoRuta) + vista.pintar(datos);
+  document.title = vista.titulo + (vista.titulo.startsWith("CONECTA UNSA") ? "" : " — CONECTA UNSA");
+  if (layout === "dashboard") {
+    raiz.innerHTML = v_dashboard_base_content({
+      ...datos,
+      html_dashboard_title: vista.titulo, html_user_role: vista.rol ?? roles[cuenta?.rol],
+      html_sidebar_items: html(v_partials_sidebar_por_rol(datos)),
+      html_sidebar_promo: "Comprometidos con tu desarrollo profesional.",
+      html_topbar_actions: html(vista.topbar?.(datos) ?? ""),
+      html_dashboard_content: html(contenido),
+    });
+  } else if (layout === "libre") {
+    raiz.innerHTML = '<div id="contenido" tabindex="-1">' + contenido + "</div>";
+  } else if (layout === "constancia") {
+    raiz.innerHTML = v_usuarios_credencial_publica_header(datos) +
+      '<main id="contenido" tabindex="-1" class="flex-1">' + contenido +
+      "</main>" + v_usuarios_credencial_publica_footer(datos);
+  } else {
+    raiz.innerHTML = v_base_header(datos) + '<main id="contenido" tabindex="-1" class="flex-1">' +
+      contenido + "</main>" + v_base_footer(datos);
+  }
+  requestAnimationFrame(() => window.lucide?.createIcons());
+}
+
+function avisoVistaSimple(titulo, mensaje, enlace = "") {
+  return { titulo, pintar: () => '<section class="shell py-10"><h1 class="mb-4 text-2xl font-bold">' +
+    texto(titulo) + "</h1>" + aviso(mensaje, true) + enlace + "</section>" };
+}
 
 function irALogin(mensaje) {
-  mensajeSesion = mensaje;
+  mensajeSiguiente = mensaje;
   if (location.hash === "#/login") void renderizar();
   else location.hash = "/login";
 }
 
-function actualizarNavegacion(cuenta) {
-  const rol = cuenta?.rol;
-  navegacion.replaceChildren(
-    enlace("Inicio", "#/"), enlace("Convocatorias", rol === "egresado" ? "#/feed" : "#/"),
-    enlace("Empresas", rol === "reclutador" ? "#/empresa" : "#/registro"),
-    enlace("Cómo funciona", backend("/como-funciona/")),
-    cuenta ? el("button", { type: "button", class: "boton", onclick: async (evento) => {
-      evento.currentTarget.disabled = true;
-      try {
-        await cerrarSesion();
-        irALogin("Sesión cerrada.");
-      } catch {
-        irALogin("Sesión descartada en esta pantalla. Vuelve a conectarte para confirmar el cierre en el servidor.");
-      }
-    } }, "Cerrar sesión") : enlace("Iniciar sesión", "#/login", "boton"),
-  );
+async function campanaDe(cuenta) {
+  if (!cuenta) return {};
+  try {
+    const [buzon, institucional] = await Promise.all([
+      api("notificaciones/"), cuenta.rol === "egresado" ? api("notificaciones/?canal=institucionales") : null,
+    ]);
+    return {
+      notificaciones_no_leidas: buzon.sin_leer, notificaciones_recientes: buzon.items.slice(0, 5).map(avisoVista),
+      mensajes_no_leidos: institucional?.sin_leer,
+    };
+  } catch {
+    return {};
+  }
 }
 
-function mostrar(nodos, cuenta, privada, ruta) {
-  const mensaje = mensajeSesion && ruta === "login" ? aviso(mensajeSesion) : null;
-  if (mensaje) mensajeSesion = "";
-  if (!privada || !cuenta) {
-    contenido.replaceChildren(...[mensaje, ...[nodos].flat()].filter(Boolean));
+async function renderizar(mensaje) {
+  const actual = ++secuencia;
+  const [rutaBruta, parametros] = location.hash.replace(/^#\/?/, "").split("?", 2);
+  const ruta = rutaBruta.replace(/\/+$/, "");
+  const query = new URLSearchParams(parametros);
+  const cuenta = cuentaActual();
+  const textoSesion = ruta === "login" ? mensajeSiguiente : "";
+  if (textoSesion) mensajeSiguiente = "";
+  if (ruta === "salir") {
+    try {
+      await cerrarSesion();
+      irALogin("Sesión cerrada.");
+    } catch {
+      irALogin("Sesión descartada en esta pestaña. El servidor no confirmó el cierre.");
+    }
     return;
   }
-  const enlaces = [...(porRol[cuenta.rol] ?? []), ["Notificaciones", "#/notificaciones"], ["Comunicados", "#/comunicados"]];
-  const menu = el("nav", { class: "lateral", "aria-label": "Área de trabajo" }, enlaces.map(([texto, destino]) =>
-    el("a", { href: destino, "aria-current": destino === "#/" + ruta ? "page" : null }, texto)));
-  contenido.replaceChildren(bloque("div", "ancho workspace", menu, bloque("section", "area", nodos)));
-}
-
-async function renderizar() {
-  const nro = ++paginaActiva;
-  const ruta = location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
-  const cuenta = cuentaActual();
-  actualizarNavegacion(cuenta);
   const encontrada = rutas.find(([patron]) => patron.test(ruta));
+  acciones = {};
+  raiz.removeAttribute("aria-busy");
+  raiz.inert = false;
   if (!encontrada) {
-    contenido.removeAttribute("aria-busy");
-    mostrar(bloque("section", "ancho seccion", aviso("Pantalla no encontrada.", true), enlace("Volver al inicio", "#/")), cuenta, false, ruta);
+    pintar(avisoVistaSimple("Pantalla no encontrada", "La dirección no corresponde a una pantalla.",
+      '<a class="text-granate-700 underline" href="#/">Volver al inicio</a>'), cuenta, ruta, {}, false);
     return;
   }
   const [patron, rol, pagina] = encontrada;
   if (rol && (!cuenta || (rol !== "sesion" && cuenta.rol !== rol))) {
-    contenido.removeAttribute("aria-busy");
-    mostrar(bloque("section", "ancho seccion", aviso("Esta pantalla requiere los permisos de su área.", true),
-      enlace(cuenta ? "Volver al inicio" : "Iniciar sesión", cuenta ? "#/" : "#/login", "boton")), cuenta, false, ruta);
+    pintar(avisoVistaSimple("Acceso requerido", "Esta pantalla requiere los permisos de su área.",
+      '<a class="text-granate-700 underline" href="#/login">Iniciar sesión</a>'), cuenta, ruta, {}, false);
     return;
   }
-  contenido.setAttribute("aria-busy", "true");
-  contenido.replaceChildren(bloque("div", "ancho seccion", aviso("Cargando…")));
+  raiz.setAttribute("aria-busy", "true");
+  raiz.inert = true;
+  if (!raiz.firstElementChild) raiz.innerHTML = '<main id="contenido" class="shell py-12" tabindex="-1">' + aviso("Cargando…") + "</main>";
   try {
-    const vista = await pagina({ cuenta, ruta, id: ruta.match(patron)[1], refrescar: renderizar });
-    if (nro === paginaActiva) mostrar(vista, cuenta, !!rol, ruta);
+    const refrescar = (texto) => actual === secuencia ? renderizar(texto) : undefined;
+    const [vista, campana] = await Promise.all([
+      pagina({ cuenta, ruta, query, id: ruta.match(patron)[1], refrescar }),
+      campanaDe(cuenta),
+    ]);
+    if (actual !== secuencia) return;
+    acciones = { ...vista.acciones };
+    if (cuenta) acciones["avisos-todos"] = async () => {
+      await api("notificaciones/lectura/", { metodo: "PATCH", cuerpo: {} });
+      await refrescar();
+    };
+    pintar(vista, cuenta, ruta, campana, Boolean(rol), (typeof mensaje === "string" ? mensaje : "") || textoSesion);
+    window.scrollTo(0, 0);
   } catch (error) {
-    if (nro !== paginaActiva) return;
-    mostrar(bloque("section", "ancho seccion", aviso(error.message, true),
-      el("button", { type: "button", class: "boton secundario", onclick: renderizar }, "Volver a intentar")),
-    cuenta, !!rol, ruta);
+    if (actual !== secuencia) return;
+    const fallo = avisoVistaSimple("Error al cargar", error.message,
+      '<button type="button" data-reintentar class="rounded-lg border px-3 py-2 text-granate-700">Volver a intentar</button>');
+    pintar(fallo, cuenta, ruta, {}, Boolean(rol));
   } finally {
-    if (nro === paginaActiva) contenido.removeAttribute("aria-busy");
+    if (actual === secuencia) {
+      raiz.removeAttribute("aria-busy");
+      raiz.inert = false;
+    }
   }
 }
+
+async function ejecutar(elemento, datos, boton) {
+  const accion = acciones[elemento.dataset.accion];
+  if (!accion || elemento.getAttribute("aria-busy") === "true") return;
+  elemento.setAttribute("aria-busy", "true");
+  if (boton) boton.disabled = true;
+  elemento.parentElement.querySelector(":scope > [data-resultado]")?.remove();
+  const salida = document.createElement("div");
+  salida.setAttribute("role", "status");
+  salida.setAttribute("aria-live", "polite");
+  salida.dataset.resultado = "";
+  elemento.after(salida);
+  salida.innerHTML = aviso("Procesando…");
+  for (const previo of elemento.querySelectorAll("[data-error-campo]")) previo.remove();
+  for (const invalido of elemento.querySelectorAll("[aria-invalid]")) {
+    invalido.removeAttribute("aria-invalid");
+    if (invalido.getAttribute("aria-describedby") === invalido.id + "-error") invalido.removeAttribute("aria-describedby");
+  }
+  try {
+    const mensaje = await accion({ datos, id: Number(elemento.dataset.id), salida });
+    if (mensaje) salida.innerHTML = aviso(mensaje);
+    else if (elemento.dataset.accion !== "postular") salida.remove();
+  } catch (error) {
+    registrarError(elemento, error, salida);
+  } finally {
+    elemento.removeAttribute("aria-busy");
+    if (boton) boton.disabled = false;
+  }
+}
+
+raiz.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const form = evento.target;
+  void ejecutar(form, new FormData(form, evento.submitter ?? undefined), evento.submitter);
+});
+
+raiz.addEventListener("click", (evento) => {
+  const control = evento.target.closest("a[data-accion], button[data-accion], [data-reintentar]");
+  if (!control) return;
+  evento.preventDefault();
+  if (control.hasAttribute("data-reintentar")) void renderizar();
+  else void ejecutar(control, new FormData(), control instanceof HTMLButtonElement ? control : null);
+});
+
+document.querySelector("[data-salto]").addEventListener("click", (evento) => {
+  evento.preventDefault();
+  raiz.querySelector("#contenido, #contenido-dash")?.focus();
+});
 
 window.addEventListener("hashchange", renderizar);
 window.addEventListener("sesion-caducada", () => irALogin("La sesión ha vencido. Vuelve a iniciar sesión."));
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => undefined);
+
+window.Alpine?.data("perfilDni", perfilDni);
+window.Alpine?.data("formConvocatoria", formConvocatoria);
 void renderizar();

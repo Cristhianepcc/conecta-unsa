@@ -13,12 +13,20 @@ from django.views.decorators.http import require_GET, require_http_methods
 
 
 RECURSOS = {
-    "estilos.css": "text/css",
+    "original.css": "text/css",
     **{archivo + ".js": "application/javascript"
-       for archivo in ("api", "app", "config", "ui", "paginas", "empresa", "ofertas", "gestion", "sw")},
+       for archivo in (
+           "api", "app", "config", "ui", "paginas", "empresa", "ofertas", "gestion", "sw",
+           "tailwind-3.4.17", "tailwind-config", "marcado", "componentes-vista", "layouts-vista", "publico-vista",
+           "talento-vista", "empresa-vista", "gestion-vista",
+           "avisos", "notificaciones-vista",
+       )},
     "manifest.webmanifest": "application/manifest+json",
     "icon-192.png": "image/png",
     "icon-512.png": "image/png",
+    "logo-unsa.png": "image/png",
+    "landing-pabello.jpg": "image/jpeg",
+    "campus.jpg": "image/jpeg",
 }
 
 

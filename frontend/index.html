@@ -1,25 +1,31 @@
 <!doctype html>
-<html lang="es-PE">
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#7A1F2C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CONECTA UNSA">
   <title>CONECTA UNSA</title>
-  <link rel="icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./estilos.css">
   <link rel="manifest" href="./manifest.webmanifest">
-</head>
-<body>
-  <a class="salto" href="#contenido">Saltar al contenido</a>
-  <div class="institucional"><span>Universidad Nacional de San Agustín de Arequipa</span><a href="https://www.unsa.edu.pe/">Comunidad UNSA ↗</a></div>
-  <header class="cabecera">
-    <div class="ancho encabezado">
-      <a href="#/" class="marca"><img id="logo" alt="UNSA" width="112" height="38"><span><strong>CONECTA UNSA</strong><small>Comunicamos oportunidades, conectamos futuro.</small></span></a>
-      <nav aria-label="Navegación principal" id="navegacion"></nav>
-    </div>
-  </header>
-  <main id="contenido" tabindex="-1" aria-live="polite"></main>
-  <footer class="pie"><div class="ancho"><strong>CONECTA UNSA</strong><nav id="enlaces" aria-label="Información institucional"></nav></div></footer>
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="./tailwind-3.4.17.js" integrity="sha384-igm5BeiBt36UU4gqwWS7imYmelpTsZlQ45FZf+XBn9MuJbn4nQr7yx1yFydocC/K"></script>
+  <script defer src="./tailwind-config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" integrity="sha384-xIMl+lkjsDN8G/RIDBscY4bn6EwDgUiYfxXAt02gtaARqjJCvekwd9j1fMnY6n5x" crossorigin="anonymous"></script>
+  <script defer src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js" integrity="sha384-l3w3Rss/MaguVRiDBTW1Ez3kZSvUiG2kW4W4IUvQh0nvEFxQbeODaNYE9rsvpft2" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js" integrity="sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./original.css">
   <script type="module" src="./app.js"></script>
+</head>
+<body class="min-h-screen bg-white text-slate-800 font-sans antialiased flex flex-col">
+  <a href="#contenido" data-salto class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:bg-granate-700 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">
+    Saltar al contenido
+  </a>
+  <div id="aplicacion" class="flex min-h-screen flex-col"></div>
 </body>
 </html>
