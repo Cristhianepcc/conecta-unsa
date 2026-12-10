@@ -2,6 +2,7 @@
 
 from collections.abc import Mapping
 
+from django.core.exceptions import ValidationError as ValidacionDjango
 from django.http import JsonResponse
 from django.utils.cache import add_never_cache_headers
 from rest_framework import serializers
@@ -45,6 +46,8 @@ _ERRORES_HTTP = {
 
 
 def manejar_error(error, contexto):
+    if isinstance(error, ValidacionDjango):
+        error = serializers.ValidationError(error.message_dict if hasattr(error, "error_dict") else error.messages)
     respuesta = exception_handler(error, contexto)
     if respuesta is None:
         return None
