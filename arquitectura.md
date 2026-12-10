@@ -4,6 +4,24 @@
 > evaluadas y el camino evolutivo. Amarra a los principios de `propuesta.md` y `stack-conecta-unsa.md`:
 > software público, equipo pequeño, sin IA, auditable, replicable, sin proveedores externos.
 
+## Estado y diseño de la Práctica 08
+
+La arquitectura implementada es un monolito Django con ocho apps, vistas renderizadas
+en el servidor, Django Admin y PostgreSQL. Las capas y dependencias actuales están
+documentadas en el [diagnóstico](docs/architecture/diagnostico.md).
+
+El Bloque 2 propone [siete contextos de negocio y una capa anticorrupción](docs/architecture/context-map.md),
+con [cuatro capas físicas](docs/architecture/arquitectura-objetivo.md),
+[contratos internos](docs/architecture/contratos-internos.md) y un
+[plan incremental](docs/architecture/plan-migracion.md). La
+[matriz de trazabilidad](docs/architecture/trazabilidad.md) conecta el diseño con
+los issues #25 al #33. Esta organización está pendiente de implementación.
+Las [decisiones provisionales](docs/architecture/plan-migracion.md#decisiones-provisionales-pendientes-de-ratificación)
+orientan el diseño y quedan pendientes de ratificación por el equipo.
+
+El [diseño REST del Bloque 1](docs/api/contratos-v1.md) describe la futura interfaz HTTP.
+La implementación JSON actual incluye la consulta de DNI con sesión Django.
+
 ---
 
 ## 0. ¿Qué "escalabilidad" importa aquí?
@@ -57,11 +75,11 @@ la da el diseño **"configuración-como-datos"** (§5).
 
 ---
 
-## 3. Capas
+## 3. Organización implementada
 
 ```
 Templates (Django) + Tailwind + Alpine.js   ← Presentación (server-rendered)
-Vistas (controllers delgados)               ← orquestan, sin lógica de negocio
+Vistas (controllers)                       ← orquestan y aún contienen reglas puntuales
 CAPA DE SERVICIOS                            ← matching, transparencia, duplicados
 Modelos (Django ORM)                         ← datos + reglas simples
 PostgreSQL (+ pg_trgm)                        ← persistencia
@@ -69,19 +87,21 @@ PostgreSQL (+ pg_trgm)                        ← persistencia
 
 ---
 
-## 4. Apps (módulos)
+## 4. Apps registradas
 
 | App | Responsabilidad |
 |---|---|
 | `taxonomia` | Área · Facultad · Carrera · GrupoAfin |
-| `usuarios` | Usuario+rol · Egresado (estado, credenciales) · AdminAllowlist · preferencias |
+| `usuarios` | Usuario+rol · Egresado (estado, credenciales) · preferencias |
 | `empresas` | Empresa (RUC, referencial) · Reclutador · estados |
 | `convocatorias` | Convocatoria (8 tipos) · estados · alertas · transparencia · carreras objetivo |
 | `matching` | Motor (servicios): elegibilidad · filtro por carrera · ranking explicable |
 | `notificaciones` | Resumen semanal (cron) · Resend · campana in-app |
-| `core` | Settings · parámetros configurables · base templates · utilidades |
+| `core` | Configuración-como-datos (incluida AdminAllowlist) · portada · panel de moderación |
+| `integraciones` | Adaptador de padrón académico · validación de DNI |
 
-Apps separadas = módulos reutilizables e independientes (otra universidad cambia `taxonomia` y poco más).
+La separación en apps agrupa responsabilidades. El código actual mantiene dependencias
+directas entre apps, incluidas asociaciones ORM y ciclos de imports entre contextos.
 
 ---
 
@@ -126,7 +146,7 @@ Matching, cálculo de transparencia y detección de duplicados en módulos de se
 ```
 HOY:  Monolito modular (un deploy, simple)
   ├─ ¿app móvil?       → expones API REST desde el mismo Django (DRF)
-  ├─ ¿módulo crece?    → lo extraes (ya está aislado por app)
+  ├─ ¿módulo crece?    → primero validas sus contratos y límites internos
   └─ ¿más tráfico?     → más workers Gunicorn + caché + réplica de lectura Postgres
 ```
 
