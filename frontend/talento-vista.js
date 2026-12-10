@@ -523,7 +523,7 @@ export function v_usuarios_credencial_publica_content(s) {
   return `<main class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 lg:py-10">
   <!-- Membrete (solo impresión / PDF) -->
   <div class="print-only" style="text-align:center; margin-bottom:10mm;">
-    <p style="font-size:11pt; font-weight:700; color:#0F172A;">Constancia de credenciales verificadas</p>
+    <p style="font-size:11pt; font-weight:700; color:#0F172A;">Constancia de credenciales publicadas</p>
     <p style="font-size:9pt; color:#475569;">CONECTA UNSA · Universidad Nacional de San Agustín de Arequipa</p>
   </div>
 
@@ -545,7 +545,7 @@ export function v_usuarios_credencial_publica_content(s) {
             <p class="mt-1 text-lg text-granate-700 font-medium">${texto(predeterminado(s.carrera?.nombre, "—"))}</p>
             <p class="text-slate-500">${texto(predeterminado(s.talento?.get_estado_academico_display, ""))}</p>
             <span class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-exito/10 text-exito text-xs font-semibold px-2.5 py-1">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Identidad verificada por la UNSA
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Credencial pública de CONECTA UNSA
             </span>
           </div>
         </div>
@@ -596,7 +596,7 @@ export function v_usuarios_credencial_publica_content(s) {
         <p class="font-mono text-sm font-semibold text-[#0F172A] tracking-wider break-all">${texto(s.codigo)}</p>
         <p class="mt-4 inline-flex items-start gap-2 text-xs text-slate-600 leading-relaxed text-left">
           <i data-lucide="shield-check" class="w-4 h-4 text-exito shrink-0 mt-0.5"></i>
-          <span>Validada oficialmente por la <strong>Universidad Nacional de San Agustín de Arequipa</strong>.</span>
+          <span>Consulta la credencial en <strong>CONECTA UNSA</strong>.</span>
         </p>
       </div>
 

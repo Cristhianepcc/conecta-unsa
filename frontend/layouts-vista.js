@@ -234,7 +234,7 @@ export function v_usuarios_credencial_publica_header(s) {
       <span class="font-bold text-sm text-slate-800">CONECTA <span class="text-granate-700">UNSA</span></span>
     </a>
     <span class="ml-auto inline-flex items-center gap-1.5 rounded-full bg-exito/10 text-exito text-sm font-semibold px-3 py-1.5">
-      <i data-lucide="badge-check" class="w-4 h-4"></i> Credencial verificada
+      <i data-lucide="badge-check" class="w-4 h-4"></i> Credencial publicada
     </span>
   </div>
 </header>`;

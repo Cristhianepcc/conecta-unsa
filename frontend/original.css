@@ -7,6 +7,9 @@
 [data-layout="constancia"] [data-qr] svg { width: 100%; height: 100%; display: block; }
 .print-only { display: none; }
 
+/* Mantener el cuadro de consentimiento en el borde alto, como en el alta original. */
+dialog[aria-labelledby="consent_titulo"] { bottom: auto; }
+
 @media print {
   @page { size: A4 portrait; margin: 14mm; }
   [data-layout="constancia"], [data-layout="constancia"] .print-only {
