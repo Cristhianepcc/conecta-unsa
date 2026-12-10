@@ -5,9 +5,9 @@ from dataclasses import dataclass
 from django.utils import timezone
 
 from apps.convocatorias.aplicacion.consultas import FichaConvocatoria, candidatas_vigentes
-from apps.core.aplicacion.configuracion import estados_habilitados, tipos_habilitados
+from apps.core.aplicacion.configuracion import estados_habilitados_por_tipo, tipos_habilitados
 from apps.core.constants import TIPOS_CONVOCATORIA
-from apps.usuarios.aplicacion.contratos import contar_talentos, perfil_matching
+from apps.usuarios.aplicacion.contratos import perfil_matching, talentos_por_carrera_y_estado
 
 from apps.matching.dominio import politicas
 
@@ -69,5 +69,22 @@ def feed(usuario_id, fecha_local=None, filtro_tipo="", orden="afinidad"):
     return Feed(tuple(seleccionadas), len(seleccionadas), len(ordenadas), presentes)
 
 
-def alcance(candidata):
-    return contar_talentos(candidata.carreras_ids, estados_habilitados(candidata.tipo))
+def alcance(candidata) -> int:
+    return alcances((candidata,))[candidata.id]
+
+
+def alcances(candidatas) -> dict[int, int]:
+    candidatas = tuple(candidatas)
+    estados_por_tipo = estados_habilitados_por_tipo({candidata.tipo for candidata in candidatas})
+    conteos = talentos_por_carrera_y_estado(
+        {carrera_id for candidata in candidatas for carrera_id in candidata.carreras_ids},
+        set().union(*estados_por_tipo.values()),
+    )
+    return {
+        candidata.id: sum(
+            conteos.get((carrera_id, estado), 0)
+            for carrera_id in candidata.carreras_ids
+            for estado in estados_por_tipo.get(candidata.tipo, ())
+        )
+        for candidata in candidatas
+    }
