@@ -10,7 +10,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from apps.core import constants
-from apps.core.models import ReglaElegibilidad
+from apps.core.aplicacion.configuracion import estados_habilitados, tipos_habilitados
 from apps.convocatorias.models import ESTADO_PUBLICADA, Convocatoria
 
 # Relevancia: tipo de credencial → tipos de convocatoria que potencia (matching.md Layer 3).
@@ -95,13 +95,7 @@ def convocatorias_publicadas():
 
 def tipos_elegibles(estado_academico: str) -> set[str]:
     """Tipos permitidos para un estado según ReglaElegibilidad (CA-1/CA-7)."""
-    if not estado_academico:
-        return set()
-    return set(
-        ReglaElegibilidad.objects.filter(
-            estado_academico=estado_academico, permitido=True
-        ).values_list("tipo_convocatoria", flat=True)
-    )
+    return tipos_habilitados(estado_academico) if estado_academico else set()
 
 
 def elegibles_por_estado(usuario, qs=None):
@@ -191,11 +185,7 @@ def alcance(convocatoria) -> int:
     """Conteo de egresados cuyas carrera y estado califican para la convocatoria (CA-6)."""
     from apps.usuarios.models import PerfilTalento
 
-    estados_que_califican = list(
-        ReglaElegibilidad.objects.filter(
-            tipo_convocatoria=convocatoria.tipo, permitido=True
-        ).values_list("estado_academico", flat=True)
-    )
+    estados_que_califican = estados_habilitados(convocatoria.tipo)
     carreras_ids = convocatoria.carreras_objetivo.values_list("id", flat=True)
     return (
         PerfilTalento.objects.filter(
