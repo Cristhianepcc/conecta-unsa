@@ -4,11 +4,8 @@ Reglas transparentes y auditables (sin IA). Los montos/topes/pesos vienen de
 config-as-data (ParametroLegal, PesoTransparencia), nunca hardcodeados.
 """
 
-from decimal import Decimal
-
 from apps.core import constants
-from apps.core.services import get_parametro_decimal, get_parametro_int
-from apps.core.models import PesoTransparencia
+from apps.core.aplicacion.configuracion import parametros_convocatoria, pesos_transparencia
 
 from .models import (
     ESTADO_PENDIENTE,
@@ -138,7 +135,7 @@ def _validar_pago(conv: Convocatoria, regla: dict) -> list[str]:
     ):
         errores.append("El voluntariado no puede ofrecer remuneración.")
     if pago in (PAGO_SUBVENCION, PAGO_RMV) and monto is not None:
-        rmv = get_parametro_decimal("rmv", Decimal("0"))
+        rmv = parametros_convocatoria().rmv
         if rmv and monto < rmv:
             errores.append(
                 f"La subvención/remuneración (S/ {monto}) no puede ser menor a la RMV "
@@ -151,7 +148,7 @@ def _validar_jornada(conv: Convocatoria, regla: dict) -> list[str]:
     tope_param = regla["tope_jornada_param"]
     if not tope_param or conv.jornada_horas is None:
         return []
-    tope = get_parametro_int(tope_param, 0)
+    tope = getattr(parametros_convocatoria(), tope_param)
     if tope and conv.jornada_horas > tope:
         return [
             f"La jornada ({conv.jornada_horas} h/sem) excede el tope legal de {tope} h/sem."
@@ -210,12 +207,7 @@ def calcular_transparencia(conv: Convocatoria) -> int:
     Usa el seed de pesos si está disponible; si no hay pesos en BD, cae a los
     valores canónicos de constants (para no romper en entornos sin seed).
     """
-    pesos = list(PesoTransparencia.objects.all())
-    if not pesos:
-        pesos = [
-            PesoTransparencia(criterio=c, etiqueta=e, peso=p)
-            for c, e, p in constants.CRITERIOS_TRANSPARENCIA
-        ]
+    pesos = pesos_transparencia()
 
     total = sum(p.peso for p in pesos) or 1
     presente = 0
@@ -233,12 +225,7 @@ def desglose_transparencia(conv: Convocatoria) -> list[dict]:
     Ordena ausentes primero y por impacto (puntos) descendente, para responder
     "qué te falta y cuánto subiría tu % de transparencia".
     """
-    pesos = list(PesoTransparencia.objects.all())
-    if not pesos:
-        pesos = [
-            PesoTransparencia(criterio=c, etiqueta=e, peso=p)
-            for c, e, p in constants.CRITERIOS_TRANSPARENCIA
-        ]
+    pesos = pesos_transparencia()
     total = sum(p.peso for p in pesos) or 1
     items = []
     for p in pesos:
@@ -267,12 +254,7 @@ def puntos_por_criterio() -> dict[str, int]:
     transparencia que sube mientras la empresa completa campos). Mismas claves que
     CHECKS_TRANSPARENCIA, para que el cálculo del cliente sea fiel al del servidor.
     """
-    pesos = list(PesoTransparencia.objects.all())
-    if not pesos:
-        pesos = [
-            PesoTransparencia(criterio=c, etiqueta=e, peso=p)
-            for c, e, p in constants.CRITERIOS_TRANSPARENCIA
-        ]
+    pesos = pesos_transparencia()
     total = sum(p.peso for p in pesos) or 1
     return {p.criterio: round(p.peso / total * 100) for p in pesos}
 

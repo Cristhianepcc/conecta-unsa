@@ -5,13 +5,12 @@ confianza y caducidad. Todo auditable y sin IA.
 """
 
 from datetime import timedelta
-from decimal import Decimal
 
 from django.contrib.postgres.search import TrigramSimilarity
 from django.db.models.functions import Lower
 from django.utils import timezone
 
-from apps.core.services import get_parametro_decimal, get_parametro_int
+from apps.core.aplicacion.configuracion import parametros_convocatoria
 
 from .models import (
     ESTADO_BORRADOR,
@@ -63,7 +62,7 @@ def detectar_duplicado(conv: Convocatoria):
     Devuelve lista de (convocatoria, similitud) ordenada por similitud desc.
     El admin confirma; el sistema no borra nada.
     """
-    umbral = get_parametro_decimal("umbral_similitud_duplicado", Decimal("0.6"))
+    umbral = parametros_convocatoria().umbral_similitud_duplicado
     desde = timezone.now() - timedelta(days=30)
     titulo = conv.titulo.lower()
     qs = (
@@ -90,7 +89,7 @@ def calcular_alertas(conv: Convocatoria) -> set[str]:
     if conv.pk and detectar_duplicado(conv):
         alertas.add(ALERTA_DUPLICADO)
 
-    limite = get_parametro_int("limite_difusion_30d", 5)
+    limite = parametros_convocatoria().limite_difusion_30d
     desde = timezone.now() - timedelta(days=30)
     recientes = (
         Convocatoria.objects.filter(empresa=conv.empresa, creada_en__gte=desde)

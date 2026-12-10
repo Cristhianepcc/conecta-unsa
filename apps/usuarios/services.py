@@ -8,7 +8,7 @@ Regla de seguridad: el rol lo decide la **identidad**, no la pestaña elegida.
 
 from django.utils import timezone
 
-from apps.core.models import AdminAllowlist
+from apps.core.aplicacion.configuracion import admin_autorizado
 
 from .models import ROL_ADMIN, ROL_EGRESADO, ROL_RECLUTADOR, Perfil
 
@@ -26,17 +26,13 @@ def asegurar_perfil(user) -> Perfil:
     return perfil
 
 
-def _esta_en_allowlist(email: str) -> bool:
-    return bool(email) and AdminAllowlist.objects.filter(email__iexact=email).exists()
-
-
 def resolver_rol(user) -> str:
     """Calcula y persiste el rol del usuario según su identidad."""
     perfil = asegurar_perfil(user)
 
     # La allowlist es autoritativa para admin (NFR-SEC-4): se reevalúa en cada login,
     # así agregar un correo a la allowlist lo promueve a admin en su próximo ingreso.
-    if _esta_en_allowlist(user.email):
+    if admin_autorizado(user.email):
         if perfil.rol != ROL_ADMIN:
             perfil.rol = ROL_ADMIN
             perfil.save(update_fields=["rol"])
