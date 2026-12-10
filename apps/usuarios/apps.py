@@ -8,3 +8,4 @@ class UsuariosConfig(AppConfig):
 
     def ready(self):
         from . import signals  # noqa: F401  (registra la señal post_save)
+        from .infraestructura import sesion_institucional  # noqa: F401  (registra la procedencia del login)
