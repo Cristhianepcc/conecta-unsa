@@ -1,5 +1,7 @@
 from django import forms
 
+from apps.taxonomia.aplicacion.catalogo import carreras_catalogadas
+
 from .models import Convocatoria
 
 
@@ -9,6 +11,25 @@ class ConvocatoriaForm(forms.ModelForm):
     El formulario dinámico (mostrar/ocultar Nivel 2/3 según `tipo`) se resuelve en
     la plantilla con Alpine; aquí se define el conjunto completo de campos editables.
     """
+
+    carreras_objetivo = forms.TypedMultipleChoiceField(
+        coerce=int, required=False, label="Carreras objetivo",
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "h-4 w-4 accent-granate-700"}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["carreras_objetivo"].choices = [
+            (carrera.id, carrera.nombre) for carrera in carreras_catalogadas()
+        ]
+        if self.instance.pk:
+            self.initial["carreras_objetivo"] = list(
+                self.instance.vinculos_carrera.values_list("carrera_id", flat=True)
+            )
+
+    def _save_m2m(self):
+        super()._save_m2m()
+        self.instance.reemplazar_carreras_objetivo(self.cleaned_data["carreras_objetivo"])
 
     class Meta:
         model = Convocatoria
@@ -44,10 +65,6 @@ class ConvocatoriaForm(forms.ModelForm):
             # Régimen: sugerencias (datalist) pero sigue admitiendo texto libre.
             "regimen": forms.TextInput(
                 attrs={"list": "regimenes-list", "placeholder": "Ej. Régimen privado (D.L. 728)"}
-            ),
-            # Multi-selección clara (varias carreras) en vez del <select multiple>.
-            "carreras_objetivo": forms.CheckboxSelectMultiple(
-                attrs={"class": "h-4 w-4 accent-granate-700"}
             ),
             "medio_postulacion": forms.TextInput(
                 attrs={"placeholder": "https://empresa.pe/empleos  ó  rrhh@empresa.pe"}

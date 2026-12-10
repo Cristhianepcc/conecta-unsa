@@ -61,7 +61,10 @@ def compatibilidad(usuario, conv):
     if not perfil:
         return pct, chips
 
-    if perfil.carrera_id and conv.carreras_objetivo.filter(id=perfil.carrera_id).exists():
+    carrera_ids = getattr(conv, "carreras_ids", None)
+    if carrera_ids is None:
+        carrera_ids = set(conv.vinculos_carrera.values_list("carrera_id", flat=True))
+    if perfil.carrera_id and perfil.carrera_id in carrera_ids:
         pct += 15
         chips.append(carreras_por_ids([perfil.carrera_id])[perfil.carrera_id].nombre)
     elif perfil.carrera_id:
@@ -124,7 +127,7 @@ def elegibles_por_carrera(usuario, qs=None):
     if not perfil or not perfil.carrera_id:
         return qs  # sin carrera no se aplica el filtro (CA-5)
     carreras = _carreras_de_interes(perfil)
-    return qs.filter(carreras_objetivo__in=carreras).distinct()
+    return qs.filter(vinculos_carrera__carrera_id__in=carreras).distinct()
 
 
 def _aplicar_silenciados(perfil, qs):
@@ -187,7 +190,7 @@ def alcance(convocatoria) -> int:
     from apps.usuarios.models import PerfilTalento
 
     estados_que_califican = estados_habilitados(convocatoria.tipo)
-    carreras_ids = convocatoria.carreras_objetivo.values_list("id", flat=True)
+    carreras_ids = convocatoria.vinculos_carrera.values_list("carrera_id", flat=True)
     return (
         PerfilTalento.objects.filter(
             carrera_id__in=carreras_ids, estado_academico__in=estados_que_califican

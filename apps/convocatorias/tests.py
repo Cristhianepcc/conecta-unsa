@@ -18,8 +18,8 @@ from .models import (
     MODALIDAD_REMOTO,
     Convocatoria,
 )
+from .dominio.reglas import REGLAS_POR_TIPO
 from .services import (
-    REGLAS_POR_TIPO,
     calcular_transparencia,
     campos_requeridos,
     publicar,
@@ -193,8 +193,8 @@ class TargetingTests(BaseConvocatoria):
         """CA-8: la convocatoria se asocia a carreras objetivo (expansión de taxonomía)."""
         conv = self._conv()
         area = Area.objects.get(nombre="Biomédicas")
-        conv.carreras_objetivo.set(expandir(area))
-        self.assertEqual(conv.carreras_objetivo.count(), 6)
+        conv.reemplazar_carreras_objetivo(carrera.pk for carrera in expandir(area))
+        self.assertEqual(conv.vinculos_carrera.count(), 6)
 
 
 class OrigenTests(BaseConvocatoria):
@@ -206,4 +206,4 @@ class OrigenTests(BaseConvocatoria):
         conv = self._conv(empresa=referencial, creada_por=CREADA_POR_ADMIN)
         self.assertEqual(conv.creada_por, CREADA_POR_ADMIN)
         self.assertTrue(referencial.es_referencial)
-        self.assertEqual(referencial.convocatorias.count(), 1)
+        self.assertEqual(Convocatoria.objects.filter(empresa_id=referencial.pk).count(), 1)

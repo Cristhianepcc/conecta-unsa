@@ -9,51 +9,31 @@ from django.conf import settings
 from django.db import models
 
 from apps.core import constants
-from apps.empresas.models import Empresa
-from apps.taxonomia.models import Carrera
 
-# --- Enumeraciones ----------------------------------------------------------
-MODALIDAD_PRESENCIAL = "presencial"
-MODALIDAD_REMOTO = "remoto"
-MODALIDAD_HIBRIDO = "hibrido"
-MODALIDADES = [
-    (MODALIDAD_PRESENCIAL, "Presencial"),
-    (MODALIDAD_REMOTO, "Remoto"),
-    (MODALIDAD_HIBRIDO, "Híbrido"),
-]
-
-CREADA_POR_EMPRESA = "empresa"
-CREADA_POR_ADMIN = "admin"
-CREADA_POR = [
-    (CREADA_POR_EMPRESA, "Empresa"),
-    (CREADA_POR_ADMIN, "Administrativo"),
-]
-
-ESTADO_BORRADOR = "borrador"
-ESTADO_PENDIENTE = "pendiente"
-ESTADO_PUBLICADA = "publicada"
-ESTADO_OBSERVADA = "observada"
-ESTADO_RECHAZADA = "rechazada"
-ESTADO_CADUCADA = "caducada"
-ESTADOS = [
-    (ESTADO_BORRADOR, "Borrador"),
-    (ESTADO_PENDIENTE, "Pendiente de revisión"),
-    (ESTADO_PUBLICADA, "Publicada"),
-    (ESTADO_OBSERVADA, "Observada"),
-    (ESTADO_RECHAZADA, "Rechazada"),
-    (ESTADO_CADUCADA, "Caducada"),
-]
-
-# Etiquetas del semáforo de transparencia (modelo-datos.md §6).
-TRANSPARENCIA_ALTA = "alta"
-TRANSPARENCIA_MEDIA = "media"
-TRANSPARENCIA_BAJA = "baja"
+from .dominio.estados import (
+    CREADA_POR, CREADA_POR_ADMIN, CREADA_POR_EMPRESA, ESTADOS,
+    ESTADO_BORRADOR, ESTADO_CADUCADA, ESTADO_OBSERVADA, ESTADO_PENDIENTE,
+    ESTADO_PUBLICADA, ESTADO_RECHAZADA, MODALIDADES,
+    MODALIDAD_HIBRIDO, MODALIDAD_PRESENCIAL, MODALIDAD_REMOTO,
+    TRANSPARENCIA_ALTA, TRANSPARENCIA_BAJA, TRANSPARENCIA_MEDIA,
+)
 
 
 class Convocatoria(models.Model):
-    empresa = models.ForeignKey(
-        Empresa, on_delete=models.PROTECT, related_name="convocatorias", verbose_name="empresa"
-    )
+    empresa_id = models.BigIntegerField("empresa", db_index=True)
+
+    @property
+    def empresa(self):
+        from apps.empresas.aplicacion.contratos import empresa_para_publicacion
+
+        if "_empresa_ficha" not in self.__dict__:
+            self._empresa_ficha = empresa_para_publicacion(self.empresa_id) if self.empresa_id else None
+        return self._empresa_ficha
+
+    @empresa.setter
+    def empresa(self, referencia):
+        self.empresa_id = referencia.pk
+        self.__dict__.pop("_empresa_ficha", None)
     creada_por = models.CharField(
         "creada por", max_length=10, choices=CREADA_POR, default=CREADA_POR_EMPRESA
     )
@@ -101,9 +81,14 @@ class Convocatoria(models.Model):
     discapacidad = models.BooleanField("abierta a personas con discapacidad", default=False)
 
     # --- Segmentación / estado / transparencia ---
-    carreras_objetivo = models.ManyToManyField(
-        Carrera, related_name="convocatorias", verbose_name="carreras objetivo", blank=True
-    )
+    def reemplazar_carreras_objetivo(self, ids):
+        ids = set(ids)
+        self.vinculos_carrera.exclude(carrera_id__in=ids).delete()
+        existentes = set(self.vinculos_carrera.values_list("carrera_id", flat=True))
+        CarreraObjetivo.objects.bulk_create([
+            CarreraObjetivo(convocatoria_id=self.pk, carrera_id=carrera_id)
+            for carrera_id in ids - existentes
+        ])
     estado = models.CharField("estado", max_length=20, choices=ESTADOS, default=ESTADO_BORRADOR)
     transparencia_pct = models.PositiveIntegerField("transparencia (%)", default=0)
 
@@ -179,6 +164,17 @@ class Convocatoria(models.Model):
         if guardar and self.pk:
             super().save(update_fields=["transparencia_pct"])
         return self.transparencia_pct
+
+
+class CarreraObjetivo(models.Model):
+    convocatoria = models.ForeignKey(
+        Convocatoria, on_delete=models.CASCADE, related_name="vinculos_carrera",
+    )
+    carrera_id = models.BigIntegerField(db_index=True)
+
+    class Meta:
+        db_table = "convocatorias_convocatoria_carreras_objetivo"
+        unique_together = [("convocatoria", "carrera_id")]
 
 
 # --- Interacción del egresado con convocatorias (feature 10) ----------------

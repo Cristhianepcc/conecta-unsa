@@ -162,13 +162,13 @@ class Command(BaseCommand):
                 tipo, estado, creada_por, hoy, email_emp, alta
             )
             conv, creada = Convocatoria.objects.get_or_create(
-                empresa=empresa,
+                empresa_id=empresa.pk,
                 titulo=titulo,
                 defaults=datos,
             )
             if creada:
                 carreras = Carrera.objects.filter(nombre__in=carreras_nombres)
-                conv.carreras_objetivo.set(carreras)
+                conv.reemplazar_carreras_objetivo(carrera.pk for carrera in carreras)
                 if estado == ESTADO_PUBLICADA:
                     conv.fecha_publicacion = timezone.now()
                 conv.recalcular_transparencia(guardar=False)

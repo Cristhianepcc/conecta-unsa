@@ -67,6 +67,7 @@ def metricas_empresa(empresa: Empresa) -> dict:
 
     from apps.convocatorias.models import (
         ESTADO_PUBLICADA,
+        Convocatoria,
         INTERACCION_GUARDADA,
         INTERACCION_VISTA,
         InteraccionConvocatoria,
@@ -76,11 +77,11 @@ def metricas_empresa(empresa: Empresa) -> dict:
     hoy = timezone.localdate()
     sem_ini = hoy - timedelta(days=7)
     sem_prev = hoy - timedelta(days=14)
-    convs = empresa.convocatorias.all()
+    convs = Convocatoria.objects.filter(empresa_id=empresa.pk)
     activas = convs.filter(estado=ESTADO_PUBLICADA).filter(
         Q(fecha_limite__gte=hoy) | Q(fecha_limite__isnull=True)
     )
-    inter = InteraccionConvocatoria.objects.filter(convocatoria__empresa=empresa)
+    inter = InteraccionConvocatoria.objects.filter(convocatoria__empresa_id=empresa.pk)
 
     def _con_tendencia(tipo: str) -> dict:
         qs = inter.filter(tipo=tipo)

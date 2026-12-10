@@ -6,8 +6,6 @@ confianza y caducidad. Todo auditable y sin IA.
 
 from datetime import timedelta
 
-from django.contrib.postgres.search import TrigramSimilarity
-from django.db.models.functions import Lower
 from django.utils import timezone
 
 from apps.core.aplicacion.configuracion import parametros_convocatoria
@@ -22,6 +20,8 @@ from .models import (
     TRANSPARENCIA_ALTA,
     Convocatoria,
 )
+from .dominio.moderacion import TRANSICIONES, TransicionInvalida, validar_transicion
+from .infraestructura.duplicados import buscar_duplicados
 from .services import faltantes_nivel_1
 
 # --- Alertas ----------------------------------------------------------------
@@ -31,24 +31,9 @@ ALERTA_BAJA_TRANSPARENCIA = "baja_transparencia"
 ALERTA_EXCESO = "exceso_difusion"
 
 # --- Máquina de estados (transiciones válidas) ------------------------------
-TRANSICIONES = {
-    ESTADO_BORRADOR: {ESTADO_PENDIENTE},
-    ESTADO_PENDIENTE: {ESTADO_PUBLICADA, ESTADO_OBSERVADA, ESTADO_RECHAZADA},
-    ESTADO_PUBLICADA: {ESTADO_OBSERVADA, ESTADO_CADUCADA},
-    ESTADO_OBSERVADA: {ESTADO_PENDIENTE, ESTADO_RECHAZADA},
-    ESTADO_RECHAZADA: set(),
-    ESTADO_CADUCADA: set(),
-}
-
-
-class TransicionInvalida(Exception):
-    pass
-
-
 def mover_estado(conv: Convocatoria, nuevo: str, *, guardar: bool = True) -> Convocatoria:
     """Aplica una transición de estado válida (CA-1) o lanza TransicionInvalida."""
-    if nuevo not in TRANSICIONES.get(conv.estado, set()):
-        raise TransicionInvalida(f"No se puede pasar de «{conv.estado}» a «{nuevo}».")
+    validar_transicion(conv.estado, nuevo)
     conv.estado = nuevo
     if guardar:
         conv.save(update_fields=["estado"])
@@ -64,15 +49,7 @@ def detectar_duplicado(conv: Convocatoria):
     """
     umbral = parametros_convocatoria().umbral_similitud_duplicado
     desde = timezone.now() - timedelta(days=30)
-    titulo = conv.titulo.lower()
-    qs = (
-        Convocatoria.objects.filter(empresa=conv.empresa, creada_en__gte=desde)
-        .exclude(pk=conv.pk)
-        .annotate(sim=TrigramSimilarity(Lower("titulo"), titulo))
-        .filter(sim__gt=umbral)
-        .order_by("-sim")
-    )
-    return [(o, float(o.sim)) for o in qs]
+    return buscar_duplicados(conv, umbral, desde)
 
 
 # --- Alertas ----------------------------------------------------------------
@@ -92,7 +69,7 @@ def calcular_alertas(conv: Convocatoria) -> set[str]:
     limite = parametros_convocatoria().limite_difusion_30d
     desde = timezone.now() - timedelta(days=30)
     recientes = (
-        Convocatoria.objects.filter(empresa=conv.empresa, creada_en__gte=desde)
+        Convocatoria.objects.filter(empresa_id=conv.empresa_id, creada_en__gte=desde)
         .exclude(pk=conv.pk)
         .count()
     )
@@ -143,7 +120,6 @@ def observar(conv: Convocatoria, comentario: str) -> Convocatoria:
     mover_estado(conv, ESTADO_OBSERVADA, guardar=False)
     conv.comentario_revision = comentario
     conv.save(update_fields=["estado", "comentario_revision"])
-    _notificar_observacion(conv)
     return conv
 
 
@@ -153,16 +129,6 @@ def rechazar(conv: Convocatoria, comentario: str = "") -> Convocatoria:
         conv.comentario_revision = comentario
     conv.save(update_fields=["estado", "comentario_revision"])
     return conv
-
-
-def _notificar_observacion(conv: Convocatoria) -> None:
-    """Hook de notificación a la empresa (la feature 08 lo implementa)."""
-    try:
-        from apps.notificaciones.services import notificar_observacion_convocatoria
-
-        notificar_observacion_convocatoria(conv)
-    except (ImportError, AttributeError):
-        pass  # 08 aún no disponible; el comentario ya quedó registrado.
 
 
 # --- Caducidad (cron) -------------------------------------------------------

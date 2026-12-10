@@ -95,11 +95,11 @@
               {% if conv.email_contacto %} · <a href="mailto:{{ conv.email_contacto }}" class="text-granate-700 hover:underline">{{ conv.email_contacto }}</a>{% endif %}
             </dd>
           </div>
-          {% if conv.carreras_objetivo.exists %}
+          {% if carreras_objetivo %}
           <div class="sm:col-span-2">
             <dt class="text-xs uppercase tracking-wide text-slate-500">Carreras objetivo</dt>
             <dd class="mt-1 flex flex-wrap gap-1.5">
-              {% for c in conv.carreras_objetivo.all %}<span class="rounded-full bg-slate-100 text-slate-600 text-xs px-2 py-0.5">{{ c }}</span>{% endfor %}
+              {% for c in carreras_objetivo %}<span class="rounded-full bg-slate-100 text-slate-600 text-xs px-2 py-0.5">{{ c }}</span>{% endfor %}
             </dd>
           </div>
           {% endif %}

@@ -25,6 +25,10 @@ def carreras_por_ids(ids):
     return {carrera.id: carrera for carrera in _carreras(Carrera.objects.filter(pk__in=ids))}
 
 
+def carreras_catalogadas():
+    return _carreras(Carrera.objects.all())
+
+
 def carreras_activas():
     return _carreras(Carrera.objects.filter(activa=True))
 

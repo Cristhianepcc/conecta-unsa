@@ -5,3 +5,6 @@ class EmpresasConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "apps.empresas"
     verbose_name = "Empresas"
+
+    def ready(self):
+        from .infraestructura import integridad  # noqa: F401

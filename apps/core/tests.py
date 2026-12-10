@@ -96,7 +96,7 @@ class RefactoringCoreTests(TestCase):
         self.assertEqual(beca["entidad_otorgante"], "Pronabec")
 
     def test_nivel_riesgo_prioriza_duplicado(self):
-        from apps.core.views import _nivel_riesgo
+        from apps.convocatorias.aplicacion.moderacion import _nivel_riesgo
 
         self.assertEqual(_nivel_riesgo(True, True), "alto")
         self.assertEqual(_nivel_riesgo(False, True), "medio")
@@ -134,7 +134,7 @@ class LandingTests(TestCase):
                 estado=ESTADO_PUBLICADA, transparencia_pct=80,
                 fecha_limite=date.today() + timedelta(days=20),
             )
-            conv.carreras_objetivo.set([sistemas])
+            conv.reemplazar_carreras_objetivo(carrera.pk for carrera in [sistemas])
         cls.sistemas = sistemas
 
     def test_ca1__metricas_calculadas_de_bd(self):
@@ -158,7 +158,7 @@ class LandingTests(TestCase):
             titulo="Nueva", estado=ESTADO_PUBLICADA,
             fecha_limite=date.today() + timedelta(days=5),
         )
-        c.carreras_objetivo.set([self.sistemas])
+        c.reemplazar_carreras_objetivo(carrera.pk for carrera in [self.sistemas])
         self.assertEqual(metricas_landing()["convocatorias_activas"], antes + 1)
 
     def test_ca2__dos_puertas_en_landing(self):
