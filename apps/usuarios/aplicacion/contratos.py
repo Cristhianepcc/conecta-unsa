@@ -43,10 +43,14 @@ class Destinatario:
     frecuencia: str = ""
 
 
+def asignar_rol_reclutador(usuario_id: int) -> None:
+    Perfil.objects.update_or_create(user_id=usuario_id, defaults={"rol": ROL_RECLUTADOR})
+
+
 @transaction.atomic
 def registrar_cuenta_reclutador(username: str, correo: str, clave: str) -> int:
     usuario = get_user_model().objects.create_user(username=username, email=correo or "", password=clave)
-    Perfil.objects.update_or_create(user=usuario, defaults={"rol": ROL_RECLUTADOR})
+    asignar_rol_reclutador(usuario.pk)
     return usuario.pk
 
 

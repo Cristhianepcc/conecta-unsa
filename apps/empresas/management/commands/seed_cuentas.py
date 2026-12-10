@@ -21,8 +21,7 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 
 from apps.empresas.models import ESTADO_ACTIVA, Empresa, Reclutador
-from apps.usuarios.models import ROL_RECLUTADOR
-from apps.usuarios.services import asegurar_perfil
+from apps.usuarios.aplicacion.contratos import asignar_rol_reclutador
 
 User = get_user_model()
 
@@ -91,10 +90,7 @@ class Command(BaseCommand):
             )
 
             # Rol reclutador.
-            perfil = asegurar_perfil(user)
-            if perfil.rol != ROL_RECLUTADOR:
-                perfil.rol = ROL_RECLUTADOR
-                perfil.save(update_fields=["rol"])
+            asignar_rol_reclutador(user.pk)
 
             # Vínculo Reclutador ↔ Empresa.
             Reclutador.objects.update_or_create(
