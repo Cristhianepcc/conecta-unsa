@@ -34,7 +34,7 @@ CONTRATOS_PUBLICOS = {
         "carreras_por_ids", "catalogo", "expandir",
     },
     "apps.usuarios.aplicacion.contratos": {
-        "Actor", "Destinatario", "actor_autenticado", "asignar_rol_reclutador", "contar_talentos",
+        "Actor", "Destinatario", "actor_autenticado", "asignar_rol_reclutador", "bloquear_registro_cuenta", "contar_talentos",
         "destinatario_con_talento", "destinatarios_con_talento", "perfil_matching",
         "registrar_cuenta_reclutador", "talentos_por_carrera_y_estado",
     },

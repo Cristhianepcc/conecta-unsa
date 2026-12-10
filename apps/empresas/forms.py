@@ -43,8 +43,8 @@ class ReclutadorForm(forms.ModelForm):
     """Bloque B — Reclutador asignado + credenciales de su cuenta."""
 
     username = forms.CharField(label="Usuario", max_length=150)
-    password1 = forms.CharField(label="Contraseña", widget=forms.PasswordInput, min_length=8)
-    password2 = forms.CharField(label="Repite la contraseña", widget=forms.PasswordInput)
+    password1 = forms.CharField(label="Contraseña", widget=forms.PasswordInput, min_length=8, strip=False)
+    password2 = forms.CharField(label="Repite la contraseña", widget=forms.PasswordInput, strip=False)
 
     class Meta:
         model = Reclutador

@@ -46,13 +46,10 @@ def metricas_empresa(empresa_id):
     return _metricas(datos_panel_empresa(empresa_id, localdate()))
 
 
-@empresa_required
-@require_http_methods(["GET"])
-def dashboard(request):
-    empresa = empresa_para_publicacion(empresa_de_reclutador(request.user.pk))
+def contexto_dashboard(empresa):
     contexto = {"empresa": empresa}
     if empresa is None:
-        return render(request, "empresas/dashboard.html", contexto)
+        return contexto
     contexto.update(puede_publicar=empresa.activa, completitud=empresa.completitud)
     if empresa.activa:
         datos = datos_panel_empresa(empresa.id, localdate())
@@ -73,7 +70,14 @@ def dashboard(request):
             atencion=_resumen_atencion(filas),
             transparencia_resumen=_resumen_transparencia(filas, suma, agregado),
         )
-    return render(request, "empresas/dashboard.html", contexto)
+    return contexto
+
+
+@empresa_required
+@require_http_methods(["GET"])
+def dashboard(request):
+    empresa = empresa_para_publicacion(empresa_de_reclutador(request.user.pk))
+    return render(request, "empresas/dashboard.html", contexto_dashboard(empresa))
 
 
 def _resumen_atencion(convs):
