@@ -141,21 +141,41 @@ def decidir_revision(actor, convocatoria_id, accion, comentario=""):
     }
 
 
+def _motivo_omision(conv):
+    if conv is None:
+        return "no_encontrada"
+    if conv.estado != ESTADO_PENDIENTE:
+        return "estado_invalido"
+    if flujo.calcular_alertas(conv):
+        return "con_alertas"
+    return None
+
+
+def _aprobar_lote(actor, ids, *, solo_bandeja=False):
+    _exigir_admin(actor)
+    solicitadas = sorted(set(ids))
+    consulta = Convocatoria.objects.select_for_update().filter(id__in=solicitadas).order_by("id")
+    if solo_bandeja:
+        consulta = consulta.filter(estado__in=(ESTADO_PENDIENTE, ESTADO_OBSERVADA))
+    convocatorias = {conv.pk: conv for conv in consulta}
+    aprobadas, omitidas = [], []
+    for identificador in convocatorias if solo_bandeja else solicitadas:
+        conv = convocatorias.get(identificador)
+        motivo = _motivo_omision(conv)
+        if motivo:
+            omitidas.append({"id": identificador, "motivo": motivo})
+        else:
+            flujo.aprobar(conv)
+            aprobadas.append(identificador)
+    return {"aprobadas": aprobadas, "omitidas": omitidas}
+
+
 @transaction.atomic
 def aprobar_lote(actor, ids):
-    _exigir_admin(actor)
-    convocatorias = Convocatoria.objects.select_for_update().filter(
-        id__in=ids, estado__in=[ESTADO_PENDIENTE, ESTADO_OBSERVADA]
-    ).order_by("id")
-    aprobados, omitidos = [], []
-    for conv in convocatorias:
-        if flujo.calcular_alertas(conv):
-            omitidos.append(conv.pk)
-            continue
-        try:
-            flujo.aprobar(conv)
-        except TransicionInvalida:
-            omitidos.append(conv.pk)
-        else:
-            aprobados.append(conv.pk)
-    return {"aprobados": aprobados, "omitidos": omitidos}
+    resultado = _aprobar_lote(actor, ids, solo_bandeja=True)
+    return {"aprobados": resultado["aprobadas"], "omitidos": [item["id"] for item in resultado["omitidas"]]}
+
+
+@transaction.atomic
+def aprobar_lote_rest(actor, ids):
+    return _aprobar_lote(actor, ids)
