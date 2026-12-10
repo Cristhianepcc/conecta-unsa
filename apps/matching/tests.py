@@ -17,7 +17,9 @@ from apps.usuarios.models import (
 )
 from apps.notificaciones.services import construir_resumen
 
-from . import services
+from apps.convocatorias.aplicacion.consultas import candidata_por_id, candidatas_vigentes
+from .aplicacion import recomendaciones as services
+from .dominio.politicas import PESO_CREDENCIAL_VERIFICADA
 
 User = get_user_model()
 
@@ -56,20 +58,18 @@ class Gate1Tests(BaseMatching):
         """CA-1: un estudiante no es elegible para 'empleo'."""
         self._conv(constants.TIPO_EMPLEO, [self.sistemas], titulo="Empleo")
         user = self._egresado(self.sistemas, estado="estudiante", username="est")
-        qs = services.elegibles_por_estado(user)
-        self.assertEqual(qs.count(), 0)
+        self.assertEqual(services.feed(user.pk).total, 0)
 
     def test_ca1__egresado_no_ve_preprofesional(self):
         """CA-1: un egresado no es elegible para 'práctica preprofesional'."""
         self._conv(constants.TIPO_PRACTICA_PREPROFESIONAL, [self.sistemas], titulo="Preprof")
         user = self._egresado(self.sistemas, estado="egresado", username="egr")
-        qs = services.elegibles_por_estado(user)
-        self.assertEqual(qs.count(), 0)
+        self.assertEqual(services.feed(user.pk).total, 0)
 
     def test_ca1__egresado_si_ve_empleo(self):
         self._conv(constants.TIPO_EMPLEO, [self.sistemas], titulo="Empleo")
         user = self._egresado(self.sistemas, estado="egresado", username="egr2")
-        self.assertEqual(services.elegibles_por_estado(user).count(), 1)
+        self.assertEqual(services.feed(user.pk).total, 1)
 
     def test_ca7__matriz_desde_bd(self):
         """CA-7: la elegibilidad sale de ReglaElegibilidad (config-as-data)."""
@@ -84,16 +84,14 @@ class Gate2Tests(BaseMatching):
         self._conv(constants.TIPO_EMPLEO, [self.sistemas], titulo="Para Sistemas")
         self._conv(constants.TIPO_EMPLEO, [self.medicina], titulo="Para Medicina")
         user = self._egresado(self.sistemas, username="sis")
-        qs = services.elegibles_por_carrera(user)
-        titulos = set(qs.values_list("titulo", flat=True))
+        titulos = {item.convocatoria.titulo for item in services.feed(user.pk).items}
         self.assertEqual(titulos, {"Para Sistemas"})
 
     def test_ca2__carreras_extra_amplian_feed(self):
         self._conv(constants.TIPO_EMPLEO, [self.medicina], titulo="Para Medicina")
         user = self._egresado(self.sistemas, username="sis2")
         user.perfil_talento.carreras_extra.create(carrera_id=self.medicina.pk)
-        qs = services.elegibles_por_carrera(user)
-        self.assertEqual(qs.count(), 1)
+        self.assertEqual(services.feed(user.pk).total, 1)
 
 
 class Layer3Tests(BaseMatching):
@@ -105,11 +103,12 @@ class Layer3Tests(BaseMatching):
         Credencial.objects.create(
             perfil=user.perfil_talento, tipo="representacion", detalle="Delegado 2024"
         )
-        feed = services.feed(user)
-        primero, puntaje, motivos = feed[0]
-        self.assertEqual(primero, trainee)  # representación potencia trainee
-        self.assertGreater(puntaje, 0)
-        self.assertTrue(any("Delegado" in m for m in motivos))
+        with self.assertNumQueries(8):
+            feed = services.feed(user.pk)
+        primero = feed.items[0]
+        self.assertEqual(primero.convocatoria.id, trainee.pk)
+        self.assertGreater(primero.puntaje, 0)
+        self.assertTrue(any("Delegado" in m for m in primero.motivos))
 
     def test_ca4__credencial_verificada_pesa_mas(self):
         conv = self._conv(constants.TIPO_BECA, [self.sistemas], titulo="Beca")
@@ -117,8 +116,8 @@ class Layer3Tests(BaseMatching):
         Credencial.objects.create(
             perfil=user.perfil_talento, tipo="tesis", detalle="Tesis", fuente=FUENTE_VERIFICADO
         )
-        _, puntaje, _ = services.rankear(user, Convocatoria.objects.filter(pk=conv.pk))[0]
-        self.assertEqual(puntaje, services.PESO_CREDENCIAL_VERIFICADA)
+        resultado = services.evaluar(user.pk, candidata_por_id(conv.pk))
+        self.assertEqual(resultado.puntaje, PESO_CREDENCIAL_VERIFICADA)
 
 
 class FeedSinPerfilTests(BaseMatching):
@@ -127,8 +126,7 @@ class FeedSinPerfilTests(BaseMatching):
         self._conv(constants.TIPO_EMPLEO, [self.sistemas], titulo="Empleo")
         user = User.objects.create_user("vacio", email="vacio@gmail.com", password="x")
         # Sin PerfilTalento con carrera/estado → no crashea y devuelve el feed.
-        feed = services.feed(user)
-        self.assertEqual(len(feed), 1)
+        self.assertEqual(services.feed(user.pk).total, 1)
 
 
 class AlcanceTests(BaseMatching):
@@ -139,7 +137,7 @@ class AlcanceTests(BaseMatching):
         self._egresado(self.sistemas, estado="titulado", username="a2")
         self._egresado(self.sistemas, estado="estudiante", username="a3")  # no califica empleo
         self._egresado(self.medicina, estado="egresado", username="a4")    # otra carrera
-        self.assertEqual(services.alcance(conv), 2)
+        self.assertEqual(services.alcance(candidata_por_id(conv.pk)), 2)
 
 
 class VigenciaFeedTests(BaseMatching):
@@ -156,7 +154,7 @@ class VigenciaFeedTests(BaseMatching):
             fecha_limite=date.today() - timedelta(days=1),
         )
         user = self._egresado(self.sistemas, username="vig")
-        ids = [c.id for c, _p, _m in services.feed(user)]
+        ids = [item.convocatoria.id for item in services.feed(user.pk).items]
         self.assertIn(vigente.id, ids)
         self.assertNotIn(vencida.id, ids)
 
@@ -181,7 +179,7 @@ class VigenciaFeedTests(BaseMatching):
             constants.TIPO_EMPLEO, [self.sistemas], titulo="Sin fecha", fecha_limite=None
         )
         user = self._egresado(self.sistemas, username="nofecha")
-        ids = [c.id for c, _p, _m in services.feed(user)]
+        ids = [item.convocatoria.id for item in services.feed(user.pk).items]
         self.assertIn(sin_fecha.id, ids)
 
     def test__publicadas_solo_vigentes(self):
@@ -190,4 +188,4 @@ class VigenciaFeedTests(BaseMatching):
             constants.TIPO_EMPLEO, [self.sistemas], titulo="Vencida",
             fecha_limite=date.today() - timedelta(days=1),
         )
-        self.assertEqual(services.convocatorias_publicadas().count(), 0)
+        self.assertEqual(len(candidatas_vigentes(date.today())), 0)

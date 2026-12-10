@@ -8,7 +8,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.urls import reverse
 
-from apps.matching import services as matching
+from apps.matching.aplicacion.recomendaciones import feed
 from apps.usuarios.models import PerfilTalento
 
 from .models import (
@@ -65,8 +65,8 @@ def construir_resumen(usuario) -> list:
     El feed ya aplica Gate 1/2, ranking y categorías silenciadas (CA-1/CA-4).
     """
     enviadas = _convocatorias_ya_enviadas(usuario)
-    items = matching.feed(usuario)
-    return [conv for conv, _puntaje, _motivos in items if conv.id not in enviadas]
+    items = feed(usuario.pk).items
+    return [item.convocatoria for item in items if item.convocatoria.id not in enviadas]
 
 
 def _enviar_correo(usuario, convocatorias) -> None:
@@ -96,7 +96,7 @@ def enviar_resumen_a(usuario) -> bool:
     _enviar_correo(usuario, convocatorias)
 
     log = ResumenSemanalLog.objects.create(usuario=usuario)
-    log.convocatorias.set(convocatorias)
+    log.convocatorias.set(convocatoria.id for convocatoria in convocatorias)
     notificar(
         usuario,
         f"Tu resumen semanal tiene {len(convocatorias)} oportunidad(es).",

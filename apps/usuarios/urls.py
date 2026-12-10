@@ -1,5 +1,7 @@
 from django.urls import path
 
+from conecta_unsa.composicion import talento
+
 from . import views
 
 app_name = "usuarios"
@@ -12,9 +14,9 @@ urlpatterns = [
     path("post-login/", views.post_login, name="post_login"),
     path("logout/", views.logout_view, name="logout"),
     path("completar-perfil/", views.completar_perfil, name="completar_perfil"),
-    path("dashboard/", views.dashboard, name="dashboard"),
-    path("guardadas/", views.guardadas, name="guardadas"),
-    path("historial/", views.historial, name="historial"),
+    path("dashboard/", talento.dashboard, name="dashboard"),
+    path("guardadas/", talento.guardadas, name="guardadas"),
+    path("historial/", talento.historial, name="historial"),
     path("ayuda/", views.ayuda, name="ayuda"),
     # 07 — Perfil y credencial
     path("perfil/", views.perfil, name="perfil"),

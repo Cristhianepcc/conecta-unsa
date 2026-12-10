@@ -72,7 +72,8 @@ def metricas_empresa(empresa: Empresa) -> dict:
         INTERACCION_VISTA,
         InteraccionConvocatoria,
     )
-    from apps.matching.services import alcance
+    from apps.convocatorias.aplicacion.consultas import proyectar
+    from apps.matching.aplicacion.recomendaciones import alcance
 
     hoy = timezone.localdate()
     sem_ini = hoy - timedelta(days=7)
@@ -96,7 +97,7 @@ def metricas_empresa(empresa: Empresa) -> dict:
         "activas": activas.count(),
         "publicadas": convs.filter(estado=ESTADO_PUBLICADA).count(),
         "total": convs.count(),
-        "alcance": sum(alcance(c) for c in activas),
+        "alcance": sum(alcance(c) for c in proyectar(activas)),
         "vistas": _con_tendencia(INTERACCION_VISTA),
         "guardadas": _con_tendencia(INTERACCION_GUARDADA),
     }
