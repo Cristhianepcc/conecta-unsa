@@ -14,8 +14,8 @@ from apps.empresas.models import ESTADO_ACTIVA, Empresa
 from apps.taxonomia.models import Carrera
 from apps.usuarios.models import PerfilTalento
 
-from . import services
-from .models import Notificacion, ResumenSemanalLog, TIPO_OBSERVADA
+from .aplicacion import avisos, resumenes
+from .models import ConvocatoriaEnviada, Notificacion, ResumenSemanalLog, TIPO_OBSERVADA
 
 User = get_user_model()
 
@@ -58,19 +58,20 @@ class ResumenTests(BaseNotif):
         self._conv(titulo="Empleo B")
         user = self._egresado()
         mail.outbox = []
-        enviado = services.enviar_resumen_a(user)
+        enviado = resumenes.enviar_resumen_a(user.pk)
         self.assertTrue(enviado)
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, [user.email])
         self.assertIn("Empleo A", mail.outbox[0].body)
+        self.assertIn("Hola Ana", mail.outbox[0].body)
 
     def test_ca3__sin_novedades_no_envia(self):
         """CA-3: sin convocatorias nuevas, no se envía correo."""
         self._conv(titulo="Empleo A")
         user = self._egresado()
-        self.assertTrue(services.enviar_resumen_a(user))  # primera vez sí
+        self.assertTrue(resumenes.enviar_resumen_a(user.pk))  # primera vez sí
         mail.outbox = []
-        self.assertFalse(services.enviar_resumen_a(user))  # ya las recibió → no reenvía
+        self.assertFalse(resumenes.enviar_resumen_a(user.pk))  # ya las recibió → no reenvía
         self.assertEqual(len(mail.outbox), 0)
 
     def test_ca4__respeta_silenciadas(self):
@@ -79,20 +80,25 @@ class ResumenTests(BaseNotif):
         user = self._egresado()
         user.perfil_talento.categorias_silenciadas = [constants.TIPO_VOLUNTARIADO]
         user.perfil_talento.save()
-        convs = services.construir_resumen(user)
+        convs = resumenes.construir_resumen(user.pk)
         self.assertEqual(convs, [])
 
     def test_ca4__frecuencia_ninguna_no_envia(self):
         self._conv(titulo="Empleo A")
         user = self._egresado(frecuencia="ninguna")
-        self.assertFalse(services.enviar_resumen_a(user))
+        self.assertFalse(resumenes.enviar_resumen_a(user.pk))
 
     def test_ca6__registra_log(self):
         """CA-6: cada envío se registra para auditoría."""
-        self._conv(titulo="Empleo A")
+        convocatoria = self._conv(titulo="Empleo A")
         user = self._egresado()
-        services.enviar_resumen_a(user)
+        resumenes.enviar_resumen_a(user.pk)
         self.assertEqual(ResumenSemanalLog.objects.filter(usuario=user).count(), 1)
+        log = ResumenSemanalLog.objects.get(usuario=user)
+        self.assertEqual(list(log.envios.values_list("convocatoria_id", flat=True)), [convocatoria.pk])
+        convocatoria.delete()
+        self.assertTrue(ResumenSemanalLog.objects.filter(pk=log.pk).exists())
+        self.assertFalse(ConvocatoriaEnviada.objects.filter(resumen=log).exists())
 
     def test__comando_enviar_resumenes(self):
         self._conv(titulo="Empleo A")
@@ -121,9 +127,9 @@ class InAppTests(BaseNotif):
     def test_ca5__evento_crea_notificacion_inapp(self):
         """CA-5: un evento relevante crea una notificación in-app."""
         user = self._egresado()
-        services.notificar(user, "Nueva convocatoria para ti", tipo="nueva_pertinente")
+        avisos.notificar(user.pk, "Nueva convocatoria para ti", tipo="nueva_pertinente")
         self.assertEqual(Notificacion.objects.filter(usuario=user, leido=False).count(), 1)
-        self.assertEqual(services.no_leidas(user), 1)
+        self.assertEqual(avisos.no_leidas(user.pk), 1)
 
     def test_ca5__observacion_notifica_a_empresa(self):
         """CA-5/CA-6 (06): observar una convocatoria notifica al reclutador."""
@@ -146,10 +152,10 @@ class InAppTests(BaseNotif):
 
     def test__marca_leidas_al_abrir(self):
         user = self._egresado()
-        services.notificar(user, "Aviso")
+        avisos.notificar(user.pk, "Aviso")
         self.client.force_login(user)
         self.client.get("/notificaciones/")
-        self.assertEqual(services.no_leidas(user), 0)
+        self.assertEqual(avisos.no_leidas(user.pk), 0)
 
 
 class MensajesInstitucionalesTests(BaseNotif):
@@ -166,8 +172,8 @@ class MensajesInstitucionalesTests(BaseNotif):
     def test__solo_muestra_los_institucionales(self):
         """La bandeja institucional solo lista mensajes de tipo general; ignora operativos."""
         user = self._egresado()
-        services.notificar(user, "Comunicado oficial UNSA", tipo="general")
-        services.notificar(user, "Nueva convocatoria para ti", tipo="nueva_pertinente")
+        avisos.notificar(user.pk, "Comunicado oficial UNSA", tipo="general")
+        avisos.notificar(user.pk, "Nueva convocatoria para ti", tipo="nueva_pertinente")
         self.client.force_login(user)
         resp = self.client.get("/notificaciones/institucionales/")
         self.assertEqual(resp.status_code, 200)
@@ -178,9 +184,26 @@ class MensajesInstitucionalesTests(BaseNotif):
     def test__abrir_marca_leidos_los_institucionales(self):
         """Al abrir la bandeja, los comunicados quedan marcados como leídos."""
         user = self._egresado()
-        services.notificar(user, "Comunicado oficial UNSA", tipo="general")
+        avisos.notificar(user.pk, "Comunicado oficial UNSA", tipo="general")
         self.client.force_login(user)
         self.client.get("/notificaciones/institucionales/")
         self.assertEqual(
             Notificacion.objects.filter(usuario=user, tipo="general", leido=False).count(), 0
         )
+
+
+class BuzonContratoTests(BaseNotif):
+    def test_marcado_se_limita_al_usuario_y_a_los_ids(self):
+        actor = self._egresado("actor")
+        otro = self._egresado("otro")
+        aviso = avisos.notificar(actor.pk, "Comunicado")
+        ajeno = avisos.notificar(otro.pk, "Ajeno")
+        operativo = avisos.notificar(actor.pk, "Operativo", tipo="nueva_pertinente")
+
+        buzon = avisos.buzon(actor.pk, "institucional", 5)
+        self.assertEqual([item.id for item in buzon.items], [aviso])
+        self.assertEqual(buzon.sin_leer, 1)
+        self.assertEqual(avisos.marcar_leidas(actor.pk, []), 0)
+        self.assertEqual(avisos.marcar_leidas(actor.pk, [aviso, ajeno]), 1)
+        avisos_pendientes = Notificacion.objects.filter(leido=False).values_list("id", flat=True)
+        self.assertCountEqual(avisos_pendientes, [operativo, ajeno])

@@ -9,8 +9,8 @@ El mensaje aparece en la bandeja «Mensajes institucionales» de cada egresado.
 from django.core.management.base import BaseCommand
 
 from apps.notificaciones.models import TIPO_GENERAL
-from apps.notificaciones.services import notificar
-from apps.usuarios.models import PerfilTalento
+from apps.notificaciones.aplicacion.avisos import notificar
+from apps.usuarios.aplicacion.contratos import destinatarios_con_talento
 
 
 class Command(BaseCommand):
@@ -24,7 +24,7 @@ class Command(BaseCommand):
         mensaje = opts["mensaje"]
         url = opts["url"]
         n = 0
-        for talento in PerfilTalento.objects.select_related("usuario"):
-            notificar(talento.usuario, mensaje, tipo=TIPO_GENERAL, url=url)
+        for destinatario in destinatarios_con_talento("comunicado"):
+            notificar(destinatario.usuario_id, mensaje, tipo=TIPO_GENERAL, url=url)
             n += 1
         self.stdout.write(self.style.SUCCESS(f"Comunicado enviado a {n} egresado(s)."))

@@ -16,7 +16,7 @@ from django.core.management.base import BaseCommand
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.convocatorias.models import ESTADO_PUBLICADA, Convocatoria
+from conecta_unsa.composicion.semillas_notificaciones import candidatas_demo, pendientes_demo
 from apps.notificaciones.models import (
     TIPO_FECHA_LIMITE,
     TIPO_GENERAL,
@@ -53,10 +53,7 @@ class Command(BaseCommand):
         if egresado is None:
             return 0
 
-        pub = Convocatoria.objects.filter(estado=ESTADO_PUBLICADA)
-        c_datos = pub.filter(titulo__icontains="Trainee de Datos").first() or pub.first()
-        c_mkt = pub.filter(titulo__icontains="Marketing").first() or pub.last()
-        c_fin = pub.filter(titulo__icontains="Finanzas").first() or pub.first()
+        c_datos, c_mkt, c_fin = candidatas_demo()
         avisos = [
             (
                 TIPO_NUEVA_PERTINENTE,
@@ -125,7 +122,7 @@ class Command(BaseCommand):
         usuario = User.objects.filter(username="demo_admin").first()
         if usuario is None:
             return 0
-        pendientes = Convocatoria.objects.filter(estado="pendiente").count()
+        pendientes = pendientes_demo()
         avisos = [
             (
                 TIPO_GENERAL,

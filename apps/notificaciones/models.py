@@ -45,9 +45,6 @@ class ResumenSemanalLog(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
         related_name="resumenes", verbose_name="usuario",
     )
-    convocatorias = models.ManyToManyField(
-        "convocatorias.Convocatoria", related_name="resumenes", verbose_name="convocatorias"
-    )
     enviado_en = models.DateTimeField("enviado", auto_now_add=True)
 
     class Meta:
@@ -57,3 +54,17 @@ class ResumenSemanalLog(models.Model):
 
     def __str__(self):
         return f"Resumen a {self.usuario} ({self.enviado_en:%Y-%m-%d})"
+
+
+class ConvocatoriaEnviada(models.Model):
+    """Vínculo propio del historial de un resumen."""
+
+    resumen = models.ForeignKey(
+        ResumenSemanalLog, on_delete=models.CASCADE,
+        db_column="resumensemanallog_id", related_name="envios",
+    )
+    convocatoria_id = models.BigIntegerField(db_index=True)
+
+    class Meta:
+        db_table = "notificaciones_resumensemanallog_convocatorias"
+        unique_together = [("resumen", "convocatoria_id")]

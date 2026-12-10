@@ -2,7 +2,7 @@
 
 from django.core.management.base import BaseCommand
 
-from apps.notificaciones.services import enviar_resumenes
+from apps.notificaciones.aplicacion.resumenes import enviar_resumenes
 
 
 class Command(BaseCommand):
