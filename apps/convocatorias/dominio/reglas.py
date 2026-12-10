@@ -91,24 +91,30 @@ def validar_legal(conv, parametros) -> list[str]:
 
     Cubre CA-3 (campos según tipo), CA-4 (pago ≥ RMV) y CA-5 (voluntariado sin pago).
     """
-    errores: list[str] = []
+    return [mensaje for mensajes in errores_legales(conv, parametros).values() for mensaje in mensajes]
+
+
+def errores_legales(conv, parametros) -> dict[str, list[str]]:
     regla = REGLAS_POR_TIPO.get(conv.tipo)
     if not regla:
-        errores.append("Tipo de convocatoria no soportado.")
-        return errores
+        return {"tipo": ["Tipo de convocatoria no soportado."]}
 
-    errores.extend(_validar_campos_tipo(conv, regla))
-    errores.extend(_validar_pago(conv, regla, parametros))
-    errores.extend(_validar_jornada(conv, regla, parametros))
+    errores = _validar_campos_tipo(conv, regla)
+    pago = _validar_pago(conv, regla, parametros)
+    jornada = _validar_jornada(conv, regla, parametros)
+    if pago:
+        errores["subvencion_remuneracion"] = pago
+    if jornada:
+        errores["jornada_horas"] = jornada
     return errores
 
 
-def _validar_campos_tipo(conv, regla: dict) -> list[str]:
-    errores = []
+def _validar_campos_tipo(conv, regla: dict) -> dict[str, list[str]]:
+    errores = {}
     for campo in regla["requeridos"]:
         if not _campo_presente(conv, campo):
             etiqueta = ETIQUETAS_CAMPO.get(campo, campo)
-            errores.append(f"Para este tipo es obligatorio: {etiqueta}.")
+            errores[campo] = [f"Para este tipo es obligatorio: {etiqueta}."]
     return errores
 
 

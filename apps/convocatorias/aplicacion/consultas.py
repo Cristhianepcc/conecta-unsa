@@ -8,10 +8,10 @@ from django.utils import timezone
 
 from apps.core.aplicacion.configuracion import pesos_transparencia
 from apps.core.constants import TIPOS_CONVOCATORIA
-from apps.empresas.aplicacion.contratos import EmpresaFicha, fichas_empresa
+from apps.empresas.aplicacion.contratos import EmpresaFicha, empresa_de_reclutador, fichas_empresa
 from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
 
-from apps.convocatorias.dominio.estados import ESTADOS, MODALIDADES, ESTADO_PUBLICADA
+from apps.convocatorias.dominio.estados import ESTADOS, MODALIDADES, ESTADO_CADUCADA, ESTADO_PUBLICADA
 from apps.convocatorias.infraestructura.consultas import vigentes_en
 from apps.convocatorias.interacciones import guardadas_de, historial_de
 from apps.convocatorias.models import (
@@ -95,6 +95,35 @@ def detalle(actor, convocatoria_id):
     if ficha is None:
         raise NoEncontrada(convocatoria_id)
     return ficha
+
+
+def detalle_visible(actor, convocatoria_id):
+    ficha = detalle(actor, convocatoria_id)
+    if ficha.estado == ESTADO_PUBLICADA or actor.rol == "admin":
+        return ficha
+    if actor.rol == "reclutador" and empresa_de_reclutador(actor.usuario_id) == ficha.empresa_id:
+        return ficha
+    raise NoEncontrada(convocatoria_id)
+
+
+def fijar_guardado(actor, convocatoria_id, guardada):
+    if not guardada:
+        guardadas_propias = InteraccionConvocatoria.objects.filter(
+            usuario_id=actor.usuario_id, convocatoria_id=convocatoria_id, tipo=INTERACCION_GUARDADA,
+        )
+        eliminadas, _ = guardadas_propias.delete()
+        if eliminadas:
+            return False
+    detalle_visible(actor, convocatoria_id)
+    if guardada:
+        InteraccionConvocatoria.objects.get_or_create(
+            usuario_id=actor.usuario_id, convocatoria_id=convocatoria_id, tipo=INTERACCION_GUARDADA,
+        )
+    return guardada
+
+
+def referencias_visibles(fichas):
+    return tuple(ficha for ficha in fichas if ficha.estado in (ESTADO_PUBLICADA, ESTADO_CADUCADA))
 
 
 def carreras_de_ficha(ficha):

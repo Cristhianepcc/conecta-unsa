@@ -10,6 +10,10 @@ def validar_legal(conv: Convocatoria) -> list[str]:
     return reglas.validar_legal(conv, parametros_convocatoria())
 
 
+def errores_legales(conv: Convocatoria) -> dict[str, list[str]]:
+    return reglas.errores_legales(conv, parametros_convocatoria())
+
+
 def calcular_transparencia(conv: Convocatoria) -> int:
     return transparencia.calcular_transparencia(conv, pesos_transparencia())
 

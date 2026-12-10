@@ -9,8 +9,10 @@ from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
 
 from apps.convocatorias import flujo
 from apps.convocatorias.aplicacion.consultas import NoEncontrada, proyectar
+from apps.convocatorias.aplicacion.destino import tipo_destino
+from apps.convocatorias.dominio.estados import ESTADO_CADUCADA, ESTADO_RECHAZADA, MODALIDADES
 from apps.convocatorias.models import CREADA_POR_EMPRESA, Convocatoria
-from apps.convocatorias.services import faltantes_nivel_1, puntos_por_criterio, validar_legal
+from apps.convocatorias.services import errores_legales, faltantes_nivel_1, puntos_por_criterio, validar_legal
 
 
 CAMPOS_EDITABLES = (
@@ -58,16 +60,33 @@ def contexto_editor(actor, convocatoria_id=None):
     return {"empresa": empresa, "conv": ficha, "puntos_transp": puntos_por_criterio()}
 
 
-def _aplicar(conv, campos, carreras_objetivo):
+def _aplicar(conv, campos, carreras_objetivo, *, validar_antes=False):
     desconocidos = campos.keys() - set(CAMPOS_EDITABLES)
     if desconocidos:
         raise ValidationError({campo: "El campo no es editable" for campo in desconocidos})
-    ids = tuple(dict.fromkeys(carreras_objetivo))
-    if len(carreras_por_ids(ids)) != len(ids):
-        raise ValidationError({"carreras_objetivo": "Seleccione carreras existentes."})
+    ids = tuple(dict.fromkeys(carreras_objetivo)) if carreras_objetivo is not None else None
+    if ids is not None:
+        carreras = carreras_por_ids(ids)
+        if len(carreras) != len(ids) or (validar_antes and any(not carrera.activa for carrera in carreras.values())):
+            raise ValidationError({"carreras_objetivo": "Selecciona carreras activas del catálogo."})
     for campo, valor in campos.items():
         setattr(conv, campo, valor)
     conv.full_clean()
+    if validar_antes:
+        errores = {
+            campo: ["Completa este campo para publicar."] for campo in faltantes_nivel_1(conv)
+        }
+        errores.update(errores_legales(conv))
+        if conv.medio_postulacion and tipo_destino(conv.medio_postulacion) is None:
+            errores["medio_postulacion"] = ["Usa una URL HTTP(S) o un correo válido."]
+        if errores:
+            raise ValidationError(errores)
+        conv.save()
+        if ids is not None:
+            conv.reemplazar_carreras_objetivo(ids)
+        flujo.procesar_envio(conv)
+        ficha, = proyectar([conv])
+        return ficha
     # El flujo HTML guarda los campos válidos del formulario aun cuando falta la validación de negocio.
     conv.save()
     conv.reemplazar_carreras_objetivo(ids)
@@ -90,3 +109,25 @@ def enviar(actor, campos, carreras_objetivo=()):
 def corregir_y_reenviar(actor, convocatoria_id, campos, carreras_objetivo=()):
     conv = _convocatoria(_empresa(actor), convocatoria_id, bloquear=True)
     return _aplicar(conv, campos, carreras_objetivo)
+
+class EstadoTerminal(ValueError):
+    pass
+
+
+@transaction.atomic
+def publicar_rest(actor, campos, carreras_objetivo=()):
+    contexto = contexto_editor(actor)
+    convocatoria = Convocatoria(empresa_id=contexto["empresa"].id, creada_por=CREADA_POR_EMPRESA)
+    return _aplicar(convocatoria, campos, carreras_objetivo, validar_antes=True)
+
+
+@transaction.atomic
+def corregir_rest(actor, identificador, campos, carreras_objetivo=None):
+    empresa_id = _empresa(actor)
+    convocatoria = _convocatoria(empresa_id, identificador, bloquear=True)
+    empresa = empresa_para_publicacion(empresa_id)
+    if not empresa or not empresa.activa:
+        raise PermissionError("La empresa todavía no puede publicar")
+    if convocatoria.estado in (ESTADO_CADUCADA, ESTADO_RECHAZADA):
+        raise EstadoTerminal
+    return _aplicar(convocatoria, campos, carreras_objetivo, validar_antes=True)

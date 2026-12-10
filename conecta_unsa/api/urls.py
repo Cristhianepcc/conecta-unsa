@@ -1,6 +1,6 @@
 from django.urls import path, re_path
 
-from . import autenticacion, catalogos, empresas, usuarios
+from . import autenticacion, catalogos, convocatorias, empresas, usuarios
 from .base import ruta_inexistente
 
 
@@ -22,5 +22,11 @@ urlpatterns = [
     path("empresas/", empresas.NuevaEmpresa.as_view(), name="empresas"),
     path("empresas/me/", empresas.EmpresaPropia.as_view(), name="empresa-me"),
     path("empresas/me/dashboard/", empresas.DashboardEmpresa.as_view(), name="empresa-dashboard"),
+    path("convocatorias/", convocatorias.NuevaConvocatoria.as_view(), name="convocatorias"),
+    path("convocatorias/guardadas/", convocatorias.Guardadas.as_view(), name="guardadas"),
+    path("convocatorias/historial/", convocatorias.Historial.as_view(), name="historial"),
+    path("convocatorias/<int:id>/", convocatorias.Convocatoria.as_view(), name="convocatoria"),
+    path("convocatorias/<int:id>/postulacion/", convocatorias.Postulacion.as_view(), name="postulacion"),
+    path("convocatorias/<int:id>/guardado/", convocatorias.Guardado.as_view(), name="guardado"),
     re_path(r"^.*$", ruta_inexistente),
 ]
