@@ -1,0 +1,371 @@
+{
+  "info": {
+    "name": "Notificaciones",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CONECTA UNSA · Práctica 08 · Issue #35 · Responsable asignado: Cristhianepcc"
+  },
+  "item": [
+    {
+      "name": "Buzón y confirmación de lectura",
+      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "item": [
+        {
+          "name": "[NOT-01] Consultar el buzón propio",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un usuario con una notificación propia no leída y otra notificación que pertenece a una cuenta distinta.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"not_propia_id\",\"not_ajena_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un usuario con una notificación propia no leída y otra notificación que pertenece a una cuenta distinta.",
+                  "// WHEN: GET /api/v1/notificaciones/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el buzón contiene la propia aún no leída y excluye la ajena\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    const propia = data.items.find(item => item.id === Number(pm.variables.get(\"not_propia_id\")));",
+                  "    pm.expect(propia).to.be.an(\"object\");",
+                  "    pm.expect(propia.leido).to.equal(false);",
+                  "    pm.expect(data.items.map(item => item.id)).not.to.include(Number(pm.variables.get(\"not_ajena_id\")));",
+                  "    pm.expect(data.sin_leer).to.be.at.least(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notificaciones/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notificaciones",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-01] Consultar el buzón propio\n\nGIVEN: un usuario con una notificación propia no leída y otra notificación que pertenece a una cuenta distinta.\n\nWHEN: GET /api/v1/notificaciones/.\n\nTHEN: HTTP 200. el buzón contiene la propia aún no leída y excluye la ajena."
+          }
+        },
+        {
+          "name": "[NOT-01] Leer comunicados institucionales",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un usuario con un comunicado general y una notificación operativa propios.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"not_institucional_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un usuario con un comunicado general y una notificación operativa propios.",
+                  "// WHEN: GET /api/v1/notificaciones/?canal=institucionales",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el canal contiene solo el tipo general\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.items.map(item => item.id)).to.include(Number(pm.variables.get(\"not_institucional_id\")));",
+                  "    pm.expect(data.items.every(item => item.tipo === \"general\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notificaciones/?canal=institucionales",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notificaciones",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "canal",
+                  "value": "institucionales"
+                }
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-01] Leer comunicados institucionales\n\nGIVEN: un usuario con un comunicado general y una notificación operativa propios.\n\nWHEN: GET /api/v1/notificaciones/?canal=institucionales.\n\nTHEN: HTTP 200. el canal contiene solo el tipo general."
+          }
+        },
+        {
+          "name": "[NOT-02] Marcar como leída solo una notificación propia",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un usuario con una notificación propia y otra ajena, ambas sin leer.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"not_propia_id\",\"not_ajena_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "pm.variables.set(\"cuerpo_bdd\", JSON.stringify({ \"ids\": [Number(pm.variables.get(\"not_propia_id\")), Number(pm.variables.get(\"not_ajena_id\"))] }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un usuario con una notificación propia y otra ajena, ambas sin leer.",
+                  "// WHEN: PATCH /api/v1/notificaciones/lectura/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el resultado informa exactamente una actualización y devuelve el nuevo contador\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.actualizadas).to.eql(1);",
+                  "    pm.expect(data.sin_leer).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_bdd}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/notificaciones/lectura/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notificaciones",
+                "lectura",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-02] Marcar como leída solo una notificación propia\n\nGIVEN: un usuario con una notificación propia y otra ajena, ambas sin leer.\n\nWHEN: PATCH /api/v1/notificaciones/lectura/.\n\nTHEN: HTTP 200. el resultado informa exactamente una actualización y devuelve el nuevo contador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"ids\": [\n    {{not_propia_id}},\n    {{not_ajena_id}}\n  ]\n}\n```"
+          }
+        },
+        {
+          "name": "[NOT-02] Requerir autenticación para actualizar el buzón",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un cliente sin JWT.",
+                  "const requeridas = [\"base_url\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un cliente sin JWT.",
+                  "// WHEN: PATCH /api/v1/notificaciones/lectura/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 401\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(401);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el error indica que falta autenticación\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"no_autenticado\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/notificaciones/lectura/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notificaciones",
+                "lectura",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-02] Requerir autenticación para actualizar el buzón\n\nGIVEN: un cliente sin JWT.\n\nWHEN: PATCH /api/v1/notificaciones/lectura/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
+          }
+        }
+      ]
+    }
+  ]
+}

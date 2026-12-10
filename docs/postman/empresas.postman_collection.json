@@ -1,0 +1,719 @@
+{
+  "info": {
+    "name": "Empresas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CONECTA UNSA · Práctica 08 · Issue #35 · Responsable asignado: Cristhianepcc"
+  },
+  "item": [
+    {
+      "name": "Registro de empresa",
+      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "item": [
+        {
+          "name": "[EMP-01] Registrar una empresa y su reclutador",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un RUC sintético de once dígitos y un nombre de usuario de prueba disponibles.",
+                  "const requeridas = [\"base_url\",\"ruc_nuevo\",\"reclutador_nuevo\",\"password_registro\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "pm.variables.set(\"cuerpo_bdd\", JSON.stringify({ \"empresa\": { \"ruc\": pm.variables.get(\"ruc_nuevo\"), \"razon_social\": \"Empresa Sintética BDD\" }, \"reclutador\": { \"username\": pm.variables.get(\"reclutador_nuevo\"), \"password1\": pm.variables.get(\"password_registro\"), \"password2\": pm.variables.get(\"password_registro\"), \"nombres\": \"Nombre de prueba\", \"ap_paterno\": \"Apellido de prueba\" } }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un RUC sintético de once dígitos y un nombre de usuario de prueba disponibles.",
+                  "// WHEN: POST /api/v1/empresas/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 201\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(201);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN se devuelve la empresa pendiente, con publicación inhabilitada y sin los datos privados del reclutador\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.ruc).to.eql(pm.variables.get(\"ruc_nuevo\"));",
+                  "    pm.expect(data.estado).to.eql(\"pendiente\");",
+                  "    pm.expect(data.puede_publicar).to.eql(false);",
+                  "    pm.expect(data).not.to.have.any.keys(\"reclutador\", \"password\", \"dni\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_bdd}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/empresas/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "empresas",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/registro.feature · [EMP-01] Registrar una empresa y su reclutador\n\nGIVEN: un RUC sintético de once dígitos y un nombre de usuario de prueba disponibles.\n\nWHEN: POST /api/v1/empresas/.\n\nTHEN: HTTP 201. se devuelve la empresa pendiente, con publicación inhabilitada y sin los datos privados del reclutador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"empresa\": {\n    \"ruc\": \"{{ruc_nuevo}}\",\n    \"razon_social\": \"Empresa Sintética BDD\"\n  },\n  \"reclutador\": {\n    \"username\": \"{{reclutador_nuevo}}\",\n    \"password1\": \"{{password_registro}}\",\n    \"password2\": \"{{password_registro}}\",\n    \"nombres\": \"Nombre de prueba\",\n    \"ap_paterno\": \"Apellido de prueba\"\n  }\n}\n```"
+          }
+        },
+        {
+          "name": "[EMP-01] Rechazar un RUC con formato inválido",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: datos de registro de prueba con un RUC de tres dígitos.",
+                  "const requeridas = [\"base_url\",\"reclutador_nuevo\",\"password_registro\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "pm.variables.set(\"cuerpo_bdd\", JSON.stringify({ \"empresa\": { \"ruc\": \"042\", \"razon_social\": \"Empresa Sintética BDD\" }, \"reclutador\": { \"username\": pm.variables.get(\"reclutador_nuevo\"), \"password1\": pm.variables.get(\"password_registro\"), \"password2\": pm.variables.get(\"password_registro\"), \"nombres\": \"Nombre de prueba\", \"ap_paterno\": \"Apellido de prueba\" } }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: datos de registro de prueba con un RUC de tres dígitos.",
+                  "// WHEN: POST /api/v1/empresas/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(400);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la validación identifica empresa.ruc\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"validacion\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "    pm.expect(error.campos[\"empresa.ruc\"]).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_bdd}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/empresas/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "empresas",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/registro.feature · [EMP-01] Rechazar un RUC con formato inválido\n\nGIVEN: datos de registro de prueba con un RUC de tres dígitos.\n\nWHEN: POST /api/v1/empresas/.\n\nTHEN: HTTP 400. la validación identifica empresa.ruc.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"empresa\": {\n    \"ruc\": \"042\",\n    \"razon_social\": \"Empresa Sintética BDD\"\n  },\n  \"reclutador\": {\n    \"username\": \"{{reclutador_nuevo}}\",\n    \"password1\": \"{{password_registro}}\",\n    \"password2\": \"{{password_registro}}\",\n    \"nombres\": \"Nombre de prueba\",\n    \"ap_paterno\": \"Apellido de prueba\"\n  }\n}\n```"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Perfil y panel de la empresa",
+      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "item": [
+        {
+          "name": "[EMP-02] Consultar la empresa vinculada",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado con una empresa activa vinculada.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"empresa_propia_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado con una empresa activa vinculada.",
+                  "// WHEN: GET /api/v1/empresas/me/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN se devuelve el ID de su empresa, su estado activo y su verificación\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.id).to.eql(Number(pm.variables.get(\"empresa_propia_id\")));",
+                  "    pm.expect(data.estado).to.eql(\"activa\");",
+                  "    pm.expect(data.verificada).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/empresas/me/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "empresas",
+                "me",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-02] Consultar la empresa vinculada\n\nGIVEN: un reclutador autenticado con una empresa activa vinculada.\n\nWHEN: GET /api/v1/empresas/me/.\n\nTHEN: HTTP 200. se devuelve el ID de su empresa, su estado activo y su verificación."
+          }
+        },
+        {
+          "name": "[EMP-02] Denegar el perfil de empresa a un egresado",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado.",
+                  "// WHEN: GET /api/v1/empresas/me/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(403);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el error indica que el rol carece de permiso\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"prohibido\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/empresas/me/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "empresas",
+                "me",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-02] Denegar el perfil de empresa a un egresado\n\nGIVEN: un egresado autenticado.\n\nWHEN: GET /api/v1/empresas/me/.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
+          }
+        },
+        {
+          "name": "[EMP-03] Actualizar la descripción de la empresa",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado con una empresa vinculada.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"empresa_propia_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado con una empresa vinculada.",
+                  "// WHEN: PATCH /api/v1/empresas/me/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN se devuelve la nueva descripción y el ID de su empresa\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.id).to.eql(Number(pm.variables.get(\"empresa_propia_id\")));",
+                  "    pm.expect(data.descripcion).to.eql(\"Descripción sintética actualizada\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Descripción sintética actualizada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/empresas/me/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "empresas",
+                "me",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-03] Actualizar la descripción de la empresa\n\nGIVEN: un reclutador autenticado con una empresa vinculada.\n\nWHEN: PATCH /api/v1/empresas/me/.\n\nTHEN: HTTP 200. se devuelve la nueva descripción y el ID de su empresa."
+          }
+        },
+        {
+          "name": "[EMP-03] Impedir cambios del RUC",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado que intenta editar el RUC de su empresa.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado que intenta editar el RUC de su empresa.",
+                  "// WHEN: PATCH /api/v1/empresas/me/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(400);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la validación identifica el campo de solo lectura ruc\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"validacion\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "    pm.expect(error.campos[\"ruc\"]).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruc\": \"00000000009\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/empresas/me/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "empresas",
+                "me",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-03] Impedir cambios del RUC\n\nGIVEN: un reclutador autenticado que intenta editar el RUC de su empresa.\n\nWHEN: PATCH /api/v1/empresas/me/.\n\nTHEN: HTTP 400. la validación identifica el campo de solo lectura ruc."
+          }
+        },
+        {
+          "name": "[EMP-04] Consultar el panel de una empresa activa",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador de una empresa activa con al menos una convocatoria en su panel.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"empresa_propia_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador de una empresa activa con al menos una convocatoria en su panel.",
+                  "// WHEN: GET /api/v1/empresas/me/dashboard/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el panel contiene métricas y solo convocatorias propias\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.empresa.id).to.eql(Number(pm.variables.get(\"empresa_propia_id\")));",
+                  "    pm.expect(data.metricas.activas).to.be.a(\"number\");",
+                  "    pm.expect(data.convocatorias).not.to.be.empty;",
+                  "    pm.expect(data.convocatorias.every(item => item.empresa.id === Number(pm.variables.get(\"empresa_propia_id\")))).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/empresas/me/dashboard/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "empresas",
+                "me",
+                "dashboard",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-04] Consultar el panel de una empresa activa\n\nGIVEN: un reclutador de una empresa activa con al menos una convocatoria en su panel.\n\nWHEN: GET /api/v1/empresas/me/dashboard/.\n\nTHEN: HTTP 200. el panel contiene métricas y solo convocatorias propias."
+          }
+        },
+        {
+          "name": "[EMP-04] Limitar el panel de una empresa pendiente",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado cuya empresa está pendiente de verificación.",
+                  "const requeridas = [\"base_url\",\"token_reclutador_pendiente\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado cuya empresa está pendiente de verificación.",
+                  "// WHEN: GET /api/v1/empresas/me/dashboard/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el panel muestra el estado pendiente y omite métricas y convocatorias operativas\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.empresa.estado).to.eql(\"pendiente\");",
+                  "    pm.expect(data.empresa.puede_publicar).to.eql(false);",
+                  "    pm.expect(data.metricas).to.eql(null);",
+                  "    pm.expect(data.convocatorias).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador_pendiente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/empresas/me/dashboard/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "empresas",
+                "me",
+                "dashboard",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-04] Limitar el panel de una empresa pendiente\n\nGIVEN: un reclutador autenticado cuya empresa está pendiente de verificación.\n\nWHEN: GET /api/v1/empresas/me/dashboard/.\n\nTHEN: HTTP 200. el panel muestra el estado pendiente y omite métricas y convocatorias operativas."
+          }
+        }
+      ]
+    }
+  ]
+}
