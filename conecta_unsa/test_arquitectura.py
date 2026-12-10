@@ -198,3 +198,23 @@ def test_entradas_publicas_excluyen_helpers_y_modulos_internos():
     assert not contrato("apps.convocatorias.aplicacion.consultas", ("proyectar",))
     assert not contrato("apps.convocatorias.aplicacion.consultas", ("*",))
     assert not contrato("apps.usuarios.aplicacion.preferencias", ("guardar_preferencias",))
+
+def test_api_usa_contratos_y_adaptadores_de_entrada():
+    adaptadores_explicitos = {
+        "apps.empresas.presentacion",
+        "apps.usuarios.infraestructura.jwt",
+        "apps.usuarios.infraestructura.sesion_institucional",
+    }
+    infracciones = []
+    for archivo in archivos_python(RAIZ / "conecta_unsa" / "api"):
+        for modulo, _, linea in imports(archivo):
+            if not modulo.startswith("apps."):
+                continue
+            if (
+                len(modulo.split(".")) >= 3 and modulo.split(".")[2] == "aplicacion"
+                or modulo in adaptadores_explicitos
+                or modulo in {"apps.core.constants", "apps.integraciones.padron"}
+            ):
+                continue
+            infracciones.append(f"{archivo.name}:{linea} importa {modulo}")
+    assert not infracciones, "\n" + "\n".join(infracciones)

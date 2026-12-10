@@ -1,6 +1,6 @@
 from django.urls import path, re_path
 
-from . import autenticacion, catalogos, convocatorias, empresas, matching, notificaciones, usuarios
+from . import autenticacion, catalogos, convocatorias, core, empresas, matching, notificaciones, usuarios
 from .base import ruta_inexistente
 
 
@@ -31,5 +31,10 @@ urlpatterns = [
     path("matching/feed/", matching.Feed.as_view(), name="matching-feed"),
     path("notificaciones/", notificaciones.Buzon.as_view(), name="notificaciones"),
     path("notificaciones/lectura/", notificaciones.Lectura.as_view(), name="notificaciones-lectura"),
+    path("inicio/", core.Inicio.as_view(), name="inicio"),
+    path("admin/convocatorias/", core.Bandeja.as_view(), name="bandeja"),
+    path("admin/convocatorias/aprobacion-lote/", core.AprobacionLote.as_view(), name="aprobacion-lote"),
+    path("admin/convocatorias/<int:id>/", core.Revision.as_view(), name="revision"),
+    path("admin/convocatorias/<int:id>/revision/", core.Revisar.as_view(), name="revisar"),
     re_path(r"^.*$", ruta_inexistente),
 ]
