@@ -70,6 +70,7 @@ THIRD_PARTY_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
     "drf_spectacular_sidecar",
+    "corsheaders",
 ]
 
 LOCAL_APPS = [
@@ -87,6 +88,7 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -276,3 +278,10 @@ SPECTACULAR_SETTINGS = {
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
     "POSTPROCESSING_HOOKS": ("conecta_unsa.api.esquema.componentes_publicos",),
 }
+
+# Frontend: por defecto se sirve en el mismo origen. Un despliegue separado declara sus orígenes.
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "/app/")
+CORS_ALLOWED_ORIGINS = env_list("FRONTEND_ORIGINS")
+CORS_ALLOW_CREDENTIALS = True
+CORS_URLS_REGEX = r"^/(?:api/v1/|frontend/seguridad/$)"
+CSRF_TRUSTED_ORIGINS += CORS_ALLOWED_ORIGINS
