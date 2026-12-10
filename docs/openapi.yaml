@@ -1,0 +1,3265 @@
+openapi: 3.0.3
+info:
+  title: CONECTA UNSA API
+  version: 1.0.0
+  description: API v1 de CONECTA UNSA. Los contratos internos permanecen en Django.
+paths:
+  /api/v1/admin/convocatorias/:
+    get:
+      operationId: COR-02
+      parameters:
+      - in: query
+        name: filtro
+        schema:
+          enum:
+          - todas
+          - pendiente
+          - observada
+          - duplicado
+          - limpias
+          type: string
+          x-spec-enum-id: b4b070df23a9d04f
+          default: todas
+          minLength: 1
+        description: |-
+          * `todas` - todas
+          * `pendiente` - pendiente
+          * `observada` - observada
+          * `duplicado` - duplicado
+          * `limpias` - limpias
+      - in: query
+        name: orden
+        schema:
+          enum:
+          - antiguedad
+          - riesgo
+          type: string
+          x-spec-enum-id: 67bbc0a34b83c304
+          default: antiguedad
+          minLength: 1
+        description: |-
+          * `antiguedad` - antiguedad
+          * `riesgo` - riesgo
+      - in: query
+        name: q
+        schema:
+          type: string
+          maxLength: 255
+      tags:
+      - COR
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      bandeja:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            convocatoria:
+                              $ref: '#/components/schemas/ConvResumen'
+                            riesgo:
+                              type: string
+                            dias:
+                              type: integer
+                            alertas:
+                              type: array
+                              items:
+                                type: string
+                                enum:
+                                - duplicado
+                                - incompleta
+                                - baja_transparencia
+                                - exceso_difusion
+                            duplicados:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  convocatoria_id:
+                                    type: integer
+                                    minimum: 1
+                                  similitud:
+                                    type: number
+                                required:
+                                - convocatoria_id
+                                - similitud
+                          required:
+                          - convocatoria
+                          - riesgo
+                          - dias
+                          - alertas
+                          - duplicados
+                      metricas:
+                        type: object
+                        properties:
+                          recibidas:
+                            type: integer
+                          pendientes:
+                            type: integer
+                          validadas:
+                            type: integer
+                          duplicados:
+                            type: integer
+                          indice_transparencia:
+                            type: integer
+                        required:
+                        - recibidas
+                        - pendientes
+                        - validadas
+                        - duplicados
+                        - indice_transparencia
+                      conteos:
+                        type: object
+                        properties:
+                          todas:
+                            type: integer
+                          pendiente:
+                            type: integer
+                          observada:
+                            type: integer
+                          duplicado:
+                            type: integer
+                          limpias:
+                            type: integer
+                        required:
+                        - todas
+                        - pendiente
+                        - observada
+                        - duplicado
+                        - limpias
+                    required:
+                    - bandeja
+                    - metricas
+                    - conteos
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Listar convocatorias en revisión
+      description: Requiere rol admin derivado en el servidor.
+  /api/v1/admin/convocatorias/{id}/:
+    get:
+      operationId: COR-03
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - COR
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      convocatoria:
+                        $ref: '#/components/schemas/ConvGestion'
+                      faltantes:
+                        type: array
+                        items:
+                          type: string
+                      alertas:
+                        type: array
+                        items:
+                          type: string
+                          enum:
+                          - duplicado
+                          - incompleta
+                          - baja_transparencia
+                          - exceso_difusion
+                      duplicados:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            convocatoria_id:
+                              type: integer
+                              minimum: 1
+                            similitud:
+                              type: number
+                          required:
+                          - convocatoria_id
+                          - similitud
+                    required:
+                    - convocatoria
+                    - faltantes
+                    - alertas
+                    - duplicados
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Abrir el detalle de moderación
+      description: Requiere rol admin derivado en el servidor.
+  /api/v1/admin/convocatorias/{id}/revision/:
+    post:
+      operationId: COR-04
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - COR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccionModeracion'
+        required: true
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        minimum: 1
+                      estado:
+                        type: string
+                      comentario_revision:
+                        type: string
+                      fecha_publicacion:
+                        type: string
+                        format: date-time
+                        nullable: true
+                    required:
+                    - id
+                    - estado
+                    - comentario_revision
+                    - fecha_publicacion
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Estado incompatible con la operación
+      summary: Aplicar una decisión de moderación
+      description: Requiere rol admin derivado en el servidor.
+  /api/v1/admin/convocatorias/aprobacion-lote/:
+    post:
+      operationId: COR-05
+      tags:
+      - COR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lote'
+        required: true
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      aprobadas:
+                        type: array
+                        items:
+                          type: integer
+                          minimum: 1
+                      omitidas:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              minimum: 1
+                            motivo:
+                              type: string
+                              enum:
+                              - con_alertas
+                              - estado_invalido
+                              - no_encontrada
+                          required:
+                          - id
+                          - motivo
+                    required:
+                    - aprobadas
+                    - omitidas
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Aprobar pendientes limpias en lote
+      description: Requiere rol admin derivado en el servidor.
+  /api/v1/auth/empresa/:
+    post:
+      operationId: AUTH-01
+      tags:
+      - AUTH
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CredencialesEmpresa'
+            example:
+              username: empresa_demo
+              password: <contraseña>
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Tokens'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Autenticar una empresa
+      description: Operación pública.
+  /api/v1/auth/institucional/:
+    post:
+      operationId: AUTH-02
+      tags:
+      - AUTH
+      security:
+      - sesionInstitucional: []
+        cabeceraCsrf: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Tokens'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Canjear una sesión Google Workspace verificada
+      description: Sesión Google Workspace verificada en Django. Requiere cookie CSRF
+        y cabecera de la misma sesión.
+  /api/v1/auth/logout/:
+    post:
+      operationId: AUTH-04
+      tags:
+      - AUTH
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PeticionRefresh'
+        required: true
+      responses:
+        '204':
+          description: Operación completada sin cuerpo
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+      summary: Revocar el refresh token
+      description: Operación pública.
+  /api/v1/auth/refresh/:
+    post:
+      operationId: AUTH-03
+      tags:
+      - AUTH
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PeticionRefresh'
+            example:
+              refresh: <refresh>
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      access:
+                        type: string
+                      refresh:
+                        type: string
+                    required:
+                    - access
+                    - refresh
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+      summary: Rotar el refresh token
+      description: Operación pública.
+  /api/v1/convocatorias/:
+    post:
+      operationId: CON-02
+      tags:
+      - CON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EscrituraConvocatoria'
+        required: true
+      security:
+      - jwtBearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ConvGestion'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Enviar una convocatoria válida
+      description: Requiere rol reclutador derivado en el servidor.
+  /api/v1/convocatorias/{id}/:
+    get:
+      operationId: CON-01
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - CON
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ConvDetalle'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Leer una convocatoria visible
+      description: Cuenta autenticada con access JWT.
+    patch:
+      operationId: CON-03
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - CON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEscrituraConvocatoria'
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ConvGestion'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Estado incompatible con la operación
+      summary: Corregir y reenviar una convocatoria propia
+      description: Requiere rol reclutador derivado en el servidor.
+  /api/v1/convocatorias/{id}/guardado/:
+    put:
+      operationId: CON-05
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - CON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EstadoGuardado'
+            example:
+              guardada: true
+        required: true
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      convocatoria_id:
+                        type: integer
+                        minimum: 1
+                      guardada:
+                        type: boolean
+                    required:
+                    - convocatoria_id
+                    - guardada
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Fijar el estado de guardado
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/convocatorias/{id}/postulacion/:
+    post:
+      operationId: CON-04
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - CON
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      destino:
+                        type: string
+                    required:
+                    - destino
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Estado incompatible con la operación
+      summary: Obtener el medio de postulación externo
+      description: Cuenta autenticada con access JWT.
+  /api/v1/convocatorias/guardadas/:
+    get:
+      operationId: CON-06
+      tags:
+      - CON
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ConvResumen'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Listar convocatorias guardadas
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/convocatorias/historial/:
+    get:
+      operationId: CON-07
+      tags:
+      - CON
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ConvResumen'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Listar convocatorias visitadas
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/empresas/:
+    post:
+      operationId: EMP-01
+      tags:
+      - EMP
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                empresa:
+                  type: object
+                  properties:
+                    ruc:
+                      type: string
+                    razon_social:
+                      type: string
+                    nombre_comercial:
+                      type: string
+                    tipo:
+                      type: string
+                    ciiu:
+                      type: string
+                    telefono:
+                      type: string
+                    direccion:
+                      type: string
+                    web:
+                      type: string
+                    linkedin:
+                      type: string
+                    video_url:
+                      type: string
+                    descripcion:
+                      type: string
+                  required:
+                  - ruc
+                  - razon_social
+                reclutador:
+                  type: object
+                  properties:
+                    username:
+                      type: string
+                    password1:
+                      type: string
+                    password2:
+                      type: string
+                    nombres:
+                      type: string
+                    ap_paterno:
+                      type: string
+                    dni:
+                      type: string
+                    ap_materno:
+                      type: string
+                    cargo:
+                      type: string
+                    email:
+                      type: string
+                    telefono:
+                      type: string
+                  required:
+                  - username
+                  - password1
+                  - password2
+                  - nombres
+                  - ap_paterno
+              required:
+              - empresa
+              - reclutador
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                empresa:
+                  type: string
+                  description: Objeto codificado como JSON.
+                reclutador:
+                  type: string
+                  description: Objeto codificado como JSON.
+                logo_img:
+                  type: string
+                  format: binary
+                banner_img:
+                  type: string
+                  format: binary
+              required:
+              - empresa
+              - reclutador
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Empresa'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+      summary: Registrar empresa y cuenta de reclutador
+      description: Operación pública.
+  /api/v1/empresas/me/:
+    get:
+      operationId: EMP-02
+      tags:
+      - EMP
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Empresa'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Leer la empresa vinculada
+      description: Requiere rol reclutador derivado en el servidor.
+    patch:
+      operationId: EMP-03
+      tags:
+      - EMP
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                razon_social:
+                  type: string
+                nombre_comercial:
+                  type: string
+                tipo:
+                  type: string
+                ciiu:
+                  type: string
+                telefono:
+                  type: string
+                direccion:
+                  type: string
+                web:
+                  type: string
+                linkedin:
+                  type: string
+                video_url:
+                  type: string
+                descripcion:
+                  type: string
+                logo_img:
+                  type: string
+                  nullable: true
+                  enum:
+                  - null
+                banner_img:
+                  type: string
+                  nullable: true
+                  enum:
+                  - null
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                empresa:
+                  type: string
+                  description: Objeto codificado como JSON.
+                logo_img:
+                  type: string
+                  format: binary
+                banner_img:
+                  type: string
+                  format: binary
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Empresa'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Editar la empresa vinculada y sus imágenes
+      description: Requiere rol reclutador derivado en el servidor.
+  /api/v1/empresas/me/dashboard/:
+    get:
+      operationId: EMP-04
+      tags:
+      - EMP
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/DashboardEmpresa'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Consultar métricas de la empresa
+      description: Requiere rol reclutador derivado en el servidor.
+  /api/v1/inicio/:
+    get:
+      operationId: COR-01
+      tags:
+      - COR
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Portada'
+                required:
+                - data
+          description: Operación completada
+      summary: Obtener datos de portada
+      description: Operación pública.
+  /api/v1/integraciones/validar-dni/:
+    get:
+      operationId: INT-01
+      parameters:
+      - in: query
+        name: dni
+        schema:
+          type: string
+          maxLength: 8
+          minLength: 1
+        required: true
+      tags:
+      - INT
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    oneOf:
+                    - type: object
+                      properties:
+                        estado:
+                          type: string
+                          enum:
+                          - no_encontrado
+                      required:
+                      - estado
+                    - type: object
+                      properties:
+                        estado:
+                          type: string
+                          enum:
+                          - validado
+                        nombres:
+                          type: string
+                        carrera:
+                          type: string
+                        carrera_id:
+                          type: integer
+                          minimum: 1
+                        estado_academico:
+                          type: string
+                        fuente:
+                          type: string
+                          enum:
+                          - UNSA
+                      required:
+                      - estado
+                      - nombres
+                      - carrera
+                      - carrera_id
+                      - estado_academico
+                      - fuente
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Validar un DNI contra el padrón
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/matching/feed/:
+    get:
+      operationId: MAT-01
+      parameters:
+      - in: query
+        name: orden
+        schema:
+          enum:
+          - afinidad
+          - reciente
+          - transparencia
+          type: string
+          x-spec-enum-id: d05bb8b1f1273be7
+          default: afinidad
+          minLength: 1
+        description: |-
+          * `afinidad` - afinidad
+          * `reciente` - reciente
+          * `transparencia` - transparencia
+      - in: query
+        name: tipo
+        schema:
+          enum:
+          - practica_preprofesional
+          - practica_profesional
+          - trainee
+          - empleo
+          - cas
+          - voluntariado
+          - beca
+          - consultoria
+          type: string
+          x-spec-enum-id: e9fe4c958de48bbf
+          minLength: 1
+        description: |-
+          * `practica_preprofesional` - Práctica preprofesional
+          * `practica_profesional` - Práctica profesional
+          * `trainee` - Trainee / Jóvenes Profesionales
+          * `empleo` - Empleo / Convocatoria laboral
+          * `cas` - Empleo público / CAS
+          * `voluntariado` - Voluntariado
+          * `beca` - Beca / Formación
+          * `consultoria` - Consultoría / Locación de servicios
+      tags:
+      - MAT
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            convocatoria:
+                              $ref: '#/components/schemas/ConvResumen'
+                            match:
+                              type: integer
+                            chips:
+                              type: array
+                              items:
+                                type: string
+                            guardada:
+                              type: boolean
+                          required:
+                          - convocatoria
+                          - match
+                          - chips
+                          - guardada
+                      total:
+                        type: integer
+                      resumen_n:
+                        type: integer
+                      tipos_presentes:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            value:
+                              type: string
+                            label:
+                              type: string
+                            n:
+                              type: integer
+                          required:
+                          - value
+                          - label
+                          - n
+                      n_guardadas:
+                        type: integer
+                    required:
+                    - items
+                    - total
+                    - resumen_n
+                    - tipos_presentes
+                    - n_guardadas
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Consultar recomendaciones de Matching
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/notificaciones/:
+    get:
+      operationId: NOT-01
+      parameters:
+      - in: query
+        name: canal
+        schema:
+          enum:
+          - todas
+          - institucionales
+          type: string
+          x-spec-enum-id: 1540a3948bcc61db
+          default: todas
+          minLength: 1
+        description: |-
+          * `todas` - todas
+          * `institucionales` - institucionales
+      tags:
+      - NOT
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Aviso'
+                      sin_leer:
+                        type: integer
+                    required:
+                    - items
+                    - sin_leer
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+      summary: Consultar el buzón sin cambiar su lectura
+      description: Cuenta autenticada con access JWT.
+  /api/v1/notificaciones/lectura/:
+    patch:
+      operationId: NOT-02
+      tags:
+      - NOT
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEstadoLectura'
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      actualizadas:
+                        type: integer
+                      sin_leer:
+                        type: integer
+                    required:
+                    - actualizadas
+                    - sin_leer
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+      summary: Marcar avisos propios como leídos
+      description: Cuenta autenticada con access JWT.
+  /api/v1/taxonomia/:
+    get:
+      operationId: TAX-01
+      tags:
+      - TAX
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Catalogo'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+      summary: Consultar el catálogo académico activo
+      description: Cuenta autenticada con access JWT.
+  /api/v1/usuarios/credenciales-publicas/{slug}/:
+    get:
+      operationId: USR-08
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - USR
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CredencialPublica'
+                required:
+                - data
+          description: Operación completada
+          headers:
+            X-Robots-Tag:
+              schema:
+                type: string
+                enum:
+                - noindex, nofollow
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Leer una credencial pública activa
+      description: Operación pública.
+  /api/v1/usuarios/me/:
+    get:
+      operationId: USR-01
+      tags:
+      - USR
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Cuenta'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+      summary: Leer la identidad autenticada
+      description: Cuenta autenticada con access JWT.
+  /api/v1/usuarios/me/credencial-publica/:
+    put:
+      operationId: USR-07
+      tags:
+      - USR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Visibilidad'
+        required: true
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Visibilidad'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Activar o revocar la credencial pública
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/usuarios/me/credenciales/:
+    post:
+      operationId: USR-05
+      tags:
+      - USR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AltaCredencial'
+        required: true
+      security:
+      - jwtBearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Credencial'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Agregar una credencial autodeclarada
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/usuarios/me/credenciales/{id}/:
+    delete:
+      operationId: USR-06
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - USR
+      security:
+      - jwtBearer: []
+      responses:
+        '204':
+          description: Operación completada sin cuerpo
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Eliminar una credencial autodeclarada propia
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/usuarios/me/perfil/:
+    get:
+      operationId: USR-02
+      tags:
+      - USR
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Perfil'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Leer el perfil de talento
+      description: Requiere rol egresado derivado en el servidor.
+    put:
+      operationId: USR-03
+      tags:
+      - USR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AltaPerfil'
+            example:
+              carrera_id: 1
+              estado_academico: egresado
+              consentimiento_datos: true
+              consentimiento_matching: true
+        required: true
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Perfil'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Estado incompatible con la operación
+      summary: Completar el perfil y otorgar consentimiento
+      description: Requiere rol egresado derivado en el servidor.
+  /api/v1/usuarios/me/preferencias/:
+    patch:
+      operationId: USR-04
+      tags:
+      - USR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPreferencias'
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Perfil'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+      summary: Editar preferencias propias
+      description: Requiere rol egresado derivado en el servidor.
+components:
+  schemas:
+    AccionModeracion:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        accion:
+          enum:
+          - aprobar
+          - observar
+          - rechazar
+          type: string
+          description: |-
+            * `aprobar` - aprobar
+            * `observar` - observar
+            * `rechazar` - rechazar
+          x-spec-enum-id: 32afb49ceeac07e7
+        comentario:
+          type: string
+      required:
+      - accion
+    AltaCredencial:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        tipo:
+          enum:
+          - idioma
+          - taller
+          - beca
+          - olimpiada
+          - voluntariado
+          - intercambio
+          - representacion
+          - evento
+          - incubadora_jaku
+          - practica_convalidada
+          - articulo
+          - tesis
+          type: string
+          description: |-
+            * `idioma` - Idioma
+            * `taller` - Taller / Curso
+            * `beca` - Beca
+            * `olimpiada` - Olimpiada
+            * `voluntariado` - Voluntariado
+            * `intercambio` - Intercambio
+            * `representacion` - Representación estudiantil
+            * `evento` - Evento / Congreso
+            * `incubadora_jaku` - Incubadora Jaku
+            * `practica_convalidada` - Práctica convalidada
+            * `articulo` - Artículo científico
+            * `tesis` - Tesis
+          x-spec-enum-id: 008832b73511a288
+        detalle:
+          type: string
+          maxLength: 255
+        visible_para_empresas:
+          type: boolean
+      required:
+      - tipo
+    AltaPerfil:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        dni:
+          type: string
+          maxLength: 8
+        carrera_id:
+          type: integer
+          minimum: 1
+        estado_academico:
+          enum:
+          - estudiante
+          - egresado
+          - titulado
+          type: string
+          description: |-
+            * `estudiante` - Estudiante
+            * `egresado` - Egresado
+            * `titulado` - Titulado
+          x-spec-enum-id: b2b685fa69c4ce46
+        consentimiento_datos:
+          type: boolean
+        consentimiento_matching:
+          type: boolean
+        consentimiento_credencial_publica:
+          type: boolean
+      required:
+      - consentimiento_datos
+      - consentimiento_matching
+    CredencialesEmpresa:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        username:
+          type: string
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 4096
+      required:
+      - password
+      - username
+    EscrituraConvocatoria:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        tipo:
+          enum:
+          - practica_preprofesional
+          - practica_profesional
+          - trainee
+          - empleo
+          - cas
+          - voluntariado
+          - beca
+          - consultoria
+          type: string
+          description: |-
+            * `practica_preprofesional` - Práctica preprofesional
+            * `practica_profesional` - Práctica profesional
+            * `trainee` - Trainee / Jóvenes Profesionales
+            * `empleo` - Empleo / Convocatoria laboral
+            * `cas` - Empleo público / CAS
+            * `voluntariado` - Voluntariado
+            * `beca` - Beca / Formación
+            * `consultoria` - Consultoría / Locación de servicios
+          x-spec-enum-id: e9fe4c958de48bbf
+        titulo:
+          type: string
+          maxLength: 255
+        descripcion:
+          type: string
+        modalidad:
+          enum:
+          - presencial
+          - remoto
+          - hibrido
+          type: string
+          description: |-
+            * `presencial` - Presencial
+            * `remoto` - Remoto
+            * `hibrido` - Híbrido
+          x-spec-enum-id: d2a42f6341883e08
+        ubicacion:
+          type: string
+          maxLength: 160
+        duracion_estimada:
+          type: string
+          maxLength: 120
+        fecha_limite:
+          type: string
+          format: date
+        medio_postulacion:
+          type: string
+          maxLength: 255
+        email_contacto:
+          type: string
+          format: email
+        no_discriminacion:
+          type: boolean
+        subvencion_remuneracion:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        jornada_horas:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        requiere_convenio:
+          type: boolean
+          nullable: true
+        ciclo_minimo:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        tiempo_egreso_meses:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        regimen:
+          type: string
+          maxLength: 120
+        bases_url:
+          oneOf:
+          - type: string
+            format: uri
+          - type: string
+            maxLength: 0
+        cronograma:
+          type: string
+        entidad_otorgante:
+          type: string
+          maxLength: 160
+        no_vinculo:
+          type: boolean
+        incluye_seguro:
+          type: boolean
+          nullable: true
+        banda_salarial_min:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        salario_confidencial:
+          type: boolean
+        vacantes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        beneficios:
+          type: string
+        discapacidad:
+          type: boolean
+        carreras_objetivo:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+      required:
+      - descripcion
+      - duracion_estimada
+      - email_contacto
+      - fecha_limite
+      - medio_postulacion
+      - modalidad
+      - no_discriminacion
+      - tipo
+      - titulo
+      - ubicacion
+    EstadoGuardado:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        guardada:
+          type: boolean
+      required:
+      - guardada
+    Lote:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+      required:
+      - ids
+    PatchedEscrituraConvocatoria:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        tipo:
+          enum:
+          - practica_preprofesional
+          - practica_profesional
+          - trainee
+          - empleo
+          - cas
+          - voluntariado
+          - beca
+          - consultoria
+          type: string
+          description: |-
+            * `practica_preprofesional` - Práctica preprofesional
+            * `practica_profesional` - Práctica profesional
+            * `trainee` - Trainee / Jóvenes Profesionales
+            * `empleo` - Empleo / Convocatoria laboral
+            * `cas` - Empleo público / CAS
+            * `voluntariado` - Voluntariado
+            * `beca` - Beca / Formación
+            * `consultoria` - Consultoría / Locación de servicios
+          x-spec-enum-id: e9fe4c958de48bbf
+        titulo:
+          type: string
+          maxLength: 255
+        descripcion:
+          type: string
+        modalidad:
+          enum:
+          - presencial
+          - remoto
+          - hibrido
+          type: string
+          description: |-
+            * `presencial` - Presencial
+            * `remoto` - Remoto
+            * `hibrido` - Híbrido
+          x-spec-enum-id: d2a42f6341883e08
+        ubicacion:
+          type: string
+          maxLength: 160
+        duracion_estimada:
+          type: string
+          maxLength: 120
+        fecha_limite:
+          type: string
+          format: date
+        medio_postulacion:
+          type: string
+          maxLength: 255
+        email_contacto:
+          type: string
+          format: email
+        no_discriminacion:
+          type: boolean
+        subvencion_remuneracion:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        jornada_horas:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        requiere_convenio:
+          type: boolean
+          nullable: true
+        ciclo_minimo:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        tiempo_egreso_meses:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        regimen:
+          type: string
+          maxLength: 120
+        bases_url:
+          oneOf:
+          - type: string
+            format: uri
+          - type: string
+            maxLength: 0
+        cronograma:
+          type: string
+        entidad_otorgante:
+          type: string
+          maxLength: 160
+        no_vinculo:
+          type: boolean
+        incluye_seguro:
+          type: boolean
+          nullable: true
+        banda_salarial_min:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        salario_confidencial:
+          type: boolean
+        vacantes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        beneficios:
+          type: string
+        discapacidad:
+          type: boolean
+        carreras_objetivo:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+    PatchedEstadoLectura:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+    PatchedPreferencias:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        carrera_id:
+          type: integer
+          minimum: 1
+        estado_academico:
+          enum:
+          - estudiante
+          - egresado
+          - titulado
+          type: string
+          description: |-
+            * `estudiante` - Estudiante
+            * `egresado` - Egresado
+            * `titulado` - Titulado
+          x-spec-enum-id: b2b685fa69c4ce46
+        carreras_extra:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        frecuencia:
+          enum:
+          - semanal
+          - diaria
+          - quincenal
+          - ninguna
+          type: string
+          description: |-
+            * `semanal` - Semanal
+            * `diaria` - Diaria
+            * `quincenal` - Quincenal
+            * `ninguna` - No recibir
+          x-spec-enum-id: bd7c36edfdb5091e
+        tipos_preferidos:
+          type: array
+          items:
+            enum:
+            - practica_preprofesional
+            - practica_profesional
+            - trainee
+            - empleo
+            - cas
+            - voluntariado
+            - beca
+            - consultoria
+            type: string
+            description: |-
+              * `practica_preprofesional` - Práctica preprofesional
+              * `practica_profesional` - Práctica profesional
+              * `trainee` - Trainee / Jóvenes Profesionales
+              * `empleo` - Empleo / Convocatoria laboral
+              * `cas` - Empleo público / CAS
+              * `voluntariado` - Voluntariado
+              * `beca` - Beca / Formación
+              * `consultoria` - Consultoría / Locación de servicios
+            x-spec-enum-id: e9fe4c958de48bbf
+        categorias_silenciadas:
+          type: array
+          items:
+            enum:
+            - practica_preprofesional
+            - practica_profesional
+            - trainee
+            - empleo
+            - cas
+            - voluntariado
+            - beca
+            - consultoria
+            type: string
+            description: |-
+              * `practica_preprofesional` - Práctica preprofesional
+              * `practica_profesional` - Práctica profesional
+              * `trainee` - Trainee / Jóvenes Profesionales
+              * `empleo` - Empleo / Convocatoria laboral
+              * `cas` - Empleo público / CAS
+              * `voluntariado` - Voluntariado
+              * `beca` - Beca / Formación
+              * `consultoria` - Consultoría / Locación de servicios
+            x-spec-enum-id: e9fe4c958de48bbf
+    PeticionRefresh:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        refresh:
+          type: string
+          writeOnly: true
+          maxLength: 4096
+      required:
+      - refresh
+    Visibilidad:
+      type: object
+      properties:
+        activa:
+          type: boolean
+        slug:
+          type: string
+          nullable: true
+      required:
+      - activa
+      - slug
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            codigo:
+              type: string
+            mensaje:
+              type: string
+            campos:
+              type: object
+              additionalProperties:
+                type: array
+                items:
+                  type: string
+          required:
+          - codigo
+          - mensaje
+      required:
+      - error
+    Cuenta:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        rol:
+          type: string
+          enum:
+          - egresado
+          - reclutador
+          - admin
+        perfil_completo:
+          type: boolean
+        destino:
+          type: string
+          enum:
+          - completar-perfil
+          - dashboard-egresado
+          - dashboard-empresa
+          - panel-admin
+      required:
+      - id
+      - rol
+      - perfil_completo
+      - destino
+    Tokens:
+      type: object
+      properties:
+        access:
+          type: string
+        refresh:
+          type: string
+        cuenta:
+          $ref: '#/components/schemas/Cuenta'
+      required:
+      - access
+      - refresh
+      - cuenta
+    Credencial:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        tipo:
+          type: string
+        detalle:
+          type: string
+        fuente:
+          type: string
+        visible_para_empresas:
+          type: boolean
+      required:
+      - id
+      - tipo
+      - detalle
+      - fuente
+      - visible_para_empresas
+    Perfil:
+      type: object
+      properties:
+        carrera_id:
+          type: integer
+          minimum: 1
+          nullable: true
+        estado_academico:
+          type: string
+          nullable: true
+        identidad_verificada:
+          type: boolean
+        carreras_extra:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        tipos_preferidos:
+          type: array
+          items:
+            type: string
+        categorias_silenciadas:
+          type: array
+          items:
+            type: string
+        frecuencia:
+          type: string
+        completitud:
+          type: object
+          properties:
+            pct:
+              type: integer
+            hechos:
+              type: integer
+            total:
+              type: integer
+            items:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  done:
+                    type: boolean
+                required:
+                - label
+                - done
+          required:
+          - pct
+          - hechos
+          - total
+          - items
+        credenciales:
+          type: array
+          items:
+            $ref: '#/components/schemas/Credencial'
+        credencial_publica:
+          $ref: '#/components/schemas/Visibilidad'
+      required:
+      - carrera_id
+      - estado_academico
+      - identidad_verificada
+      - carreras_extra
+      - tipos_preferidos
+      - categorias_silenciadas
+      - frecuencia
+      - completitud
+      - credenciales
+      - credencial_publica
+    CredencialPublica:
+      type: object
+      properties:
+        slug:
+          type: string
+        nombre:
+          type: string
+        carrera:
+          type: string
+          nullable: true
+        estado_academico:
+          type: string
+          nullable: true
+        actualizado_en:
+          type: string
+          format: date-time
+        credenciales:
+          type: array
+          items:
+            type: object
+            properties:
+              tipo:
+                type: string
+              detalle:
+                type: string
+              fuente:
+                type: string
+            required:
+            - tipo
+            - detalle
+            - fuente
+      required:
+      - slug
+      - nombre
+      - carrera
+      - estado_academico
+      - actualizado_en
+      - credenciales
+    Empresa:
+      type: object
+      properties:
+        razon_social:
+          type: string
+        nombre_comercial:
+          type: string
+        tipo:
+          type: string
+        ciiu:
+          type: string
+        telefono:
+          type: string
+        direccion:
+          type: string
+        web:
+          type: string
+        linkedin:
+          type: string
+        video_url:
+          type: string
+        descripcion:
+          type: string
+        id:
+          type: integer
+          minimum: 1
+        ruc:
+          type: string
+        logo_src:
+          type: string
+        banner_src:
+          type: string
+        estado:
+          type: string
+        verificada:
+          type: boolean
+        puede_publicar:
+          type: boolean
+      required:
+      - razon_social
+      - nombre_comercial
+      - tipo
+      - ciiu
+      - telefono
+      - direccion
+      - web
+      - linkedin
+      - video_url
+      - descripcion
+      - id
+      - ruc
+      - logo_src
+      - banner_src
+      - estado
+      - verificada
+      - puede_publicar
+    ConvResumen:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        titulo:
+          type: string
+        tipo:
+          type: string
+        empresa:
+          type: object
+          properties:
+            id:
+              type: integer
+              minimum: 1
+            nombre:
+              type: string
+            verificada:
+              type: boolean
+          required:
+          - id
+          - nombre
+          - verificada
+        estado:
+          type: string
+        modalidad:
+          type: string
+        ubicacion:
+          type: string
+        fecha_limite:
+          type: string
+          format: date
+          nullable: true
+        transparencia_pct:
+          type: integer
+        etiqueta_transparencia:
+          type: string
+      required:
+      - id
+      - titulo
+      - tipo
+      - empresa
+      - estado
+      - modalidad
+      - ubicacion
+      - fecha_limite
+      - transparencia_pct
+      - etiqueta_transparencia
+    ConvGestion:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        titulo:
+          type: string
+        tipo:
+          type: string
+        empresa:
+          type: object
+          properties:
+            id:
+              type: integer
+              minimum: 1
+            nombre:
+              type: string
+            verificada:
+              type: boolean
+          required:
+          - id
+          - nombre
+          - verificada
+        estado:
+          type: string
+        modalidad:
+          type: string
+        ubicacion:
+          type: string
+        fecha_limite:
+          type: string
+          format: date
+          nullable: true
+        transparencia_pct:
+          type: integer
+        etiqueta_transparencia:
+          type: string
+        descripcion:
+          type: string
+        duracion_estimada:
+          type: string
+        no_discriminacion:
+          type: boolean
+        subvencion_remuneracion:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        jornada_horas:
+          type: integer
+          nullable: true
+        requiere_convenio:
+          type: boolean
+          nullable: true
+        ciclo_minimo:
+          type: integer
+          nullable: true
+        tiempo_egreso_meses:
+          type: integer
+          nullable: true
+        regimen:
+          type: string
+        bases_url:
+          type: string
+        cronograma:
+          type: string
+        entidad_otorgante:
+          type: string
+        no_vinculo:
+          type: boolean
+        incluye_seguro:
+          type: boolean
+          nullable: true
+        banda_salarial_min:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        salario_confidencial:
+          type: boolean
+        vacantes:
+          type: integer
+          nullable: true
+        beneficios:
+          type: string
+        discapacidad:
+          type: boolean
+        carreras_objetivo:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        creada_por:
+          type: string
+        comentario_revision:
+          type: string
+        fecha_publicacion:
+          type: string
+          format: date-time
+          nullable: true
+        medio_postulacion:
+          type: string
+        email_contacto:
+          type: string
+      required:
+      - id
+      - titulo
+      - tipo
+      - empresa
+      - estado
+      - modalidad
+      - ubicacion
+      - fecha_limite
+      - transparencia_pct
+      - etiqueta_transparencia
+      - descripcion
+      - duracion_estimada
+      - no_discriminacion
+      - subvencion_remuneracion
+      - jornada_horas
+      - requiere_convenio
+      - ciclo_minimo
+      - tiempo_egreso_meses
+      - regimen
+      - bases_url
+      - cronograma
+      - entidad_otorgante
+      - no_vinculo
+      - incluye_seguro
+      - banda_salarial_min
+      - banda_salarial_max
+      - salario_confidencial
+      - vacantes
+      - beneficios
+      - discapacidad
+      - carreras_objetivo
+      - creada_por
+      - comentario_revision
+      - fecha_publicacion
+      - medio_postulacion
+      - email_contacto
+    ConvDetalle:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        titulo:
+          type: string
+        tipo:
+          type: string
+        empresa:
+          type: object
+          properties:
+            id:
+              type: integer
+              minimum: 1
+            nombre:
+              type: string
+            verificada:
+              type: boolean
+          required:
+          - id
+          - nombre
+          - verificada
+        estado:
+          type: string
+        modalidad:
+          type: string
+        ubicacion:
+          type: string
+        fecha_limite:
+          type: string
+          format: date
+          nullable: true
+        transparencia_pct:
+          type: integer
+        etiqueta_transparencia:
+          type: string
+        descripcion:
+          type: string
+        duracion_estimada:
+          type: string
+        no_discriminacion:
+          type: boolean
+        subvencion_remuneracion:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        jornada_horas:
+          type: integer
+          nullable: true
+        requiere_convenio:
+          type: boolean
+          nullable: true
+        ciclo_minimo:
+          type: integer
+          nullable: true
+        tiempo_egreso_meses:
+          type: integer
+          nullable: true
+        regimen:
+          type: string
+        bases_url:
+          type: string
+        cronograma:
+          type: string
+        entidad_otorgante:
+          type: string
+        no_vinculo:
+          type: boolean
+        incluye_seguro:
+          type: boolean
+          nullable: true
+        banda_salarial_min:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        salario_confidencial:
+          type: boolean
+        vacantes:
+          type: integer
+          nullable: true
+        beneficios:
+          type: string
+        discapacidad:
+          type: boolean
+        carreras_objetivo:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        activa:
+          type: boolean
+        guardada:
+          type: boolean
+        match:
+          type: integer
+        motivos:
+          type: array
+          items:
+            type: string
+        chips:
+          type: array
+          items:
+            type: string
+      required:
+      - id
+      - titulo
+      - tipo
+      - empresa
+      - estado
+      - modalidad
+      - ubicacion
+      - fecha_limite
+      - transparencia_pct
+      - etiqueta_transparencia
+      - descripcion
+      - duracion_estimada
+      - no_discriminacion
+      - subvencion_remuneracion
+      - jornada_horas
+      - requiere_convenio
+      - ciclo_minimo
+      - tiempo_egreso_meses
+      - regimen
+      - bases_url
+      - cronograma
+      - entidad_otorgante
+      - no_vinculo
+      - incluye_seguro
+      - salario_confidencial
+      - vacantes
+      - beneficios
+      - discapacidad
+      - carreras_objetivo
+      - activa
+      - guardada
+      - match
+      - motivos
+      - chips
+    Aviso:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        tipo:
+          type: string
+        mensaje:
+          type: string
+        url:
+          type: string
+        leido:
+          type: boolean
+        creado_en:
+          type: string
+          format: date-time
+      required:
+      - id
+      - tipo
+      - mensaje
+      - url
+      - leido
+      - creado_en
+    Catalogo:
+      type: object
+      properties:
+        areas:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                minimum: 1
+              nombre:
+                type: string
+              orden:
+                type: integer
+            required:
+            - id
+            - nombre
+            - orden
+        facultades:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                minimum: 1
+              area_id:
+                type: integer
+                minimum: 1
+              nombre:
+                type: string
+            required:
+            - id
+            - area_id
+            - nombre
+        carreras:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                minimum: 1
+              facultad_id:
+                type: integer
+                minimum: 1
+              nombre:
+                type: string
+            required:
+            - id
+            - facultad_id
+            - nombre
+        grupos_afines:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                minimum: 1
+              nombre:
+                type: string
+              carrera_ids:
+                type: array
+                items:
+                  type: integer
+                  minimum: 1
+            required:
+            - id
+            - nombre
+            - carrera_ids
+      required:
+      - areas
+      - facultades
+      - carreras
+      - grupos_afines
+    DashboardEmpresa:
+      type: object
+      properties:
+        empresa:
+          $ref: '#/components/schemas/Empresa'
+        completitud:
+          type: object
+          properties:
+            pct:
+              type: integer
+            completos:
+              type: integer
+            total:
+              type: integer
+            items:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  ok:
+                    type: boolean
+                required:
+                - label
+                - ok
+          required:
+          - pct
+          - completos
+          - total
+          - items
+        metricas:
+          type: object
+          properties:
+            activas:
+              type: integer
+            publicadas:
+              type: integer
+            total:
+              type: integer
+            alcance:
+              type: integer
+            vistas:
+              type: object
+              properties:
+                total:
+                  type: integer
+                delta:
+                  type: integer
+                  nullable: true
+              required:
+              - total
+              - delta
+            guardadas:
+              type: object
+              properties:
+                total:
+                  type: integer
+                delta:
+                  type: integer
+                  nullable: true
+              required:
+              - total
+              - delta
+          required:
+          - activas
+          - publicadas
+          - total
+          - alcance
+          - vistas
+          - guardadas
+          nullable: true
+        convocatorias:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConvResumen'
+        conteos:
+          type: object
+          additionalProperties:
+            type: integer
+        atencion:
+          type: object
+          properties:
+            observadas:
+              type: integer
+            por_vencer:
+              type: integer
+            obs_unica_id:
+              type: integer
+              minimum: 1
+              nullable: true
+          required:
+          - observadas
+          - por_vencer
+          - obs_unica_id
+          nullable: true
+        transparencia_resumen:
+          type: object
+          properties:
+            promedio:
+              type: integer
+            total:
+              type: integer
+            criterios:
+              type: array
+              items:
+                type: object
+                properties:
+                  criterio:
+                    type: string
+                  etiqueta:
+                    type: string
+                  puntos:
+                    type: integer
+                  cumplen:
+                    type: integer
+                  falta:
+                    type: integer
+                  total:
+                    type: integer
+                required:
+                - criterio
+                - etiqueta
+                - puntos
+                - cumplen
+                - falta
+                - total
+          required:
+          - promedio
+          - total
+          - criterios
+          nullable: true
+      required:
+      - empresa
+      - completitud
+      - metricas
+      - convocatorias
+      - conteos
+      - atencion
+      - transparencia_resumen
+    Portada:
+      type: object
+      properties:
+        metricas:
+          type: object
+          properties:
+            convocatorias_activas:
+              type: integer
+            carreras_cubiertas:
+              type: integer
+            indice_transparencia:
+              type: integer
+            empresas_participantes:
+              type: integer
+            vistas:
+              type: integer
+          required:
+          - convocatorias_activas
+          - carreras_cubiertas
+          - indice_transparencia
+          - empresas_participantes
+          - vistas
+        categorias:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              icono:
+                type: string
+              conteo:
+                type: integer
+            required:
+            - label
+            - icono
+            - conteo
+        destacadas:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConvResumen'
+        resumen:
+          type: object
+          properties:
+            desde:
+              type: string
+              format: date
+            hasta:
+              type: string
+              format: date
+            nuevas:
+              type: integer
+            empresas:
+              type: integer
+            areas:
+              type: integer
+            vistas:
+              type: integer
+          required:
+          - desde
+          - hasta
+          - nuevas
+          - empresas
+          - areas
+          - vistas
+      required:
+      - metricas
+      - categorias
+      - destacadas
+      - resumen
+  securitySchemes:
+    jwtBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    sesionInstitucional:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    cabeceraCsrf:
+      type: apiKey
+      in: header
+      name: X-CSRFToken

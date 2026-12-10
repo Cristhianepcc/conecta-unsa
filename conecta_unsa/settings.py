@@ -68,6 +68,8 @@ THIRD_PARTY_APPS = [
     "allauth.socialaccount.providers.google",
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
+    "drf_spectacular",
+    "drf_spectacular_sidecar",
 ]
 
 LOCAL_APPS = [
@@ -249,6 +251,7 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
     "DEFAULT_PARSER_CLASSES": ("rest_framework.parsers.JSONParser",),
     "EXCEPTION_HANDLER": "conecta_unsa.api.base.manejar_error",
+    "DEFAULT_SCHEMA_CLASS": "conecta_unsa.api.esquema.EsquemaV1",
 }
 
 SIMPLE_JWT = {
@@ -262,3 +265,14 @@ SIMPLE_JWT = {
     "CHECK_REVOKE_TOKEN": True,
 }
 GOOGLE_INSTITUTIONAL_DOMAIN = os.environ.get("GOOGLE_INSTITUTIONAL_DOMAIN", "unsa.edu.pe").lower()
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "CONECTA UNSA API",
+    "DESCRIPTION": "API v1 de CONECTA UNSA. Los contratos internos permanecen en Django.",
+    "VERSION": "1.0.0",
+    "OAS_VERSION": "3.0.3",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SWAGGER_UI_DIST": "SIDECAR",
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+    "POSTPROCESSING_HOOKS": ("conecta_unsa.api.esquema.componentes_publicos",),
+}

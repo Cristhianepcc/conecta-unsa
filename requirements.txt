@@ -13,6 +13,8 @@ segno==1.6.6
 djangorestframework==3.17.2
 djangorestframework-simplejwt==5.5.1
 PyJWT==2.12.1
+drf-spectacular==0.30.0
+drf-spectacular-sidecar==2026.10.1
 
 # Pruebas
 pytest==9.1.0
