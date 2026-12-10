@@ -1,4 +1,5 @@
 """Contratos de lectura C09, C11 y C12."""
+from collections import Counter
 from dataclasses import dataclass
 from datetime import timedelta
 
@@ -177,6 +178,7 @@ def datos_panel_empresa(empresa_id, fecha_local):
     pesos = pesos_transparencia() if convocatorias else ()
     return {
         "convocatorias": proyectar(convocatorias), "activas": ids_activas,
+        "conteos": dict(Counter(conv.estado for conv in convocatorias)),
         "desglose_transparencia": {conv.pk: desglose_transparencia(conv, pesos) for conv in convocatorias},
         "interacciones": {"vistas": resumen(INTERACCION_VISTA), "guardadas": resumen(INTERACCION_GUARDADA)},
     }
