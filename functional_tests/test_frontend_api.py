@@ -25,6 +25,7 @@ from selenium import webdriver
 from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.select import Select
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -99,7 +100,17 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
                         f"Texto esperado: {texto}")
 
     def enlace(self, texto):
-        self.wait.until(lambda driver: driver.find_element(By.LINK_TEXT, texto)).click()
+        def hacer_clic(driver):
+            if driver.find_elements(By.CSS_SELECTOR, "#aplicacion[aria-busy=true]"):
+                return False
+            enlace = next((n for n in driver.find_elements(By.LINK_TEXT, texto) if n.is_displayed()), None)
+            if enlace is None:
+                return False
+            # La barra sticky puede cubrir un enlace al que Chrome desplaza al borde.
+            driver.execute_script("arguments[0].scrollIntoView({block: 'center'})", enlace)
+            enlace.click()
+            return True
+        self.wait.until(hacer_clic)
 
     def boton(self, texto):
         def por_texto(driver):
@@ -175,11 +186,12 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
     def ingresar_empresa(self, usuario, antes_de_enviar=None):
         self.abrir("login")
         self.pantalla("Iniciar sesión")
+        self.boton("Soy empresa")
         self.llenar({"username": usuario, "password": self.clave})
         if antes_de_enviar:
             antes_de_enviar()
-        self.boton("Ingresar como empresa")
-        self.pantalla("Panel de empresa")
+        self.driver.find_element(By.CSS_SELECTOR, "form[data-accion=login-empresa] button[type=submit]").click()
+        self.pantalla("Mis convocatorias")
 
     def datos_publicacion(self):
         return {
@@ -204,45 +216,53 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         persona = get_user_model().objects.create_user("talento_demo", email="talento.navegador@unsa.edu.pe")
         aviso = Notificacion.objects.create(usuario=persona, mensaje="Oportunidad de demostración disponible")
         self.iniciar_google(persona)
-        self.pantalla("Completar perfil")
+        self.pantalla("Completa tu perfil")
+        self.wait.until(lambda d: d.find_element(By.CSS_SELECTOR, "dialog[open]"))
+        self.llenar({"consentimiento_datos": True, "consentimiento_matching": True,
+                     "consentimiento_credencial_publica": True})
+        self.boton("Acepto y continuar")
         self.llenar({"dni": "01010108"})
-        self.boton("Validar DNI")
-        self.texto("El padrón no encontró coincidencias.")
-        self.llenar({"carrera_id": self.carrera.pk, "estado_academico": "egresado", "consentimiento_datos": True,
-                     "consentimiento_matching": True, "consentimiento_credencial_publica": True})
-        self.boton("Completar perfil")
+        self.texto("DNI no encontrado en el padrón")
+        self.llenar({"carrera_id": self.carrera.pk, "estado_academico": "egresado"})
+        self.boton("Activar mi perfil")
         self.pantalla("Mi perfil")
         self.llenar({"frecuencia": "semanal"})
         self.boton("Guardar preferencias")
         self.texto("Preferencias guardadas.")
         self.llenar({"tipo": "idioma", "detalle": "Idioma de ejemplo", "visible_para_empresas": True})
-        self.boton("Agregar credencial")
+        self.boton("Agregar")
         self.texto("Idioma de ejemplo")
-        self.enlace("Abrir mi credencial")
+        self.abrir("credencial")
+        self.pantalla("Credencial pública")
+        enlace_credencial = self.driver.find_element(By.CSS_SELECTOR, "a[href*=credenciales-publicas]")
+        self.driver.get(enlace_credencial.get_attribute("href"))
         self.texto("Idioma de ejemplo")
         self.abrir("perfil")
         self.pantalla("Mi perfil")
-        self.boton("Eliminar")
+        self.driver.find_element(By.CSS_SELECTOR, "form[data-accion=eliminar-credencial] button").click()
         self.wait.until(lambda driver: "Idioma de ejemplo" not in driver.find_element(By.TAG_NAME, "main").text)
         self.abrir("feed")
-        self.pantalla("Oportunidades para ti")
+        self.pantalla("Panel del egresado")
         self.texto(ficha.titulo)
-        Select(self.driver.find_element(By.ID, "tipo-feed")).select_by_value("empleo")
-        Select(self.driver.find_element(By.ID, "orden")).select_by_value("reciente")
-        self.boton("Aplicar filtros")
+        self.driver.find_element(By.CSS_SELECTOR, "a[href*='tipo=empleo']").click()
+        self.wait.until(lambda d: "tipo=empleo" in d.current_url)
+        self.wait.until(lambda d: not d.find_elements(By.CSS_SELECTOR, "#aplicacion[aria-busy=true]"))
+        orden = self.driver.find_element(By.ID, "orden-convocatorias")
+        Select(orden).select_by_value("reciente")
+        self.wait.until(lambda d: "orden=reciente" in d.current_url)
         self.texto(ficha.titulo)
         self.captura("frontend-feed")
-        self.enlace("Ver convocatoria")
+        self.enlace("Ver oportunidad")
         self.pantalla(ficha.titulo)
         self.boton("Guardar")
-        self.texto("Quitar guardado")
-        self.boton("Preparar postulación")
+        self.texto("Guardada")
+        self.enlace("Postular ahora")
         self.texto("Abrir el medio de postulación")
         self.enlace("Guardadas")
         self.pantalla("Convocatorias guardadas")
         self.texto(ficha.titulo)
         self.enlace("Historial")
-        self.pantalla("Historial de visitas")
+        self.pantalla("Historial de vistas")
         self.texto(ficha.titulo)
         self.enlace("Notificaciones")
         self.pantalla("Notificaciones")
@@ -250,12 +270,12 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         aviso.refresh_from_db()
         self.assertFalse(aviso.leido)
         self.boton("Marcar como leída")
-        self.texto("0 sin leer")
+        self.texto("Todo al día")
         aviso.refresh_from_db()
         self.assertTrue(aviso.leido)
-        self.enlace("Comunicados")
+        self.enlace("Mensajes")
         self.pantalla("Mensajes institucionales")
-        self.boton("Cerrar sesión")
+        self.enlace("Cerrar sesión")
         self.pantalla("Iniciar sesión")
         self.api_usada(
             ("POST", "/api/v1/auth/institucional/"), ("GET", "/api/v1/taxonomia/"),
@@ -277,26 +297,30 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         self.captura("frontend-portada")
         self.ingresar_empresa(cuenta.username)
         self.captura("frontend-empresa")
-        self.enlace("Editar perfil de empresa")
+        self.enlace("Perfil de empresa")
         self.pantalla("Perfil de empresa")
         self.llenar({"nombre_comercial": "Empresa Demo Actualizada"})
-        self.boton("Actualizar perfil de empresa")
+        self.boton("Guardar cambios")
         self.pantalla("Perfil de empresa")
         self.wait.until(lambda _: Empresa.objects.get(pk=empresa.pk).nombre_comercial == "Empresa Demo Actualizada")
-        self.enlace("Dashboard")
+        self.enlace("Inicio")
         self.enlace("Publicar convocatoria")
         self.pantalla("Publicar convocatoria")
         datos = self.datos_publicacion()
+        carrera = datos.pop("carreras_objetivo")
         self.llenar(datos)
-        self.boton("Enviar convocatoria")
-        self.pantalla("Convocatoria enviada")
+        casilla = self.driver.find_element(By.CSS_SELECTOR, f"input[name=carreras_objetivo][value='{carrera}']")
+        casilla.send_keys(Keys.SPACE)
+        self.assertTrue(casilla.is_selected())
+        self.driver.find_element(By.CSS_SELECTOR, "form[data-accion=guardar-convocatoria] button[type=submit]").click()
+        self.texto("Convocatoria enviada")
         ficha = Convocatoria.objects.get(titulo=datos["titulo"])
         self.enlace("Volver al panel")
         self.enlace("Editar")
         self.pantalla("Editar convocatoria")
         self.llenar({"titulo": "Convocatoria corregida en navegador"})
-        self.boton("Actualizar y reenviar")
-        self.pantalla("Convocatoria actualizada")
+        self.boton("Guardar y reenviar")
+        self.texto("Convocatoria actualizada")
         ficha.refresh_from_db()
         self.assertEqual(ficha.titulo, "Convocatoria corregida en navegador")
         self.api_usada(
@@ -313,10 +337,10 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
             "reclutador.username": "registro_demo", "reclutador.password1": self.clave,
             "reclutador.password2": self.clave, "reclutador.nombres": "Equipo", "reclutador.ap_paterno": "Demo",
         })
-        self.boton("Registrar empresa")
-        self.pantalla("Empresa registrada")
+        self.boton("Enviar registro")
+        self.pantalla("Registro enviado")
         self.ingresar_empresa("registro_demo")
-        self.texto("La empresa tiene estado pendiente")
+        self.texto("En verificación")
         self.assertFalse(self.driver.find_elements(By.LINK_TEXT, "Publicar convocatoria"))
         self.api_usada(("POST", "/api/v1/empresas/"), ("POST", "/api/v1/auth/empresa/"),
                        ("GET", "/api/v1/empresas/me/dashboard/"))
@@ -345,7 +369,7 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
                         self.driver.get(origen)
                         self.pantalla("Encuentra tu oportunidad ideal")
                         self.driver.get(origen + "/#/google")
-                        self.pantalla("Completar perfil")
+                        self.pantalla("Completa tu perfil")
                         self.assertTrue(self.driver.current_url.startswith(origen))
                         self.api_usada(("GET", "/api/v1/inicio/"), ("POST", "/api/v1/auth/institucional/"),
                                        ("GET", "/api/v1/usuarios/me/perfil/"))
@@ -364,9 +388,9 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         self.captura("frontend-moderacion")
         self.enlace("Revisar")
         self.pantalla("Revisar convocatoria")
-        self.llenar({"accion": "observar", "comentario": "Completa la información de los requisitos."})
-        self.boton("Guardar decisión")
-        self.pantalla("Revisión guardada")
+        self.llenar({"comentario": "Completa la información de los requisitos."})
+        self.boton("Observar")
+        self.texto("Revisión guardada")
         ficha.refresh_from_db()
         self.assertEqual(ficha.estado, "observada")
         self.assertTrue(Notificacion.objects.filter(usuario=reclutador).exists())
@@ -375,10 +399,10 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         otra.titulo = "Convocatoria distinta para aprobación en lote"
         otra.transparencia_pct = 82
         otra.save(update_fields=["titulo", "transparencia_pct"])
-        self.enlace("Volver a la bandeja")
+        self.enlace("Bandeja")
         self.pantalla("Bandeja de revisión")
         self.texto(otra.titulo)
-        casilla = self.driver.find_element(By.ID, f"aprobar-{otra.pk}")
+        casilla = self.driver.find_element(By.CSS_SELECTOR, f"input[name=ids][value=\x27{otra.pk}\x27]")
         self.assertTrue(casilla.is_enabled())
         casilla.click()
         self.boton("Aprobar selección")
@@ -389,6 +413,22 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
                        ("GET", f"/api/v1/admin/convocatorias/{ficha.pk}/"),
                        ("POST", f"/api/v1/admin/convocatorias/{ficha.pk}/revision/"),
                        ("POST", "/api/v1/admin/convocatorias/aprobacion-lote/"))
+
+    def test_sidebar_movil_conserva_menu_por_rol_y_overlay(self):
+        cuenta, _ = self.empresa()
+        self.driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+            "width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True,
+        })
+        self.ingresar_empresa(cuenta.username)
+        toggle = self.driver.find_element(By.CSS_SELECTOR, "button[aria-controls=menu-panel]")
+        self.assertEqual(toggle.get_attribute("aria-expanded"), "false")
+        self.assertFalse(self.driver.find_elements(By.CSS_SELECTOR, "nav a[href='#/moderacion']"))
+        toggle.click()
+        self.wait.until(lambda _: toggle.get_attribute("aria-expanded") == "true")
+        self.wait.until(lambda d: "Perfil de empresa" in d.find_element(By.ID, "menu-panel").text)
+        toggle.send_keys(Keys.ESCAPE)
+        self.wait.until(lambda _: toggle.get_attribute("aria-expanded") == "false")
+        self.api_usada(("POST", "/api/v1/auth/empresa/"), ("GET", "/api/v1/empresas/me/dashboard/"))
 
     def test_renovacion_y_sesion_revocada(self):
         cuenta, _ = self.empresa()
@@ -403,7 +443,7 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         BlacklistedToken.objects.get_or_create(token=nuevo)
         # La rotación deja un access válido. Un nuevo login con access breve permite probar
         # de forma determinista la respuesta del cliente ante un refresh revocado.
-        self.boton("Cerrar sesión")
+        self.enlace("Cerrar sesión")
         self.pantalla("Iniciar sesión")
         with patch.object(AccessToken, "lifetime", timedelta(seconds=2)):
             self.ingresar_empresa(cuenta.username)
