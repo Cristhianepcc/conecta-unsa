@@ -5,3 +5,6 @@ class TaxonomiaConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "apps.taxonomia"
     verbose_name = "Taxonomía UNSA"
+
+    def ready(self):
+        from .infraestructura import integridad  # noqa: F401

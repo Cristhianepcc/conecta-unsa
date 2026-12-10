@@ -301,10 +301,8 @@ class Command(BaseCommand):
         perfil.save()
 
         talento = asegurar_perfil_talento(egresado)
-        talento.carrera = (
-            Carrera.objects.filter(nombre="Ingeniería Industrial").first()
-            or Carrera.objects.first()
-        )
+        carrera = Carrera.objects.filter(nombre="Ingeniería Industrial").first() or Carrera.objects.first()
+        talento.carrera_id = carrera.pk if carrera else None
         talento.estado_academico = "egresado"
         # Identidad verificada contra el padrón académico (Eje 2 · interoperabilidad).
         # Coincide con apps.integraciones.padron.PADRON_DEMO["12345678"].
@@ -316,7 +314,7 @@ class Command(BaseCommand):
         # Carrera afín de interés (amplía el feed)
         admin_fac = Carrera.objects.filter(nombre="Administración").first()
         if admin_fac:
-            talento.carreras_extra.add(admin_fac)
+            talento.carreras_extra.get_or_create(carrera_id=admin_fac.pk)
 
         credenciales = [
             ("idioma", "Inglés B2 — Centro de Idiomas UNSA", FUENTE_VERIFICADO),

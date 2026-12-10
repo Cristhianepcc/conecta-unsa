@@ -18,7 +18,7 @@
         <div class="min-w-0">
           <h2 class="text-xl font-bold text-slate-800 truncate">Hola, {{ request.user.get_full_name|default:request.user.email }}</h2>
           <p class="text-sm text-slate-500 truncate">
-            {% if talento.carrera %}{{ talento.carrera }} · {{ talento.get_estado_academico_display }}{% else %}Completa tu perfil{% endif %}
+            {% if carrera.nombre %}{{ carrera.nombre }} · {{ talento.get_estado_academico_display }}{% else %}Completa tu perfil{% endif %}
           </p>
         </div>
       </div>

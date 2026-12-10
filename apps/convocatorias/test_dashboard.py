@@ -47,7 +47,7 @@ class BaseDashboard(TestCase):
     def _login_egresado(self, carrera=None):
         user = User.objects.create_user("egre", email="egre@gmail.com", password="x")
         talento, _ = PerfilTalento.objects.get_or_create(usuario=user)
-        talento.carrera = carrera or self.sistemas
+        talento.carrera_id = (carrera or self.sistemas).pk
         talento.estado_academico = "egresado"
         talento.save()
         self.client.force_login(user)

@@ -45,7 +45,7 @@ class BaseMatching(TestCase):
     def _egresado(self, carrera, estado="egresado", username="u"):
         user = User.objects.create_user(username, email=f"{username}@gmail.com", password="x")
         talento, _ = PerfilTalento.objects.get_or_create(usuario=user)
-        talento.carrera = carrera
+        talento.carrera_id = carrera.pk
         talento.estado_academico = estado
         talento.save()
         return user
@@ -91,7 +91,7 @@ class Gate2Tests(BaseMatching):
     def test_ca2__carreras_extra_amplian_feed(self):
         self._conv(constants.TIPO_EMPLEO, [self.medicina], titulo="Para Medicina")
         user = self._egresado(self.sistemas, username="sis2")
-        user.perfil_talento.carreras_extra.add(self.medicina)
+        user.perfil_talento.carreras_extra.create(carrera_id=self.medicina.pk)
         qs = services.elegibles_por_carrera(user)
         self.assertEqual(qs.count(), 1)
 

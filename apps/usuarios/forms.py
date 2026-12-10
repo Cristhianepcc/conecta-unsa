@@ -1,11 +1,10 @@
 from django import forms
 
-from apps.taxonomia.models import Carrera
+from apps.taxonomia.aplicacion.catalogo import carreras_activas, carreras_por_ids
 
 from .models import (
     FRECUENCIAS,
     Credencial,
-    PerfilTalento,
 )
 from apps.core import constants
 
@@ -42,10 +41,11 @@ class CompletarPerfilForm(forms.Form):
             }
         ),
     )
-    carrera = forms.ModelChoiceField(
-        queryset=Carrera.objects.filter(activa=True), label="Carrera",
-        empty_label="Selecciona tu carrera", required=False,
-    )
+    carrera = forms.TypedChoiceField(coerce=int, empty_value=None, label="Carrera", required=False)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["carrera"].choices = opciones_carreras(leyenda="Selecciona tu carrera")
     estado_academico = forms.ChoiceField(
         choices=constants.ESTADOS_ACADEMICOS, label="Estado académico", required=False,
     )
@@ -67,19 +67,40 @@ class CompletarPerfilForm(forms.Form):
     )
 
 
-class PreferenciasForm(forms.ModelForm):
-    """Preferencias del egresado: carrera, estado, carreras afines y frecuencia.
+def opciones_carreras(ids_historicos=(), *, leyenda=None):
+    fichas = {carrera.id: carrera.nombre for carrera in carreras_activas()}
+    fichas.update({
+        carrera.id: carrera.nombre for carrera in carreras_por_ids(ids_historicos).values()
+    })
+    opciones = list(fichas.items())
+    return [("", leyenda), *opciones] if leyenda is not None else opciones
 
-    Los tipos (preferido/normal/silenciado) se manejan como matriz tri-estado en la
-    vista/plantilla (no como campos del form), para evitar estados contradictorios.
-    """
 
+class PreferenciasForm(forms.Form):
+    """Carreras por ID y preferencias personales del perfil."""
+
+    carrera = forms.TypedChoiceField(coerce=int, empty_value=None, label="Carrera", required=False)
+    estado_academico = forms.ChoiceField(
+        choices=[("", "---------"), *constants.ESTADOS_ACADEMICOS],
+        label="Estado académico", required=False,
+    )
+    carreras_extra = forms.TypedMultipleChoiceField(
+        coerce=int, label="Carreras extra de interés", required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
     frecuencia = forms.ChoiceField(choices=FRECUENCIAS, label="Frecuencia de notificación")
 
-    class Meta:
-        model = PerfilTalento
-        fields = ["carrera", "estado_academico", "carreras_extra", "frecuencia"]
-        widgets = {"carreras_extra": forms.CheckboxSelectMultiple}
+    def __init__(self, *args, instance, **kwargs):
+        self.instance = instance
+        extras = list(instance.carreras_extra.values_list("carrera_id", flat=True))
+        super().__init__(*args, initial={
+            "carrera": instance.carrera_id,
+            "estado_academico": instance.estado_academico,
+            "carreras_extra": extras,
+            "frecuencia": instance.frecuencia,
+        }, **kwargs)
+        self.fields["carrera"].choices = opciones_carreras([instance.carrera_id], leyenda="---------")
+        self.fields["carreras_extra"].choices = opciones_carreras(extras)
 
 
 class CredencialForm(forms.ModelForm):
