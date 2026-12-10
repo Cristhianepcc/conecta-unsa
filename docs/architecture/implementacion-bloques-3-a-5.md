@@ -26,6 +26,13 @@ El [Context Map](context-map.md) define las fronteras de negocio. Los bloques 3 
 
 Se comprobó el avance, la reversión y la reaplicación de cada migración con datos históricos representativos. Las pruebas de Django también preparan una base PostgreSQL nueva y verifican los flujos de aplicación.
 
+## Verificación local
+
+- La línea base de la revisión anterior al Bloque 3 aprobó 172 pruebas de aplicaciones y cinco funcionales. La cobertura de aplicaciones fue del 80 %.
+- El cierre aprobó 191 pruebas en PostgreSQL 16, incluidas cinco Selenium y tres comprobaciones de arquitectura. La cobertura de ramas y líneas fue del 81 % en aplicaciones y proyecto, y del 84 % para las aplicaciones.
+- Pasaron `manage.py check`, `makemigrations --check --dry-run`, `migrate --check` y `git diff --check`. Se probaron dos ejecuciones de `seed_demo` con descarga de imágenes simulada e IDs estables.
+- El alcance de las convocatorias del panel usa dos consultas para el lote. El desglose de transparencia comparte una lectura de pesos. Se ensayó el envío con backend de correo en memoria.
+
 ## Validaciones pendientes del equipo
 
 El issue #33 conserva las cuatro decisiones provisionales para ratificación. Los issues #25–#32 permanecen abiertos para las validaciones exigidas en Jenkins y la revisión integral del Bloque 6. El Quality Gate de SonarQube queda pendiente de ejecución en la instancia del equipo.
