@@ -5,6 +5,7 @@ from datetime import timedelta
 from django.db.models import Avg
 from django.utils import timezone
 
+from apps.core.aplicacion.configuracion import pesos_transparencia
 from apps.core.constants import TIPOS_CONVOCATORIA
 from apps.empresas.aplicacion.contratos import EmpresaFicha, fichas_empresa
 from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
@@ -15,7 +16,7 @@ from apps.convocatorias.interacciones import guardadas_de, historial_de
 from apps.convocatorias.models import (
     Convocatoria, CarreraObjetivo, InteraccionConvocatoria, INTERACCION_VISTA, INTERACCION_GUARDADA,
 )
-from apps.convocatorias.services import desglose_transparencia
+from apps.convocatorias.dominio.transparencia import desglose_transparencia
 
 
 class NoEncontrada(LookupError):
@@ -173,8 +174,9 @@ def datos_panel_empresa(empresa_id, fecha_local):
         actual = datos.filter(creado_en__date__gte=semana).count()
         return {"total": datos.count(), "delta": round((actual - anterior) / anterior * 100) if anterior else None}
 
+    pesos = pesos_transparencia() if convocatorias else ()
     return {
         "convocatorias": proyectar(convocatorias), "activas": ids_activas,
-        "desglose_transparencia": {conv.pk: desglose_transparencia(conv) for conv in convocatorias},
+        "desglose_transparencia": {conv.pk: desglose_transparencia(conv, pesos) for conv in convocatorias},
         "interacciones": {"vistas": resumen(INTERACCION_VISTA), "guardadas": resumen(INTERACCION_GUARDADA)},
     }

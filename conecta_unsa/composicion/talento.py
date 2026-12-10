@@ -7,7 +7,7 @@ from apps.convocatorias.aplicacion.consultas import ids_guardados
 from apps.matching.aplicacion.recomendaciones import evaluar_varias, feed
 from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
 from apps.usuarios.decorators import egresado_required
-from apps.usuarios.services import asegurar_perfil_talento, completitud_perfil
+from apps.usuarios.presentacion.panel import perfil_panel
 
 
 def _items(recomendaciones):
@@ -20,7 +20,7 @@ def _items(recomendaciones):
 @egresado_required
 def dashboard(request):
     uid = request.user.pk
-    talento = asegurar_perfil_talento(request.user)
+    talento = perfil_panel(uid)
     tipo = request.GET.get("tipo") or ""
     orden = request.GET.get("orden") or "afinidad"
     recomendado = feed(uid, filtro_tipo=tipo, orden=orden)
@@ -29,7 +29,7 @@ def dashboard(request):
         "items": _items(recomendado.items), "talento": talento, "total": recomendado.total,
         "carrera": carreras_por_ids([talento.carrera_id]).get(talento.carrera_id),
         "tipo": tipo, "orden": orden, "tipos_presentes": recomendado.tipos_presentes,
-        "completitud": completitud_perfil(talento), "guardadas_ids": guardadas_ids,
+        "completitud": talento.completitud, "guardadas_ids": guardadas_ids,
         "n_guardadas": len(guardadas_ids), "resumen_n": recomendado.resumen_n,
     })
 

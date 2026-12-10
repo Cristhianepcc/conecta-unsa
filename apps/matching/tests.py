@@ -138,6 +138,11 @@ class AlcanceTests(BaseMatching):
         self._egresado(self.sistemas, estado="estudiante", username="a3")  # no califica empleo
         self._egresado(self.medicina, estado="egresado", username="a4")    # otra carrera
         self.assertEqual(services.alcance(candidata_por_id(conv.pk)), 2)
+        otra = self._conv(constants.TIPO_EMPLEO, [self.medicina], titulo="Empleo Salud")
+        candidatas = (candidata_por_id(conv.pk), candidata_por_id(otra.pk))
+        with self.assertNumQueries(2):
+            resultado = services.alcances(candidatas)
+        self.assertEqual(resultado, {conv.pk: 2, otra.pk: 1})
 
 
 class VigenciaFeedTests(BaseMatching):

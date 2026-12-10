@@ -1,5 +1,6 @@
 """Contratos de lectura de configuración operativa (C01–C03)."""
 
+from collections import defaultdict
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 
@@ -30,9 +31,17 @@ def tipos_habilitados(estado_academico: str) -> set[str]:
 
 
 def estados_habilitados(tipo: str) -> set[str]:
-    return set(ReglaElegibilidad.objects.filter(
-        tipo_convocatoria=tipo, permitido=True
-    ).values_list("estado_academico", flat=True))
+    return estados_habilitados_por_tipo((tipo,)).get(tipo, set())
+
+
+def estados_habilitados_por_tipo(tipos) -> dict[str, set[str]]:
+    estados = defaultdict(set)
+    reglas = ReglaElegibilidad.objects.filter(
+        tipo_convocatoria__in=tipos, permitido=True,
+    ).values_list("tipo_convocatoria", "estado_academico")
+    for tipo, estado in reglas:
+        estados[tipo].add(estado)
+    return dict(estados)
 
 
 def _valor(parametros, clave, defecto):

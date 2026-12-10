@@ -103,9 +103,9 @@ class RefactoringCoreTests(TestCase):
         self.assertEqual(_nivel_riesgo(False, False), "ok")
 
     def test_seed_demo_exige_password_de_entorno(self):
-        from apps.core.management.commands import seed_demo
+        from conecta_unsa.composicion import semillas_demo
 
-        with patch.object(seed_demo, "PASSWORD_DEMO", ""):
+        with patch.object(semillas_demo, "PASSWORD_DEMO", ""):
             with self.assertRaises(CommandError):
                 call_command("seed_demo")
 
@@ -139,9 +139,9 @@ class LandingTests(TestCase):
 
     def test_ca1__metricas_calculadas_de_bd(self):
         """CA-1: las métricas se calculan de datos reales, no son constantes."""
-        from apps.core.services import metricas_landing
+        from conecta_unsa.composicion.portada import contexto_portada
 
-        m = metricas_landing()
+        m = contexto_portada()["metricas"]
         self.assertEqual(m["convocatorias_activas"], 3)
         self.assertEqual(m["indice_transparencia"], 80)
         self.assertGreaterEqual(m["carreras_cubiertas"], 1)
@@ -149,17 +149,17 @@ class LandingTests(TestCase):
     def test_ca1__metricas_cambian_con_los_datos(self):
         """CA-1: si cambian los datos, cambia la métrica (no es un número fijo)."""
         from apps.convocatorias.models import ESTADO_PUBLICADA, Convocatoria
-        from apps.core.services import metricas_landing
+        from conecta_unsa.composicion.portada import contexto_portada
         from datetime import date, timedelta
 
-        antes = metricas_landing()["convocatorias_activas"]
+        antes = contexto_portada()["metricas"]["convocatorias_activas"]
         c = Convocatoria.objects.create(
             empresa_id=Convocatoria.objects.first().empresa_id, tipo="empleo",
             titulo="Nueva", estado=ESTADO_PUBLICADA,
             fecha_limite=date.today() + timedelta(days=5),
         )
         c.reemplazar_carreras_objetivo(carrera.pk for carrera in [self.sistemas])
-        self.assertEqual(metricas_landing()["convocatorias_activas"], antes + 1)
+        self.assertEqual(contexto_portada()["metricas"]["convocatorias_activas"], antes + 1)
 
     def test_ca2__dos_puertas_en_landing(self):
         """CA-2: la landing ofrece entrada para egresado y para empresa."""
@@ -172,13 +172,14 @@ class LandingTests(TestCase):
 
     def test_ca3__categorias_desde_taxonomia(self):
         """CA-3: las categorías provienen de la taxonomía real con conteos reales."""
-        from apps.core.services import categorias_con_conteo, categorias_profesionales
+        from conecta_unsa.composicion.portada import contexto_portada
 
         # Helper a nivel de área (3 áreas).
-        self.assertEqual(len(categorias_con_conteo()), 3)
+        datos = contexto_portada()
+        self.assertEqual(len(datos["areas"]), 3)
 
         # Tiles de la landing: 7 categorías profesionales con conteos reales.
-        tiles = categorias_profesionales()
+        tiles = datos["categorias"]
         self.assertEqual(len(tiles), 7)
         labels = {t["label"] for t in tiles}
         self.assertIn("Ingenierías", labels)

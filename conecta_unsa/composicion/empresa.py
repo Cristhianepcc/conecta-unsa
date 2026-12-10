@@ -12,7 +12,7 @@ from apps.convocatorias.aplicacion.consultas import NoEncontrada, datos_panel_em
 from apps.convocatorias.aplicacion.editor import contexto_editor, corregir_y_reenviar, enviar
 from apps.convocatorias.presentacion.editor import campos_limpios, formulario_editor
 from apps.empresas.aplicacion.contratos import empresa_de_reclutador, empresa_para_publicacion
-from apps.matching.aplicacion.recomendaciones import alcance
+from apps.matching.aplicacion.recomendaciones import alcances
 from apps.usuarios.aplicacion.contratos import actor_autenticado
 from apps.usuarios.decorators import empresa_required
 
@@ -37,7 +37,7 @@ def _metricas(datos):
     fichas = datos["convocatorias"]
     return {
         "activas": len(activas), "publicadas": sum(c.estado == "publicada" for c in fichas),
-        "total": len(fichas), "alcance": sum(alcance(c) for c in fichas if c.id in activas),
+        "total": len(fichas), "alcance": sum(alcances(c for c in fichas if c.id in activas).values()),
         **datos["interacciones"],
     }
 

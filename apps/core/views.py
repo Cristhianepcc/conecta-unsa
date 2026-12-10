@@ -8,10 +8,10 @@ from apps.convocatorias.aplicacion import moderacion
 from apps.usuarios.aplicacion.contratos import actor_autenticado
 from apps.usuarios.decorators import admin_required
 from conecta_unsa.composicion.moderacion import revisar
-
-from .services import contexto_portada
+from conecta_unsa.composicion.portada import contexto_portada
 
 REVISAR_CONVOCATORIA_URL = "core:revisar_convocatoria"
+
 
 @require_http_methods(["GET"])
 def home(request):

@@ -2,7 +2,7 @@
 
 {% block title %}Mi panel — CONECTA UNSA{% endblock %}
 {% block dashboard_title %}Panel del egresado{% endblock %}
-{% block user_role %}{{ talento.get_estado_academico_display|default:"Egresado" }}{% endblock %}
+{% block user_role %}{{ talento.estado_academico|default:"Egresado" }}{% endblock %}
 {% block sidebar_items %}{% include "usuarios/_sidebar_egresado.html" with seccion="dashboard" %}{% endblock %}
 
 {% block dashboard_content %}
@@ -18,7 +18,7 @@
         <div class="min-w-0">
           <h2 class="text-xl font-bold text-slate-800 truncate">Hola, {{ request.user.get_full_name|default:request.user.email }}</h2>
           <p class="text-sm text-slate-500 truncate">
-            {% if carrera.nombre %}{{ carrera.nombre }} · {{ talento.get_estado_academico_display }}{% else %}Completa tu perfil{% endif %}
+            {% if carrera.nombre %}{{ carrera.nombre }} · {{ talento.estado_academico }}{% else %}Completa tu perfil{% endif %}
           </p>
         </div>
       </div>

@@ -4,6 +4,7 @@ from typing import Literal
 
 from django.contrib.auth import get_user_model
 from django.db import transaction
+from django.db.models import Count
 
 from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
 
@@ -82,9 +83,19 @@ def perfil_matching(usuario_id: int) -> PerfilMatching | None:
 
 
 def contar_talentos(carreras_principales_ids, estados) -> int:
-    return PerfilTalento.objects.filter(
-        carrera_id__in=carreras_principales_ids, estado_academico__in=estados
-    ).count()
+    return sum(talentos_por_carrera_y_estado(carreras_principales_ids, estados).values())
+
+
+def talentos_por_carrera_y_estado(carreras_principales_ids, estados) -> dict[tuple[int, str], int]:
+    conteos = (
+        PerfilTalento.objects.filter(
+            carrera_id__in=carreras_principales_ids, estado_academico__in=estados,
+        ).order_by()
+        .values("carrera_id", "estado_academico")
+        .annotate(total=Count("pk"))
+        .values_list("carrera_id", "estado_academico", "total")
+    )
+    return {(carrera_id, estado): total for carrera_id, estado, total in conteos}
 
 
 def destinatarios_con_talento(proposito: Literal["resumen", "comunicado"]) -> tuple[Destinatario, ...]:
