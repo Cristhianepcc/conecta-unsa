@@ -1,0 +1,749 @@
+{
+  "info": {
+    "name": "Core y administración",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CONECTA UNSA · Práctica 08 · Issue #35 · Responsable asignado: Cristhianepcc"
+  },
+  "item": [
+    {
+      "name": "Datos de portada",
+      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "item": [
+        {
+          "name": "[COR-01] Exponer portada sin autenticación",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un visitante anónimo y datos locales de portada.",
+                  "const requeridas = [\"base_url\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un visitante anónimo y datos locales de portada.",
+                  "// WHEN: GET /api/v1/inicio/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la respuesta contiene métricas, categorías y hasta seis convocatorias destacadas\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.metricas.convocatorias_activas).to.be.a(\"number\");",
+                  "    pm.expect(data.categorias).to.be.a(\"array\");",
+                  "    pm.expect(data.resumen.nuevas).to.be.a(\"number\");",
+                  "    pm.expect(data.destacadas.length).to.be.at.most(6);",
+                  "    pm.expect(data.destacadas.every(item => item.estado === \"publicada\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/inicio/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inicio",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/inicio.feature · [COR-01] Exponer portada sin autenticación\n\nGIVEN: un visitante anónimo y datos locales de portada.\n\nWHEN: GET /api/v1/inicio/.\n\nTHEN: HTTP 200. la respuesta contiene métricas, categorías y hasta seis convocatorias destacadas."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Moderación de convocatorias",
+      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "item": [
+        {
+          "name": "[COR-02] Listar pendientes de revisión",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador vigente en la allowlist y una convocatoria pendiente con un título conocido.",
+                  "const requeridas = [\"base_url\",\"conv_pendiente_busqueda\",\"token_admin\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_pendiente_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador vigente en la allowlist y una convocatoria pendiente con un título conocido.",
+                  "// WHEN: GET /api/v1/admin/convocatorias/?filtro=pendiente&q={{conv_pendiente_busqueda}}",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la bandeja filtrada contiene la convocatoria pendiente y las métricas de moderación\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.bandeja.map(item => item.convocatoria.id)).to.include(Number(pm.variables.get(\"conv_pendiente_id\")));",
+                  "    pm.expect(data.bandeja.every(item => item.convocatoria.estado === \"pendiente\")).to.equal(true);",
+                  "    pm.expect(data.metricas.pendientes).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/convocatorias/?filtro=pendiente&q={{conv_pendiente_busqueda}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "convocatorias",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "filtro",
+                  "value": "pendiente"
+                },
+                {
+                  "key": "q",
+                  "value": "{{conv_pendiente_busqueda}}"
+                }
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-02] Listar pendientes de revisión\n\nGIVEN: un administrador vigente en la allowlist y una convocatoria pendiente con un título conocido.\n\nWHEN: GET /api/v1/admin/convocatorias/?filtro=pendiente&q={{conv_pendiente_busqueda}}.\n\nTHEN: HTTP 200. la bandeja filtrada contiene la convocatoria pendiente y las métricas de moderación."
+          }
+        },
+        {
+          "name": "[COR-02] Denegar la bandeja a un reclutador",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado.",
+                  "// WHEN: GET /api/v1/admin/convocatorias/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(403);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el error indica que el rol carece de permiso\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"prohibido\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/convocatorias/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "convocatorias",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-02] Denegar la bandeja a un reclutador\n\nGIVEN: un reclutador autenticado.\n\nWHEN: GET /api/v1/admin/convocatorias/.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
+          }
+        },
+        {
+          "name": "[COR-03] Abrir el detalle de moderación",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador y una convocatoria pendiente.",
+                  "const requeridas = [\"base_url\",\"token_admin\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_pendiente_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador y una convocatoria pendiente.",
+                  "// WHEN: GET /api/v1/admin/convocatorias/{{conv_pendiente_id}}/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN se devuelve la convocatoria seleccionada con alertas, duplicados y faltantes\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.convocatoria.id).to.eql(Number(pm.variables.get(\"conv_pendiente_id\")));",
+                  "    pm.expect(data.alertas).to.be.a(\"array\");",
+                  "    pm.expect(data.duplicados).to.be.a(\"array\");",
+                  "    pm.expect(data.faltantes).to.be.a(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/convocatorias/{{conv_pendiente_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "convocatorias",
+                "{{conv_pendiente_id}}",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-03] Abrir el detalle de moderación\n\nGIVEN: un administrador y una convocatoria pendiente.\n\nWHEN: GET /api/v1/admin/convocatorias/{{conv_pendiente_id}}/.\n\nTHEN: HTTP 200. se devuelve la convocatoria seleccionada con alertas, duplicados y faltantes."
+          }
+        },
+        {
+          "name": "[COR-04] Observar con un comentario",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador y una convocatoria pendiente con reclutador vinculado.",
+                  "const requeridas = [\"base_url\",\"token_admin\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_observar_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador y una convocatoria pendiente con reclutador vinculado.",
+                  "// WHEN: POST /api/v1/admin/convocatorias/{{conv_observar_id}}/revision/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la convocatoria pasa a observada y se devuelve el comentario registrado\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.estado).to.eql(\"observada\");",
+                  "    pm.expect(data.comentario_revision).to.eql(\"Completar requisitos de la convocatoria\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accion\": \"observar\",\n  \"comentario\": \"Completar requisitos de la convocatoria\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/convocatorias/{{conv_observar_id}}/revision/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "convocatorias",
+                "{{conv_observar_id}}",
+                "revision",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Observar con un comentario\n\nGIVEN: un administrador y una convocatoria pendiente con reclutador vinculado.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_observar_id}}/revision/.\n\nTHEN: HTTP 200. la convocatoria pasa a observada y se devuelve el comentario registrado."
+          }
+        },
+        {
+          "name": "[COR-04] Exigir comentario al observar",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador y una convocatoria pendiente.",
+                  "const requeridas = [\"base_url\",\"token_admin\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_pendiente_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador y una convocatoria pendiente.",
+                  "// WHEN: POST /api/v1/admin/convocatorias/{{conv_pendiente_id}}/revision/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(400);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la validación identifica el comentario obligatorio\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"validacion\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "    pm.expect(error.campos[\"comentario\"]).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accion\": \"observar\",\n  \"comentario\": \" \"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/convocatorias/{{conv_pendiente_id}}/revision/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "convocatorias",
+                "{{conv_pendiente_id}}",
+                "revision",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Exigir comentario al observar\n\nGIVEN: un administrador y una convocatoria pendiente.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_pendiente_id}}/revision/.\n\nTHEN: HTTP 400. la validación identifica el comentario obligatorio."
+          }
+        },
+        {
+          "name": "[COR-04] Rechazar una transición desde un estado terminal",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador y una convocatoria caducada.",
+                  "const requeridas = [\"base_url\",\"token_admin\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_caducada_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador y una convocatoria caducada.",
+                  "// WHEN: POST /api/v1/admin/convocatorias/{{conv_caducada_id}}/revision/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 409\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(409);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el error indica que la transición no está permitida\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"conflicto\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accion\": \"aprobar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/convocatorias/{{conv_caducada_id}}/revision/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "convocatorias",
+                "{{conv_caducada_id}}",
+                "revision",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Rechazar una transición desde un estado terminal\n\nGIVEN: un administrador y una convocatoria caducada.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_caducada_id}}/revision/.\n\nTHEN: HTTP 409. el error indica que la transición no está permitida."
+          }
+        },
+        {
+          "name": "[COR-05] Aprobar en lote solo las pendientes sin alertas",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador, una convocatoria pendiente limpia y una pendiente con alertas.",
+                  "const requeridas = [\"base_url\",\"token_admin\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_lote_limpia_id\",\"conv_lote_alerta_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "pm.variables.set(\"cuerpo_bdd\", JSON.stringify({ \"ids\": [Number(pm.variables.get(\"conv_lote_limpia_id\")), Number(pm.variables.get(\"conv_lote_alerta_id\"))] }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un administrador, una convocatoria pendiente limpia y una pendiente con alertas.",
+                  "// WHEN: POST /api/v1/admin/convocatorias/aprobacion-lote/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el lote aprueba solo la limpia e informa la otra como omitida por alertas\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.aprobadas).to.eql([Number(pm.variables.get(\"conv_lote_limpia_id\"))]);",
+                  "    pm.expect(data.omitidas).to.eql([{ \"id\": Number(pm.variables.get(\"conv_lote_alerta_id\")), \"motivo\": \"con_alertas\" }]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_bdd}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/convocatorias/aprobacion-lote/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "convocatorias",
+                "aprobacion-lote",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-05] Aprobar en lote solo las pendientes sin alertas\n\nGIVEN: un administrador, una convocatoria pendiente limpia y una pendiente con alertas.\n\nWHEN: POST /api/v1/admin/convocatorias/aprobacion-lote/.\n\nTHEN: HTTP 200. el lote aprueba solo la limpia e informa la otra como omitida por alertas.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"ids\": [\n    {{conv_lote_limpia_id}},\n    {{conv_lote_alerta_id}}\n  ]\n}\n```"
+          }
+        }
+      ]
+    }
+  ]
+}

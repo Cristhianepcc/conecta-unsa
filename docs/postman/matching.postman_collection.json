@@ -1,0 +1,359 @@
+{
+  "info": {
+    "name": "Matching",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CONECTA UNSA · Práctica 08 · Issue #35 · Responsable asignado: Cristhianepcc"
+  },
+  "item": [
+    {
+      "name": "Feed personalizado",
+      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "item": [
+        {
+          "name": "[MAT-01] Filtrar por elegibilidad y vigencia",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado con una convocatoria de empleo que califica, una publicada vencida y una vigente de tipo no elegible.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_elegible_id\",\"conv_vencida_id\",\"conv_no_elegible_id\"];",
+                  "const esId = key => /^\\d+$/.test(String(pm.variables.get(key))) && Number.isSafeInteger(Number(pm.variables.get(key))) && Number(pm.variables.get(key)) > 0;",
+                  "faltantes.push(...ids.filter(key => !esId(key)));",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado con una convocatoria de empleo que califica, una publicada vencida y una vigente de tipo no elegible.",
+                  "// WHEN: GET /api/v1/matching/feed/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el feed incluye la elegible y excluye las convocatorias vencida y no elegible\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    const ids = data.items.map(item => item.convocatoria.id);",
+                  "    pm.expect(ids).to.include(Number(pm.variables.get(\"conv_elegible_id\")));",
+                  "    pm.expect(ids).not.to.include(Number(pm.variables.get(\"conv_vencida_id\")));",
+                  "    pm.expect(ids).not.to.include(Number(pm.variables.get(\"conv_no_elegible_id\")));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/matching/feed/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matching",
+                "feed",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Filtrar por elegibilidad y vigencia\n\nGIVEN: un egresado con una convocatoria de empleo que califica, una publicada vencida y una vigente de tipo no elegible.\n\nWHEN: GET /api/v1/matching/feed/.\n\nTHEN: HTTP 200. el feed incluye la elegible y excluye las convocatorias vencida y no elegible."
+          }
+        },
+        {
+          "name": "[MAT-01] Ordenar por transparencia",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado con al menos dos convocatorias de empleo elegibles y distintos porcentajes de transparencia.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado con al menos dos convocatorias de empleo elegibles y distintos porcentajes de transparencia.",
+                  "// WHEN: GET /api/v1/matching/feed/?tipo=empleo&orden=transparencia",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN los empleos se ordenan por transparencia descendente\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.items.length).to.be.at.least(2);",
+                  "    pm.expect(data.items.every(item => item.convocatoria.tipo === \"empleo\")).to.equal(true);",
+                  "    const pesos = data.items.map(item => item.convocatoria.transparencia_pct);",
+                  "    pm.expect(pesos).to.eql([...pesos].sort((a, b) => b - a));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/matching/feed/?tipo=empleo&orden=transparencia",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matching",
+                "feed",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "empleo"
+                },
+                {
+                  "key": "orden",
+                  "value": "transparencia"
+                }
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Ordenar por transparencia\n\nGIVEN: un egresado con al menos dos convocatorias de empleo elegibles y distintos porcentajes de transparencia.\n\nWHEN: GET /api/v1/matching/feed/?tipo=empleo&orden=transparencia.\n\nTHEN: HTTP 200. los empleos se ordenan por transparencia descendente."
+          }
+        },
+        {
+          "name": "[MAT-01] Denegar el feed a un reclutador",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado.",
+                  "// WHEN: GET /api/v1/matching/feed/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(403);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el error indica que el rol no puede consultar el feed\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"prohibido\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/matching/feed/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matching",
+                "feed",
+                ""
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Denegar el feed a un reclutador\n\nGIVEN: un reclutador autenticado.\n\nWHEN: GET /api/v1/matching/feed/.\n\nTHEN: HTTP 403. el error indica que el rol no puede consultar el feed."
+          }
+        },
+        {
+          "name": "[MAT-01] Validar el parámetro de orden",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado que pide un orden inexistente.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado que pide un orden inexistente.",
+                  "// WHEN: GET /api/v1/matching/feed/?orden=sin_orden",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(400);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la validación identifica el parámetro orden\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"validacion\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "    pm.expect(error.campos[\"orden\"]).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/matching/feed/?orden=sin_orden",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matching",
+                "feed",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "orden",
+                  "value": "sin_orden"
+                }
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Validar el parámetro de orden\n\nGIVEN: un egresado autenticado que pide un orden inexistente.\n\nWHEN: GET /api/v1/matching/feed/?orden=sin_orden.\n\nTHEN: HTTP 400. la validación identifica el parámetro orden."
+          }
+        }
+      ]
+    }
+  ]
+}

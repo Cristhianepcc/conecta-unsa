@@ -1,0 +1,681 @@
+{
+  "info": {
+    "name": "Integraciones",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CONECTA UNSA · Práctica 08 · Issue #35 · Responsable asignado: Cristhianepcc"
+  },
+  "item": [
+    {
+      "name": "Validación de identidad académica v1",
+      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "item": [
+        {
+          "name": "[INT-01] Confirmar una identidad académica con JWT",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado con JWT y un DNI sintético con coincidencia y carrera activa en el padrón de prueba.",
+                  "const requeridas = [\"base_url\",\"dni_validado\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado con JWT y un DNI sintético con coincidencia y carrera activa en el padrón de prueba.",
+                  "// WHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_validado}}",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el resultado indica identidad validada, una carrera y fuente UNSA\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.estado).to.eql(\"validado\");",
+                  "    pm.expect(data.fuente).to.eql(\"UNSA\");",
+                  "    pm.expect(data.carrera_id).to.be.a(\"number\");",
+                  "    pm.expect(data.nombres).to.be.a(\"string\");",
+                  "    pm.expect(data.carrera).to.be.a(\"string\");",
+                  "    pm.expect(data.estado_academico).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/integraciones/validar-dni/?dni={{dni_validado}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "integraciones",
+                "validar-dni",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "dni",
+                  "value": "{{dni_validado}}"
+                }
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Confirmar una identidad académica con JWT\n\nGIVEN: un egresado autenticado con JWT y un DNI sintético con coincidencia y carrera activa en el padrón de prueba.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_validado}}.\n\nTHEN: HTTP 200. el resultado indica identidad validada, una carrera y fuente UNSA."
+          }
+        },
+        {
+          "name": "[INT-01] Validar el formato del DNI en v1",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado con JWT y un valor de DNI no numérico.",
+                  "const requeridas = [\"base_url\",\"dni_invalido\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado con JWT y un valor de DNI no numérico.",
+                  "// WHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_invalido}}",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(400);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la validación identifica el parámetro dni\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"validacion\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "    pm.expect(error.campos[\"dni\"]).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/integraciones/validar-dni/?dni={{dni_invalido}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "integraciones",
+                "validar-dni",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "dni",
+                  "value": "{{dni_invalido}}"
+                }
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Validar el formato del DNI en v1\n\nGIVEN: un egresado autenticado con JWT y un valor de DNI no numérico.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_invalido}}.\n\nTHEN: HTTP 400. la validación identifica el parámetro dni."
+          }
+        },
+        {
+          "name": "[INT-01] Denegar el padrón v1 a un reclutador",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado con JWT y un DNI sintético de prueba.",
+                  "const requeridas = [\"base_url\",\"dni_no_encontrado\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado con JWT y un DNI sintético de prueba.",
+                  "// WHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_no_encontrado}}",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(403);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el error indica que el rol carece de permiso\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const error = pm.response.json().error;",
+                  "    pm.expect(error.codigo).to.equal(\"prohibido\");",
+                  "    pm.expect(error.mensaje).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/integraciones/validar-dni/?dni={{dni_no_encontrado}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "integraciones",
+                "validar-dni",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "dni",
+                  "value": "{{dni_no_encontrado}}"
+                }
+              ]
+            },
+            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Denegar el padrón v1 a un reclutador\n\nGIVEN: un reclutador autenticado con JWT y un DNI sintético de prueba.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_no_encontrado}}.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validación de DNI existente",
+      "description": "API existente. Esta carpeta se puede ejecutar contra el backend actual con una sesión Django de prueba.",
+      "item": [
+        {
+          "name": "[INT-LEG] Rechazar un DNI con formato inválido",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: una sesión Django autenticada y un DNI sintético de prueba con menos de ocho dígitos o caracteres no numéricos.",
+                  "const requeridas = [\"base_url\",\"dni_invalido\",\"django_session_id\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: una sesión Django autenticada y un DNI sintético de prueba con menos de ocho dígitos o caracteres no numéricos.",
+                  "// WHEN: GET /api/validar-dni/?dni={{dni_invalido}}",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(400);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el JSON directo devuelve estado formato_invalido y el mensaje de ocho dígitos\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.estado).to.eql(\"formato_invalido\");",
+                  "    pm.expect(data.mensaje).to.eql(\"El DNI debe tener 8 dígitos.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "sessionid={{django_session_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/validar-dni/?dni={{dni_invalido}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "validar-dni",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "dni",
+                  "value": "{{dni_invalido}}"
+                }
+              ]
+            },
+            "description": "Contrato implementado en Django.\n\nGherkin: docs/bdd/integraciones/dni-actual.feature · [INT-LEG] Rechazar un DNI con formato inválido\n\nGIVEN: una sesión Django autenticada y un DNI sintético de prueba con menos de ocho dígitos o caracteres no numéricos.\n\nWHEN: GET /api/validar-dni/?dni={{dni_invalido}}.\n\nTHEN: HTTP 400. el JSON directo devuelve estado formato_invalido y el mensaje de ocho dígitos."
+          }
+        },
+        {
+          "name": "[INT-LEG] Redirigir al login sin sesión",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un cliente sin sesión de Django y un DNI sintético de ocho dígitos.",
+                  "const requeridas = [\"base_url\",\"dni_no_encontrado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un cliente sin sesión de Django y un DNI sintético de ocho dígitos.",
+                  "// WHEN: GET /api/validar-dni/?dni={{dni_no_encontrado}}",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 302\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(302);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la cabecera Location lleva al login y conserva la URL de validación como destino de retorno\", function () {",
+                  "    const location = pm.response.headers.get(\"Location\");",
+                  "    pm.expect(location).to.be.a(\"string\");",
+                  "    pm.expect(location.split(\"?\")[0]).to.equal(\"/usuarios/login/\");",
+                  "    const next = decodeURIComponent(location.split(\"next=\")[1]);",
+                  "    pm.expect(next).to.equal(\"/api/validar-dni/?dni=\" + pm.variables.get(\"dni_no_encontrado\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/validar-dni/?dni={{dni_no_encontrado}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "validar-dni",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "dni",
+                  "value": "{{dni_no_encontrado}}"
+                }
+              ]
+            },
+            "description": "Contrato implementado en Django.\n\nGherkin: docs/bdd/integraciones/dni-actual.feature · [INT-LEG] Redirigir al login sin sesión\n\nGIVEN: un cliente sin sesión de Django y un DNI sintético de ocho dígitos.\n\nWHEN: GET /api/validar-dni/?dni={{dni_no_encontrado}}.\n\nTHEN: HTTP 302. la cabecera Location lleva al login y conserva la URL de validación como destino de retorno."
+          }
+        },
+        {
+          "name": "[INT-LEG] Informar un DNI sin coincidencia en el padrón",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: una sesión Django autenticada y un DNI sintético de ocho dígitos ausente del padrón.",
+                  "const requeridas = [\"base_url\",\"dni_no_encontrado\",\"django_session_id\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: una sesión Django autenticada y un DNI sintético de ocho dígitos ausente del padrón.",
+                  "// WHEN: GET /api/validar-dni/?dni={{dni_no_encontrado}}",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el JSON directo contiene solo el estado no_encontrado\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.estado).to.eql(\"no_encontrado\");",
+                  "    pm.expect(data).to.have.all.keys(\"estado\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "sessionid={{django_session_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/validar-dni/?dni={{dni_no_encontrado}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "validar-dni",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "dni",
+                  "value": "{{dni_no_encontrado}}"
+                }
+              ]
+            },
+            "description": "Contrato implementado en Django.\n\nGherkin: docs/bdd/integraciones/dni-actual.feature · [INT-LEG] Informar un DNI sin coincidencia en el padrón\n\nGIVEN: una sesión Django autenticada y un DNI sintético de ocho dígitos ausente del padrón.\n\nWHEN: GET /api/validar-dni/?dni={{dni_no_encontrado}}.\n\nTHEN: HTTP 200. el JSON directo contiene solo el estado no_encontrado."
+          }
+        },
+        {
+          "name": "[INT-LEG] Reconocer un DNI del padrón de prueba",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: una sesión Django autenticada y un DNI sintético asociado a una carrera activa en el padrón de prueba.",
+                  "const requeridas = [\"base_url\",\"dni_validado\",\"django_session_id\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: una sesión Django autenticada y un DNI sintético asociado a una carrera activa en el padrón de prueba.",
+                  "// WHEN: GET /api/validar-dni/?dni={{dni_validado}}",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN el JSON directo devuelve la coincidencia, la carrera activa, el estado académico y fuente UNSA\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.estado).to.eql(\"validado\");",
+                  "    pm.expect(data.fuente).to.eql(\"UNSA\");",
+                  "    pm.expect(data.carrera_id).to.be.a(\"number\");",
+                  "    pm.expect(data.nombres).to.be.a(\"string\");",
+                  "    pm.expect(data.carrera).to.be.a(\"string\");",
+                  "    pm.expect(data.estado_academico).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "sessionid={{django_session_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/validar-dni/?dni={{dni_validado}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "validar-dni",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "dni",
+                  "value": "{{dni_validado}}"
+                }
+              ]
+            },
+            "description": "Contrato implementado en Django.\n\nGherkin: docs/bdd/integraciones/dni-actual.feature · [INT-LEG] Reconocer un DNI del padrón de prueba\n\nGIVEN: una sesión Django autenticada y un DNI sintético asociado a una carrera activa en el padrón de prueba.\n\nWHEN: GET /api/validar-dni/?dni={{dni_validado}}.\n\nTHEN: HTTP 200. el JSON directo devuelve la coincidencia, la carrera activa, el estado académico y fuente UNSA."
+          }
+        },
+        {
+          "name": "[INT-LEG] Rechazar un método distinto de GET",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: una sesión Django autenticada.",
+                  "const requeridas = [\"base_url\",\"django_session_id\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "if (faltantes.length) {",
+                  "    const mensaje = \"Configura las variables de pruebas requeridas: \" + faltantes.join(\", \");",
+                  "    console.error(mensaje);",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", function () { pm.expect(faltantes, mensaje).to.be.empty; });",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: una sesión Django autenticada.",
+                  "// WHEN: HEAD /api/validar-dni/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 405\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(405);",
+                  "});",
+                  "",
+                  "pm.test(\"THEN la cabecera Allow declara únicamente GET\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Allow\")).to.equal(\"GET\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "HEAD",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "sessionid={{django_session_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/validar-dni/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "validar-dni",
+                ""
+              ]
+            },
+            "description": "Contrato implementado en Django.\n\nGherkin: docs/bdd/integraciones/dni-actual.feature · [INT-LEG] Rechazar un método distinto de GET\n\nGIVEN: una sesión Django autenticada.\n\nWHEN: HEAD /api/validar-dni/.\n\nTHEN: HTTP 405. la cabecera Allow declara únicamente GET."
+          }
+        }
+      ]
+    }
+  ]
+}
