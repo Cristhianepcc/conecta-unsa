@@ -5,6 +5,8 @@ from typing import Literal
 from django.contrib.auth import get_user_model
 from django.db import transaction
 
+from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
+
 from apps.usuarios.models import Perfil, PerfilTalento, ROL_RECLUTADOR
 
 
@@ -20,11 +22,13 @@ class CredencialMatching:
     tipo: str
     detalle: str
     fuente: str
+    tipo_nombre: str
 
 
 @dataclass(frozen=True)
 class PerfilMatching:
     carrera_id: int | None
+    carrera_nombre: str
     carreras_extra_ids: frozenset[int]
     estado_academico: str
     tipos_preferidos: frozenset[str]
@@ -58,14 +62,15 @@ def perfil_matching(usuario_id: int) -> PerfilMatching | None:
               .prefetch_related("credenciales", "carreras_extra").first())
     if perfil is None:
         return None
+    carrera = carreras_por_ids([perfil.carrera_id]).get(perfil.carrera_id)
     return PerfilMatching(
-        carrera_id=perfil.carrera_id,
+        carrera_id=perfil.carrera_id, carrera_nombre=carrera.nombre if carrera else "",
         carreras_extra_ids=frozenset(vinculo.carrera_id for vinculo in perfil.carreras_extra.all()),
         estado_academico=perfil.estado_academico,
         tipos_preferidos=frozenset(perfil.tipos_preferidos or []),
         categorias_silenciadas=frozenset(perfil.categorias_silenciadas or []),
         credenciales=tuple(
-            CredencialMatching(credencial.tipo, credencial.detalle, credencial.fuente)
+            CredencialMatching(credencial.tipo, credencial.detalle, credencial.fuente, credencial.get_tipo_display())
             for credencial in perfil.credenciales.all()
         ),
     )

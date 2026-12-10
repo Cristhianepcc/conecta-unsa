@@ -6,7 +6,7 @@ from django.views.decorators.http import require_http_methods
 from apps.convocatorias.aplicacion.consultas import (
     NoEncontrada, carreras_de_ficha, detalle, ids_guardados, registrar_vista,
 )
-from apps.matching.services import compatibilidad, puntuar
+from apps.matching.aplicacion.recomendaciones import evaluar
 from apps.usuarios.aplicacion.contratos import actor_autenticado
 
 
@@ -18,10 +18,9 @@ def detalle_convocatoria(request, pk):
     except NoEncontrada as error:
         raise Http404("Convocatoria inexistente") from error
     registrar_vista(request.user.pk, pk)
-    _, motivos = puntuar(request.user, ficha)
-    match, chips = compatibilidad(request.user, ficha)
+    recomendacion = evaluar(request.user.pk, ficha)
     return render(request, "convocatorias/detalle.html", {
         "conv": ficha, "carreras_objetivo": carreras_de_ficha(ficha),
-        "motivos": motivos, "match": match, "chips": chips,
+        "motivos": recomendacion.motivos, "match": recomendacion.match, "chips": recomendacion.chips,
         "guardada": pk in ids_guardados(request.user.pk),
     })
