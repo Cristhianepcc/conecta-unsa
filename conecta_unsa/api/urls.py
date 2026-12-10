@@ -1,6 +1,6 @@
 from django.urls import path, re_path
 
-from . import autenticacion, usuarios
+from . import autenticacion, catalogos, usuarios
 from .base import ruta_inexistente
 
 
@@ -17,5 +17,7 @@ urlpatterns = [
     path("usuarios/me/credenciales/<int:id>/", usuarios.Credencial.as_view(), name="credencial"),
     path("usuarios/me/credencial-publica/", usuarios.CredencialPublicaPropia.as_view(), name="visibilidad"),
     path("usuarios/credenciales-publicas/<slug:slug>/", usuarios.CredencialPublica.as_view(), name="credencial-publica"),
+    path("taxonomia/", catalogos.Catalogo.as_view(), name="taxonomia"),
+    path("integraciones/validar-dni/", catalogos.ValidarDNI.as_view(), name="validar-dni"),
     re_path(r"^.*$", ruta_inexistente),
 ]
