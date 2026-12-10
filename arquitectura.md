@@ -16,6 +16,8 @@ con [cuatro capas físicas](docs/architecture/arquitectura-objetivo.md),
 [plan incremental](docs/architecture/plan-migracion.md). La
 [matriz de trazabilidad](docs/architecture/trazabilidad.md) conecta el diseño con
 los issues #25 al #33. Esta organización está pendiente de implementación.
+Las [decisiones provisionales](docs/architecture/plan-migracion.md#decisiones-provisionales-pendientes-de-ratificación)
+orientan el diseño y quedan pendientes de ratificación por el equipo.
 
 El [diseño REST del Bloque 1](docs/api/contratos-v1.md) describe la futura interfaz HTTP.
 La implementación JSON actual incluye la consulta de DNI con sesión Django.

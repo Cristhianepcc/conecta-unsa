@@ -17,13 +17,13 @@ Se proponen **siete bounded contexts** y una capa anticorrupción para el padró
 | **Notificaciones** / Notificaciones | Aviso, buzón, comunicado, lectura, resumen y registro de envío. | Posee Notificacion, ResumenSemanalLog y el conjunto de oportunidades incluidas en cada envío. Decide destinatarios operativos según preferencias y elimina repeticiones en el resumen. | Ofrece C15. Consume C07 y C14. El correo saliente es un adaptador de infraestructura. |
 | **Integraciones de padrón** / Integraciones | DNI, coincidencia, identidad académica verificada, fuente UNSA. Capa anticorrupción (ACL). | Posee la traducción del padrón a un resultado de consulta local. El padrón es una fuente externa al modelo de talento. En la implementación actual, el proveedor es un diccionario demo. Usuarios persiste el resultado del alta. | Ofrece C16 a Usuarios y a su adaptador HTTP. Consume C04 para resolver una carrera activa. |
 
-La **composición del proyecto** enlaza vistas y consultas de portada, detalle enriquecido, dashboard del egresado, dashboard de empresa y moderación. Conserva los nombres y namespaces de las URLs. Las decisiones de negocio quedan a cargo del contexto propietario. Un contexto adicional de Administración tendría sentido con políticas y datos propios. Hoy la moderación cambia el estado de Convocatoria y los permisos provienen de Identidad y Talento, por lo que basta una composición de ambos.
+La **composición Django** enlaza vistas y consultas de portada, detalle enriquecido y dashboards. **Core puede conservar la orquestación administrativa** en su capa de presentación. Esa entrada verifica el actor y coordina los contratos de moderación y aviso. **Convocatorias es propietaria de las reglas, transiciones y decisiones de moderación**. La orquestación queda separada del contexto Configuración operativa, que solo publica configuración. Los nombres y namespaces de las URLs se conservan.
 
 El glosario vigente aporta el vocabulario de dominio. Los IDs de carrera, cuenta, empresa y convocatoria conservan su identidad al cruzar contextos. Las proyecciones de lectura usan el lenguaje del proveedor y la composición puede adaptar nombres para formularios y plantillas. [Glosario](../../specs/glosario.md) · [Contratos internos](contratos-internos.md).
 
 ## Relaciones permitidas
 
-Las flechas sólidas significan que el consumidor usa un contrato interno del proveedor. Las punteadas muestran composición fuera del grafo de negocio. La observación produce un resultado de Convocatorias que la composición entrega a Notificaciones dentro del proceso.
+Las flechas sólidas representan dependencias entre contextos. Las punteadas muestran composición web y orquestación administrativa, fuera del grafo de negocio. Al observar una convocatoria, la orquestación usa el resultado de Convocatorias para crear el aviso de Notificaciones en la misma transacción si corresponde.
 
 ~~~mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
     MAT["Matching"]
     NOT["Notificaciones"]
     INT["Integraciones de padrón, ACL"]
-    UI["Composición Django"]
+    UI["Composición Django y orquestación administrativa de Core"]
 
     USR -->|C03| CFG
     USR -->|C04| TAX
@@ -68,7 +68,7 @@ Usar un contrato convierte al proveedor en autoridad sobre su parte del modelo. 
 | Perfil de primer ingreso | Usuarios recibe el alta, consulta el padrón y, si corresponde, el catálogo. Usuarios persiste carrera principal por ID, estado y consentimiento. Integraciones entrega evidencia de identidad, y Taxonomía posee el ID canónico. |
 | Alta y reenvío desde Empresas | Composición recibe la operación de la interfaz y delega a Convocatorias. El proveedor valida la identidad de empresa con C08, la selección con C04 y las reglas con C02. Devuelve estado, desglose y errores para pintar el mismo flujo. |
 | Detalle y paneles | Composición pide detalle e interacciones con C11, y compatibilidad con C14. Para empresa cruza C08, C12 y C14 para obtener métricas y alcance. La portada cruza C12 con jerarquía de C04. |
-| Moderación | Composición verifica el actor con C05, solicita transición a Convocatorias mediante C13 y resuelve el destinatario de una observación con C08. Notificaciones crea el aviso con C15 cuando existe un reclutador vinculado. |
+| Moderación | La orquestación administrativa puede permanecer en Core. Verifica el actor con C05, delega la decisión de negocio a Convocatorias por C13 y resuelve el destinatario mediante C08. Si existe reclutador vinculado, invoca C15 dentro de la misma transacción que guarda la observación. |
 | Resumen periódico | Notificaciones usa C07 para obtener los destinatarios habilitados, C14 para conocer las oportunidades vigentes pertinentes y su propio registro para excluir IDs ya enviados. La entrega final usa el backend de correo configurado. |
 
 Las rutas del [Bloque 1](../api/contratos-v1.md) son contratos HTTP futuros. Los contratos de este mapa son llamadas Python locales y pueden servir tanto a las vistas HTML existentes como a esos adaptadores HTTP. La [arquitectura física](arquitectura-objetivo.md) define el alojamiento de cada responsabilidad.
