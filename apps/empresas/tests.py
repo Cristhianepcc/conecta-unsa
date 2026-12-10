@@ -11,7 +11,7 @@ from unittest.mock import patch
 from apps.usuarios.models import ROL_RECLUTADOR
 
 from .models import ESTADO_ACTIVA, ESTADO_PENDIENTE, Empresa, Reclutador
-from .services import activar_empresa, empresa_puede_publicar
+from .services import activar_empresa, empresa_puede_publicar, registrar_empresa
 
 User = get_user_model()
 
@@ -106,13 +106,13 @@ class SeedImagenesRefactorTests(TestCase):
         self.assertIn("data:image/png;base64,", svg)
 
     def test_resumen_transparencia_sin_convocatorias(self):
-        from apps.empresas.views import _resumen_transparencia
+        from conecta_unsa.composicion.empresa import _resumen_transparencia
 
         self.assertIsNone(_resumen_transparencia([], 0, {}))
 
     def test_resumen_atencion_separa_observadas_y_por_vencer(self):
         from datetime import timedelta
-        from apps.empresas.views import _resumen_atencion
+        from conecta_unsa.composicion.empresa import _resumen_atencion
 
         class Conv:
             estado = ESTADO_PENDIENTE
@@ -156,6 +156,16 @@ class RegistroEmpresaTests(TestCase):
         self.assertEqual(empresa.estado, ESTADO_PENDIENTE)
         self.assertEqual(empresa.reclutador.nombres, "Juan")
         self.assertEqual(empresa.reclutador.usuario.perfil.rol, ROL_RECLUTADOR)
+
+    def test_registro_revierte_empresa_y_cuenta_si_falla_el_vinculo(self):
+        empresa = Empresa(ruc="20123456789", razon_social="ACME")
+        reclutador = Reclutador(nombres="Juan", ap_paterno="Pérez")
+        with patch.object(Reclutador, "save", side_effect=RuntimeError("Error de escritura")):
+            with self.assertRaisesMessage(RuntimeError, "Error de escritura"):
+                registrar_empresa(empresa=empresa, reclutador=reclutador,
+                                  username="empresa_acme", password="clave-de-prueba")
+        self.assertFalse(Empresa.objects.filter(ruc=empresa.ruc).exists())
+        self.assertFalse(User.objects.filter(username="empresa_acme").exists())
 
     def test_ca7__ruc_duplicado_rechazado(self):
         """CA-7: un RUC ya existente impide el registro duplicado."""

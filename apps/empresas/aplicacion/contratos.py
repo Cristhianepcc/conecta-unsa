@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from apps.empresas.models import Empresa, Reclutador
+from apps.empresas.services import completitud_empresa
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,11 @@ class EmpresaFicha:
     banner_src: str
     web: str
     linkedin: str
+    completitud: dict
+
+    @property
+    def puede_publicar(self):
+        return self.activa
 
     def __str__(self) -> str:
         return self.nombre_comercial or self.razon_social
@@ -34,7 +40,7 @@ def _ficha(empresa):
         estado_nombre=empresa.get_estado_display(), activa=empresa.puede_publicar,
         verificada=empresa.verificada, es_referencial=empresa.es_referencial,
         logo_src=empresa.logo_src, banner_src=empresa.banner_src,
-        web=empresa.web, linkedin=empresa.linkedin,
+        web=empresa.web, linkedin=empresa.linkedin, completitud=completitud_empresa(empresa),
     )
 
 

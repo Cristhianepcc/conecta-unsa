@@ -139,7 +139,7 @@ class ObservadaTests(BaseEmpresaDash):
 class MetricasTests(BaseEmpresaDash):
     def test_ca5__metricas_calculadas(self):
         """CA-5: métricas propias calculadas de datos reales."""
-        from .services import metricas_empresa
+        from conecta_unsa.composicion.empresa import metricas_empresa
 
         empresa = self._empresa_con_login(username="recl5")
         c = Convocatoria.objects.create(
@@ -147,7 +147,7 @@ class MetricasTests(BaseEmpresaDash):
             estado=ESTADO_PUBLICADA, fecha_limite=date.today() + timedelta(days=10),
         )
         c.reemplazar_carreras_objetivo(carrera.pk for carrera in [self.sistemas])
-        m = metricas_empresa(empresa)
+        m = metricas_empresa(empresa.pk)
         self.assertEqual(m["activas"], 1)
         self.assertEqual(m["publicadas"], 1)
 
