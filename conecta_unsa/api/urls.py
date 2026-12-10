@@ -1,4 +1,5 @@
 from django.urls import path, re_path
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from . import autenticacion, catalogos, convocatorias, core, empresas, matching, notificaciones, usuarios
 from .base import ruta_inexistente
@@ -36,5 +37,7 @@ urlpatterns = [
     path("admin/convocatorias/aprobacion-lote/", core.AprobacionLote.as_view(), name="aprobacion-lote"),
     path("admin/convocatorias/<int:id>/", core.Revision.as_view(), name="revision"),
     path("admin/convocatorias/<int:id>/revision/", core.Revisar.as_view(), name="revisar"),
+    path("openapi/", SpectacularAPIView.as_view(), name="openapi"),
+    path("swagger/", SpectacularSwaggerView.as_view(url_name="api_v1:openapi"), name="swagger"),
     re_path(r"^.*$", ruta_inexistente),
 ]
