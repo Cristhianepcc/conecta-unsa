@@ -41,7 +41,7 @@ class BaseDashboard(TestCase):
             transparencia_pct=70, medio_postulacion="https://acme.pe/aplica",
             fecha_limite=date.today() + timedelta(days=15),
         )
-        conv.carreras_objetivo.set(carreras)
+        conv.reemplazar_carreras_objetivo(carrera.pk for carrera in carreras)
         return conv
 
     def _login_egresado(self, carrera=None):

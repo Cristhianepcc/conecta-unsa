@@ -51,7 +51,7 @@ def _contexto_dashboard_empresa(empresa, contexto):
 
         hoy = timezone.localdate()
         contexto["metricas"] = metricas_empresa(empresa)
-        convs = list(empresa.convocatorias.all())
+        convs = list(Convocatoria.objects.filter(empresa_id=empresa.pk))
         conteos = {"todas": len(convs)}
         suma_pct = 0
         agg = {}
@@ -167,7 +167,7 @@ def publicar(request):
 def editar_convocatoria(request, pk):
     """Editar / corregir una convocatoria (incluye observadas con su comentario, CA-4)."""
     empresa = empresa_de(request.user)
-    conv = get_object_or_404(Convocatoria, pk=pk, empresa=empresa)
+    conv = get_object_or_404(Convocatoria, pk=pk, empresa_id=empresa.pk if empresa else None)
 
     if request.method == "POST":
         form = ConvocatoriaForm(request.POST, instance=conv)

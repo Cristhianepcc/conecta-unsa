@@ -89,7 +89,8 @@ class PublicarTests(BaseEmpresaDash):
         resp = self.client.post(reverse("empresas:publicar"), datos, follow=True)
         self.assertEqual(resp.status_code, 200)
         conv = Convocatoria.objects.get(titulo="Analista")
-        self.assertEqual(conv.empresa, empresa)
+        self.assertEqual(conv.empresa_id, empresa.pk)
+        self.assertEqual(conv.empresa.id, empresa.pk)
         self.assertEqual(conv.creada_por, CREADA_POR_EMPRESA)
         # Empresa verificada pero transparencia media → revisión (pendiente).
         self.assertIn(conv.estado, [ESTADO_PENDIENTE, ESTADO_PUBLICADA])
@@ -118,7 +119,7 @@ class ObservadaTests(BaseEmpresaDash):
             no_discriminacion=True, regimen="728", estado=ESTADO_OBSERVADA,
             comentario_revision="Agrega banda salarial.",
         )
-        conv.carreras_objetivo.set([self.sistemas])
+        conv.reemplazar_carreras_objetivo(carrera.pk for carrera in [self.sistemas])
         datos = self._datos_conv(titulo="Vieja corregida", carreras_objetivo=[self.sistemas.id])
         self.client.post(reverse("empresas:editar", args=[conv.id]), datos)
         conv.refresh_from_db()
@@ -145,7 +146,7 @@ class MetricasTests(BaseEmpresaDash):
             empresa=empresa, tipo=constants.TIPO_EMPLEO, titulo="Activa",
             estado=ESTADO_PUBLICADA, fecha_limite=date.today() + timedelta(days=10),
         )
-        c.carreras_objetivo.set([self.sistemas])
+        c.reemplazar_carreras_objetivo(carrera.pk for carrera in [self.sistemas])
         m = metricas_empresa(empresa)
         self.assertEqual(m["activas"], 1)
         self.assertEqual(m["publicadas"], 1)

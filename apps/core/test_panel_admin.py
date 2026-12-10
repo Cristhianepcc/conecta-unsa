@@ -41,7 +41,7 @@ class BasePanel(TestCase):
             medio_postulacion="https://x.pe", email_contacto="a@x.pe",
             no_discriminacion=True, regimen="728", estado=estado, transparencia_pct=70, **kw,
         )
-        conv.carreras_objetivo.set([self.sistemas])
+        conv.reemplazar_carreras_objetivo(carrera.pk for carrera in [self.sistemas])
         return conv
 
     def _admin(self):

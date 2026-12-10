@@ -1,5 +1,6 @@
 from django.contrib import admin
 
+from .infraestructura.integridad import empresas_referenciadas
 from .models import Empresa, Reclutador
 from .services import activar_empresa, rechazar_empresa
 
@@ -16,6 +17,14 @@ class EmpresaAdmin(admin.ModelAdmin):
     list_filter = ("estado", "tipo")
     search_fields = ("razon_social", "nombre_comercial", "ruc")
     inlines = [ReclutadorInline]
+
+    def get_deleted_objects(self, objs, request):
+        objs = list(objs)
+        deleted, counts, permissions, protected = super().get_deleted_objects(objs, request)
+        if objs:
+            ids = empresas_referenciadas((obj.pk for obj in objs), objs[0]._state.db)
+            protected.extend(str(obj) for obj in objs if obj.pk in ids)
+        return deleted, counts, permissions, protected
     actions = ["accion_activar", "accion_rechazar"]
 
     @admin.display(boolean=True, description="verificada")

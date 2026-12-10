@@ -39,7 +39,7 @@ class BaseMatching(TestCase):
             empresa=self.empresa, tipo=tipo, titulo=kwargs.pop("titulo", "Conv"),
             estado=ESTADO_PUBLICADA, **kwargs,
         )
-        conv.carreras_objetivo.set(carreras)
+        conv.reemplazar_carreras_objetivo(carrera.pk for carrera in carreras)
         return conv
 
     def _egresado(self, carrera, estado="egresado", username="u"):

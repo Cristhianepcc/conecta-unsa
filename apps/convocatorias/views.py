@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
-from django.shortcuts import get_object_or_404, redirect, render
+from django.http import Http404
+from django.shortcuts import redirect
 from django.views.decorators.http import require_http_methods
 
 
@@ -9,33 +10,10 @@ class RedirectExterno(HttpResponseRedirect):
 
     allowed_schemes = ["http", "https", "mailto"]
 
-from apps.matching.services import compatibilidad, puntuar
-
-from .interacciones import alternar_guardada, esta_guardada, registrar_vista
-from .models import ESTADO_PUBLICADA, Convocatoria
+from apps.usuarios.aplicacion.contratos import actor_autenticado
+from .aplicacion.consultas import NoEncontrada, alternar_guardado, detalle, medio_postulacion
 
 DETALLE_URL = "convocatorias:detalle"
-
-@login_required
-@require_http_methods(["GET"])
-def detalle(request, pk):
-    """Detalle de la convocatoria; registra la vista (CA-3)."""
-    conv = get_object_or_404(Convocatoria, pk=pk)
-    registrar_vista(request.user, conv)
-    _puntaje, motivos = puntuar(request.user, conv)
-    match, chips = compatibilidad(request.user, conv)
-    return render(
-        request,
-        "convocatorias/detalle.html",
-        {
-            "conv": conv,
-            "motivos": motivos,
-            "match": match,
-            "chips": chips,
-            "guardada": esta_guardada(request.user, conv),
-        },
-    )
-
 
 @login_required
 @require_http_methods(["GET"])
@@ -46,11 +24,12 @@ def postular(request, pk):
     """
     from urllib.parse import quote
 
-    conv = get_object_or_404(Convocatoria, pk=pk, estado=ESTADO_PUBLICADA)
-    registrar_vista(request.user, conv)
-    if not conv.activa:  # vencida aunque el cron no la haya caducado (feature 13)
-        return redirect(DETALLE_URL, pk=pk)
-    destino = conv.medio_efectivo
+    from django.utils.timezone import localdate
+
+    try:
+        destino, conv = medio_postulacion(actor_autenticado(request.user.pk), pk, localdate())
+    except NoEncontrada as error:
+        raise Http404("Convocatoria inexistente") from error
     if not destino:
         return redirect(DETALLE_URL, pk=pk)
     if conv.medio_es_correo:
@@ -69,8 +48,11 @@ def postular(request, pk):
 @require_http_methods(["POST"])
 def guardar(request, pk):
     """Guarda o quita la convocatoria de guardadas (CA-4)."""
-    conv = get_object_or_404(Convocatoria, pk=pk)
-    alternar_guardada(request.user, conv)
+    try:
+        detalle(actor_autenticado(request.user.pk), pk)
+    except NoEncontrada as error:
+        raise Http404("Convocatoria inexistente") from error
+    alternar_guardado(request.user.pk, pk)
     destino = request.POST.get("next")
     if destino:
         return redirect(destino)

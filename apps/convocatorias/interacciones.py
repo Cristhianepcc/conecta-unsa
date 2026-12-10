@@ -29,7 +29,7 @@ def alternar_guardada(usuario, convocatoria) -> bool:
 
 def _convocatorias_por_interaccion(usuario, tipo):
     return Convocatoria.objects.filter(
-        interacciones__usuario=usuario, interacciones__tipo=tipo
+        interacciones__usuario_id=getattr(usuario, "pk", usuario), interacciones__tipo=tipo
     ).order_by("-interacciones__creado_en").distinct()
 
 

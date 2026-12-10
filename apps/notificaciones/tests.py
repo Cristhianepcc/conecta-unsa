@@ -36,7 +36,7 @@ class BaseNotif(TestCase):
             empresa=self.empresa, tipo=tipo, titulo=titulo, estado=ESTADO_PUBLICADA,
             fecha_limite=date.today() + timedelta(days=20), transparencia_pct=80,
         )
-        conv.carreras_objetivo.set(carreras or [self.sistemas])
+        conv.reemplazar_carreras_objetivo(carrera.pk for carrera in carreras or [self.sistemas])
         return conv
 
     def _egresado(self, username="egre", carrera=None, estado="egresado", frecuencia="semanal"):
@@ -128,7 +128,8 @@ class InAppTests(BaseNotif):
     def test_ca5__observacion_notifica_a_empresa(self):
         """CA-5/CA-6 (06): observar una convocatoria notifica al reclutador."""
         from apps.empresas.models import Reclutador
-        from apps.convocatorias import flujo
+        from apps.usuarios.aplicacion.contratos import Actor
+        from conecta_unsa.composicion.moderacion import revisar
         from apps.convocatorias.models import ESTADO_PENDIENTE
 
         recl_user = User.objects.create_user("recl", email="recl@x.pe", password="x")
@@ -138,7 +139,7 @@ class InAppTests(BaseNotif):
         conv = self._conv(titulo="Para observar")
         conv.estado = ESTADO_PENDIENTE
         conv.save()
-        flujo.observar(conv, "Corrige la banda salarial.")
+        revisar(Actor(recl_user.pk, "admin", True), conv.pk, "observar", "Corrige la banda salarial.")
         self.assertTrue(
             Notificacion.objects.filter(usuario=recl_user, tipo=TIPO_OBSERVADA).exists()
         )
