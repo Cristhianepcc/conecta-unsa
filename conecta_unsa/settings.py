@@ -7,6 +7,8 @@ specs/requisitos-no-funcionales.md.
 """
 
 import os
+import secrets
+from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
@@ -64,6 +66,8 @@ THIRD_PARTY_APPS = [
     "allauth.account",
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
+    "rest_framework",
+    "rest_framework_simplejwt.token_blacklist",
 ]
 
 LOCAL_APPS = [
@@ -237,3 +241,24 @@ else:
 
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# API v1. La clave efímera permite trabajar localmente sin publicar una clave estática.
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework_simplejwt.authentication.JWTAuthentication",),
+    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
+    "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
+    "DEFAULT_PARSER_CLASSES": ("rest_framework.parsers.JSONParser",),
+    "EXCEPTION_HANDLER": "conecta_unsa.api.base.manejar_error",
+}
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+    "SIGNING_KEY": os.environ.get("JWT_SIGNING_KEY") or os.environ.get("SECRET_KEY") or secrets.token_urlsafe(48),
+    "ALGORITHM": "HS256",
+    "ISSUER": "conecta-unsa-api-v1",
+    "CHECK_REVOKE_TOKEN": True,
+}
+GOOGLE_INSTITUTIONAL_DOMAIN = os.environ.get("GOOGLE_INSTITUTIONAL_DOMAIN", "unsa.edu.pe").lower()

@@ -9,6 +9,7 @@ from django.db.models import Count
 from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
 
 from apps.usuarios.models import Perfil, PerfilTalento, ROL_RECLUTADOR
+from apps.usuarios.services import resolver_rol
 
 
 @dataclass(frozen=True)
@@ -112,3 +113,23 @@ def destinatario_con_talento(usuario_id: int) -> Destinatario | None:
         "usuario_id", "usuario__email", "frecuencia", "usuario__first_name"
     ).first()
     return Destinatario(*fila) if fila else None
+
+@dataclass(frozen=True)
+class ActorREST(Actor):
+    destino: str
+
+
+def actor_rest(usuario_id: int) -> ActorREST | None:
+    """Resuelve el rol desde la cuenta y la configuración actual en cada entrada REST."""
+    usuario = get_user_model().objects.filter(pk=usuario_id, is_active=True).first()
+    if usuario is None:
+        return None
+    rol = resolver_rol(usuario)
+    completo = usuario.perfil.perfil_completo
+    if rol == "admin":
+        destino = "panel-admin"
+    elif rol == "reclutador":
+        destino = "dashboard-empresa"
+    else:
+        destino = "dashboard-egresado" if completo else "completar-perfil"
+    return ActorREST(usuario_id, rol, completo, destino)

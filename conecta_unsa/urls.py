@@ -41,6 +41,7 @@ urlpatterns = [
         name="pwa_sw",
     ),
     # Apps del proyecto
+    path("api/v1/", include("conecta_unsa.api.urls")),
     path("api/", include("apps.integraciones.urls")),
     path("taxonomia/", include("apps.taxonomia.urls")),
     path("usuarios/", include("apps.usuarios.urls")),
