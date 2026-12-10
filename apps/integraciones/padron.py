@@ -67,9 +67,9 @@ def consultar_dni(dni: str) -> ResultadoPadron | None:
     if not fila:
         return None
 
-    from apps.taxonomia.models import Carrera
+    from apps.taxonomia.aplicacion.catalogo import carrera_activa_por_nombre
 
-    carrera = Carrera.objects.filter(nombre=fila["carrera"], activa=True).first()
+    carrera = carrera_activa_por_nombre(fila["carrera"])
     if not carrera:
         return None
 

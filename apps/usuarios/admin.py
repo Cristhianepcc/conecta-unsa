@@ -1,4 +1,9 @@
+from django import forms
 from django.contrib import admin
+
+from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
+
+from .forms import opciones_carreras
 
 from .models import Credencial, Perfil, PerfilTalento
 
@@ -15,8 +20,41 @@ class CredencialInline(admin.TabularInline):
     extra = 0
 
 
+class PerfilTalentoAdminForm(forms.ModelForm):
+    carrera_id = forms.TypedChoiceField(coerce=int, empty_value=None, label="Carrera", required=False)
+    carreras_extra = forms.TypedMultipleChoiceField(
+        coerce=int, label="Carreras extra de interés", required=False,
+    )
+
+    class Meta:
+        model = PerfilTalento
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        extras = list(self.instance.carreras_extra.values_list("carrera_id", flat=True)) if self.instance.pk else []
+        self.fields["carrera_id"].choices = opciones_carreras([self.instance.carrera_id], leyenda="---------")
+        self.fields["carreras_extra"].choices = opciones_carreras(extras)
+        self.initial["carreras_extra"] = extras
+
+
 @admin.register(PerfilTalento)
 class PerfilTalentoAdmin(admin.ModelAdmin):
+    form = PerfilTalentoAdminForm
+
+    @admin.display(description="carrera", ordering="carrera_id")
+    def carrera(self, perfil):
+        carrera = carreras_por_ids([perfil.carrera_id]).get(perfil.carrera_id)
+        return carrera.nombre if carrera else None
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        extras = form.instance.carreras_extra
+        ids = form.cleaned_data["carreras_extra"]
+        extras.exclude(carrera_id__in=ids).delete()
+        for carrera_id in ids:
+            extras.get_or_create(carrera_id=carrera_id)
+
     list_display = ("usuario", "carrera", "estado_academico", "cred_activa", "cred_slug")
     list_filter = ("estado_academico", "cred_activa")
     search_fields = ("usuario__username", "usuario__email")

@@ -1,0 +1,93 @@
+"""Identidad y proyecciones públicas de talento (C05–C07)."""
+from dataclasses import dataclass
+from typing import Literal
+
+from django.contrib.auth import get_user_model
+from django.db import transaction
+
+from apps.usuarios.models import Perfil, PerfilTalento, ROL_RECLUTADOR
+
+
+@dataclass(frozen=True)
+class Actor:
+    usuario_id: int
+    rol: str
+    perfil_completo: bool
+
+
+@dataclass(frozen=True)
+class CredencialMatching:
+    tipo: str
+    detalle: str
+    fuente: str
+
+
+@dataclass(frozen=True)
+class PerfilMatching:
+    carrera_id: int | None
+    carreras_extra_ids: frozenset[int]
+    estado_academico: str
+    tipos_preferidos: frozenset[str]
+    categorias_silenciadas: frozenset[str]
+    credenciales: tuple[CredencialMatching, ...]
+
+
+@dataclass(frozen=True)
+class Destinatario:
+    usuario_id: int
+    correo: str = ""
+    frecuencia: str = ""
+
+
+@transaction.atomic
+def registrar_cuenta_reclutador(username: str, correo: str, clave: str) -> int:
+    usuario = get_user_model().objects.create_user(username=username, email=correo or "", password=clave)
+    Perfil.objects.update_or_create(user=usuario, defaults={"rol": ROL_RECLUTADOR})
+    return usuario.pk
+
+
+def actor_autenticado(usuario_id: int) -> Actor | None:
+    fila = Perfil.objects.filter(user_id=usuario_id, user__is_active=True).values_list(
+        "user_id", "rol", "perfil_completo"
+    ).first()
+    return Actor(*fila) if fila else None
+
+
+def perfil_matching(usuario_id: int) -> PerfilMatching | None:
+    perfil = (PerfilTalento.objects.filter(usuario_id=usuario_id)
+              .prefetch_related("credenciales", "carreras_extra").first())
+    if perfil is None:
+        return None
+    return PerfilMatching(
+        carrera_id=perfil.carrera_id,
+        carreras_extra_ids=frozenset(vinculo.carrera_id for vinculo in perfil.carreras_extra.all()),
+        estado_academico=perfil.estado_academico,
+        tipos_preferidos=frozenset(perfil.tipos_preferidos or []),
+        categorias_silenciadas=frozenset(perfil.categorias_silenciadas or []),
+        credenciales=tuple(
+            CredencialMatching(credencial.tipo, credencial.detalle, credencial.fuente)
+            for credencial in perfil.credenciales.all()
+        ),
+    )
+
+
+def contar_talentos(carreras_principales_ids, estados) -> int:
+    return PerfilTalento.objects.filter(
+        carrera_id__in=carreras_principales_ids, estado_academico__in=estados
+    ).count()
+
+
+def destinatarios_con_talento(proposito: Literal["resumen", "comunicado"]) -> tuple[Destinatario, ...]:
+    perfiles = PerfilTalento.objects.all()
+    if proposito == "comunicado":
+        return tuple(Destinatario(uid) for uid in perfiles.values_list("usuario_id", flat=True))
+    if proposito != "resumen":
+        raise ValueError("Propósito de notificación desconocido")
+    return tuple(Destinatario(*fila) for fila in perfiles.values_list("usuario_id", "usuario__email", "frecuencia"))
+
+
+def destinatario_con_talento(usuario_id: int) -> Destinatario | None:
+    fila = PerfilTalento.objects.filter(usuario_id=usuario_id).values_list(
+        "usuario_id", "usuario__email", "frecuencia"
+    ).first()
+    return Destinatario(*fila) if fila else None

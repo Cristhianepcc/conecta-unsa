@@ -238,7 +238,7 @@ class PerfilTalentoTests(TestCase):
         )
         self.assertRedirects(resp, reverse("usuarios:dashboard"))
         talento = PerfilTalento.objects.get(usuario__username="egre")
-        self.assertEqual(talento.carrera, carrera)
+        self.assertEqual(talento.carrera_id, carrera.pk)
         self.assertEqual(talento.estado_academico, "egresado")
 
     def test_ca2__agregar_credencial_autodeclarada(self):

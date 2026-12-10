@@ -10,7 +10,6 @@ from django.conf import settings
 from django.db import models
 
 from apps.core import constants
-from apps.taxonomia.models import Carrera
 
 ROL_EGRESADO = "egresado"
 ROL_ADMIN = "admin"
@@ -109,10 +108,7 @@ class PerfilTalento(models.Model):
         related_name="perfil_talento",
         verbose_name="usuario",
     )
-    carrera = models.ForeignKey(
-        Carrera, on_delete=models.PROTECT, null=True, blank=True,
-        related_name="egresados", verbose_name="carrera",
-    )
+    carrera_id = models.BigIntegerField("carrera", null=True, blank=True, db_index=True)
     estado_academico = models.CharField(
         "estado académico", max_length=20,
         choices=constants.ESTADOS_ACADEMICOS, blank=True,
@@ -126,9 +122,6 @@ class PerfilTalento(models.Model):
     dni = models.CharField("DNI", max_length=8, blank=True, default="")
 
     # Preferencias (afinan el feed; todo funciona sin configurarlas)
-    carreras_extra = models.ManyToManyField(
-        Carrera, blank=True, related_name="interesados", verbose_name="carreras extra de interés",
-    )
     categorias_silenciadas = models.JSONField("categorías silenciadas", default=list, blank=True)
     tipos_preferidos = models.JSONField("tipos preferidos", default=list, blank=True)
     frecuencia = models.CharField(
@@ -152,6 +145,18 @@ class PerfilTalento(models.Model):
     @property
     def completo(self) -> bool:
         return bool(self.carrera_id and self.estado_academico)
+
+
+class CarreraExtra(models.Model):
+    perfil = models.ForeignKey(
+        PerfilTalento, on_delete=models.CASCADE, db_column="perfiltalento_id",
+        related_name="carreras_extra",
+    )
+    carrera_id = models.BigIntegerField(db_index=True)
+
+    class Meta:
+        db_table = "usuarios_perfiltalento_carreras_extra"
+        unique_together = [("perfil", "carrera_id")]
 
 
 class Credencial(models.Model):

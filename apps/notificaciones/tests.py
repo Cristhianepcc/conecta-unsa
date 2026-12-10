@@ -44,7 +44,7 @@ class BaseNotif(TestCase):
             username, email=f"{username}@gmail.com", password="x", first_name="Ana"
         )
         talento, _ = PerfilTalento.objects.get_or_create(usuario=user)
-        talento.carrera = carrera or self.sistemas
+        talento.carrera_id = (carrera or self.sistemas).pk
         talento.estado_academico = estado
         talento.frecuencia = frecuencia
         talento.save()
@@ -157,7 +157,7 @@ class MensajesInstitucionalesTests(BaseNotif):
     def _egresado(self, username="eg", estado="egresado"):
         user = User.objects.create_user(username, email=f"{username}@gmail.com", password="x")
         talento, _ = PerfilTalento.objects.get_or_create(usuario=user)
-        talento.carrera = self.sistemas
+        talento.carrera_id = self.sistemas.pk
         talento.estado_academico = estado
         talento.save()
         return user

@@ -11,6 +11,7 @@ from django.utils import timezone
 
 from apps.core import constants
 from apps.core.aplicacion.configuracion import estados_habilitados, tipos_habilitados
+from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
 from apps.convocatorias.models import ESTADO_PUBLICADA, Convocatoria
 
 # Relevancia: tipo de credencial → tipos de convocatoria que potencia (matching.md Layer 3).
@@ -62,7 +63,7 @@ def compatibilidad(usuario, conv):
 
     if perfil.carrera_id and conv.carreras_objetivo.filter(id=perfil.carrera_id).exists():
         pct += 15
-        chips.append(str(perfil.carrera))
+        chips.append(carreras_por_ids([perfil.carrera_id])[perfil.carrera_id].nombre)
     elif perfil.carrera_id:
         pct += 6  # llega por carrera afín de interés
 
@@ -111,7 +112,7 @@ def _carreras_de_interes(perfil):
     ids = set()
     if perfil.carrera_id:
         ids.add(perfil.carrera_id)
-    ids.update(perfil.carreras_extra.values_list("id", flat=True))
+    ids.update(perfil.carreras_extra.values_list("carrera_id", flat=True))
     return ids
 
 

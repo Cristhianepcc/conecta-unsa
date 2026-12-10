@@ -11,6 +11,9 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
+from apps.taxonomia.aplicacion.catalogo import carrera_activa_por_nombre, carreras_activas, carreras_por_ids
+
+from .aplicacion.preferencias import guardar_preferencias
 from .decorators import egresado_required
 from .forms import (
     CompletarPerfilForm,
@@ -57,8 +60,6 @@ def demo_login(request, rol):
 
     user_model = get_user_model()
     if rol == "egresado":
-        from apps.taxonomia.models import Carrera
-
         user, _ = user_model.objects.get_or_create(
             username="demo_egresado",
             defaults={"email": "demo.egresado@unsa.edu.pe",
@@ -70,10 +71,10 @@ def demo_login(request, rol):
         perfil.save()
         talento = asegurar_perfil_talento(user)
         if not talento.carrera_id:
-            talento.carrera = (
-                Carrera.objects.filter(nombre="Ingeniería Industrial").first()
-                or Carrera.objects.first()
-            )
+            carrera = carrera_activa_por_nombre("Ingeniería Industrial")
+            if carrera is None:
+                carrera = next(iter(carreras_activas()), None)
+            talento.carrera_id = carrera.id if carrera else None
             talento.estado_academico = "egresado"
             talento.save()
     elif rol == "admin":
@@ -176,13 +177,13 @@ def _guardar_perfil_completado(request, form, perfil, talento, consultar_dni):
                 "usuarios/completar_perfil.html",
                 {"form": form},
             )
-        talento.carrera = carrera
+        talento.carrera_id = carrera
         talento.estado_academico = estado
         talento.dni = dni or ""
         talento.identidad_verificada = False
 
     talento.save(
-        update_fields=["carrera", "estado_academico", "dni", "identidad_verificada"]
+        update_fields=["carrera_id", "estado_academico", "dni", "identidad_verificada"]
     )
     registrar_consentimiento(
         perfil,
@@ -237,6 +238,7 @@ def dashboard(request):
         {
             "items": items,
             "talento": talento,
+            "carrera": carreras_por_ids([talento.carrera_id]).get(talento.carrera_id),
             "total": len(items),
             "tipo": tipo,
             "orden": orden,
@@ -329,7 +331,6 @@ def ayuda(request):
 def _guardar_preferencias(request, pref_form):
     from apps.core import constants
 
-    obj = pref_form.save(commit=False)
     preferidos = []
     silenciados = []
     for value, _label in constants.TIPOS_CONVOCATORIA:
@@ -338,10 +339,12 @@ def _guardar_preferencias(request, pref_form):
             preferidos.append(value)
         elif estado == "silenciado":
             silenciados.append(value)
-    obj.tipos_preferidos = preferidos
-    obj.categorias_silenciadas = silenciados
-    obj.save()
-    pref_form.save_m2m()
+    datos = pref_form.cleaned_data
+    guardar_preferencias(
+        pref_form.instance.pk, carrera_id=datos["carrera"], estado_academico=datos["estado_academico"],
+        carreras_extra_ids=datos["carreras_extra"], frecuencia=datos["frecuencia"],
+        tipos_preferidos=preferidos, categorias_silenciadas=silenciados,
+    )
     messages.success(request, "Preferencias guardadas.")
     return redirect(PERFIL_URL)
 
@@ -406,6 +409,7 @@ def perfil(request):
         "usuarios/perfil.html",
         {
             "talento": talento,
+            "carrera": carreras_por_ids([talento.carrera_id]).get(talento.carrera_id),
             "pref_form": pref_form,
             "cred_form": cred_form,
             "credenciales": talento.credenciales.all(),
@@ -500,6 +504,7 @@ def credencial_publica(request, slug):
         "usuarios/credencial_publica.html",
         {
             "talento": talento,
+            "carrera": carreras_por_ids([talento.carrera_id]).get(talento.carrera_id),
             "credenciales": credenciales,
             "qr_svg": qr_svg,
             "codigo": slug.upper(),

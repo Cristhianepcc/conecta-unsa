@@ -1,5 +1,6 @@
 from django.contrib import admin
 
+from .infraestructura.integridad import carreras_referenciadas
 from .models import Area, Carrera, Facultad, GrupoAfin
 
 
@@ -29,6 +30,14 @@ class CarreraAdmin(admin.ModelAdmin):
     list_filter = ("activa", "facultad__area", "facultad")
     search_fields = ("nombre",)
     list_editable = ("activa",)
+
+    def get_deleted_objects(self, objs, request):
+        objs = list(objs)
+        deleted, counts, permissions, protected = super().get_deleted_objects(objs, request)
+        if objs:
+            ids = carreras_referenciadas([obj.pk for obj in objs], using=objs[0]._state.db)
+            protected.extend(str(obj) for obj in objs if obj.pk in ids)
+        return deleted, counts, permissions, protected
 
 
 @admin.register(GrupoAfin)
