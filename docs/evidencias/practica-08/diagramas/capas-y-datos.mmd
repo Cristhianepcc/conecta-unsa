@@ -1,0 +1,16 @@
+flowchart TB
+    accTitle: Capas y propiedad de datos en un único despliegue Django
+    UI["Presentación · rutas, plantillas, formularios y Admin"]
+    COMP["Composición · portada, paneles, detalle y moderación"]
+    APP["Aplicación · contratos C01–C16 · IDs y proyecciones"]
+    DOM["Dominio · políticas de Matching y Convocatorias"]
+    INFRA["Infraestructura · ORM, correo, consultas y restricciones"]
+    DB[("PostgreSQL 16 · tablas de cada propietario e integridad física")]
+    UI --> COMP --> APP
+    APP --> DOM
+    APP --> INFRA --> DB
+    DOM -.-> VOC["Vocabulario compartido de Core"]
+    classDef surface fill:#e5f3ec,stroke:#2b754b,color:#154525
+    classDef layer fill:#f4f5fb,stroke:#626d9c,color:#212a49
+    class UI,COMP surface
+    class APP,DOM,INFRA,DB,VOC layer

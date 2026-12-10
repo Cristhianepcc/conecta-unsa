@@ -1,0 +1,34 @@
+{
+  "requests": {
+    "total": 5,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 10,
+    "pending": 0,
+    "failed": 0
+  },
+  "escenarios": [
+    {
+      "request": "[INT-LEG] Rechazar un DNI con formato inválido",
+      "http": 400
+    },
+    {
+      "request": "[INT-LEG] Redirigir al login sin sesión",
+      "http": 302
+    },
+    {
+      "request": "[INT-LEG] Informar un DNI sin coincidencia en el padrón",
+      "http": 200
+    },
+    {
+      "request": "[INT-LEG] Reconocer un DNI del padrón de prueba",
+      "http": 200
+    },
+    {
+      "request": "[INT-LEG] Rechazar un método distinto de GET",
+      "http": 405
+    }
+  ]
+}

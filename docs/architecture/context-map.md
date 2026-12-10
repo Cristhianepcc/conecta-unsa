@@ -1,10 +1,10 @@
-# Context Map objetivo
+# Context Map de CONECTA UNSA
 
-Práctica 08 · Bloque 2 · #33 · Responsable asignado: Cristhianepcc.
+Práctica 08 · Issue #33 · Responsable asignado: Cristhianepcc. El [Bloque 6](../evidencias/practica-08/auditoria.md) consolidó el mapa técnico. Sus [cuatro decisiones provisionales](plan-migracion.md#decisiones-provisionales-pendientes-de-ratificación) quedan para ratificación del equipo.
 
 ## Fronteras y ownership
 
-Se proponen **siete bounded contexts** y una capa anticorrupción para el padrón. Las apps Django siguen siendo las unidades de instalación y migraciones. La frontera de negocio se define por la propiedad de datos y decisiones, incluso cuando dos contextos comparten proceso y base de datos.
+La implementación delimita **siete bounded contexts** y una capa anticorrupción para el padrón. Las apps Django siguen siendo las unidades de instalación y migraciones. La frontera de negocio se define por la propiedad de datos y decisiones, incluso cuando dos contextos comparten proceso y base de datos.
 
 | Contexto / app | Responsabilidad y lenguaje ubicuo | Entidades, datos y reglas propios | Ofrece / consume |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Usar un contrato convierte al proveedor en autoridad sobre su parte del modelo. 
 
 ## Flujos que atraviesan el mapa
 
-| Flujo | Secuencia propuesta y resultado |
+| Flujo | Secuencia implementada y resultado |
 | --- | --- |
 | Perfil de primer ingreso | Usuarios recibe el alta, consulta el padrón y, si corresponde, el catálogo. Usuarios persiste carrera principal por ID, estado y consentimiento. Integraciones entrega evidencia de identidad, y Taxonomía posee el ID canónico. |
 | Alta y reenvío desde Empresas | Composición recibe la operación de la interfaz y delega a Convocatorias. El proveedor valida la identidad de empresa con C08, la selección con C04 y las reglas con C02. Devuelve estado, desglose y errores para pintar el mismo flujo. |

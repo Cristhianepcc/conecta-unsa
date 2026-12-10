@@ -35,4 +35,4 @@ Se comprobó el avance, la reversión y la reaplicación de cada migración con 
 
 ## Validaciones pendientes del equipo
 
-El issue #33 conserva las cuatro decisiones provisionales para ratificación. Los issues #25–#32 permanecen abiertos para las validaciones exigidas en Jenkins y la revisión integral del Bloque 6. El Quality Gate de SonarQube queda pendiente de ejecución en la instancia del equipo.
+El issue #33 conserva las cuatro decisiones provisionales para ratificación. Los issues #25–#32 permanecen abiertos para las validaciones exigidas en Jenkins. El [registro del Bloque 6](../evidencias/practica-08/validacion-y-trazabilidad.md) consolida la verificación integral local. El Quality Gate de SonarQube queda pendiente de ejecución en la instancia del equipo.
