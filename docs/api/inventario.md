@@ -2,7 +2,7 @@
 
 **Práctica 08 · Bloque 1 · Issue #34 · Responsable asignado: JPostigo48**
 
-Base examinada: `origin/development` (`66053b2`). El [contrato REST preliminar](contratos-v1.md) usa los identificadores de la tabla. Las rutas de Django y los casos de prueba indicados permiten rastrear las reglas que sustentan cada decisión.
+Base examinada: `origin/development` (`66053b2`). El [contrato REST](contratos-v1.md) usa los identificadores de la tabla. Las rutas de Django y los casos de prueba indicados permiten rastrear las reglas que sustentan cada decisión.
 
 | Módulo | Funcionalidad para un frontend desacoplado | Contratos / fuentes |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Base examinada: `origin/development` (`66053b2`). El [contrato REST preliminar](
 | Notificaciones | Centro de notificaciones con contador, vista de comunicados institucionales y marcado de lectura. | NOT-01–02. [Vistas](../../apps/notificaciones/views.py), [servicios](../../apps/notificaciones/services.py), [modelo](../../apps/notificaciones/models.py) y [pruebas](../../apps/notificaciones/tests.py). |
 | Taxonomía | Catálogo de áreas, facultades, carreras activas y grupos afines para llenar selectores del perfil y de convocatorias. | TAX-01. [Modelos](../../apps/taxonomia/models.py), [expansión](../../apps/taxonomia/services.py), [pruebas](../../apps/taxonomia/tests.py). Los formularios actuales consultan estos datos del lado del servidor. |
 | Core y administración | Datos públicos de portada, bandeja de moderación, detalle, decisión individual y aprobación en lote de convocatorias. | COR-01–05. [Vistas](../../apps/core/views.py), [servicios](../../apps/core/services.py), [flujo de convocatorias](../../apps/convocatorias/flujo.py), [pruebas del panel](../../apps/core/test_panel_admin.py). |
-| Integraciones | Consulta de DNI durante el alta académica, con compatibilidad de la ruta usada por las plantillas actuales. | INT-01 (diseño) e INT-LEG (actual). [Ruta](../../conecta_unsa/urls.py), [vista](../../apps/integraciones/views.py), [adaptador](../../apps/integraciones/padron.py) y [pruebas](../../apps/integraciones/tests.py). |
+| Integraciones | Consulta de DNI durante el alta académica, con compatibilidad de la ruta usada por las plantillas actuales. | INT-01 e INT-LEG. [Ruta](../../conecta_unsa/urls.py), [vista](../../apps/integraciones/views.py), [adaptador](../../apps/integraciones/padron.py) y [pruebas](../../apps/integraciones/tests.py). |
 
 ## Contratos internos entre módulos
 
@@ -32,8 +32,8 @@ Base examinada: `origin/development` (`66053b2`). El [contrato REST preliminar](
 ## Operación que conserva sus canales actuales
 
 - **Django Admin** (`/admin/`) conserva activación/rechazo de empresas, edición de taxonomía, configuración de elegibilidad, pesos y parámetros legales, allowlist, mantenimiento de datos y gestión operativa. El panel personalizado de moderación es el flujo con proyección REST en este bloque.
-- **Google OAuth y restablecimiento de contraseña** conservan los flujos web de allauth. AUTH-02 propone un puente con la sesión institucional verificada. Las entradas demo son utilidades locales para revisar el producto.
+- **Google OAuth y restablecimiento de contraseña** conservan los flujos web de allauth. AUTH-02 canjea una sesión institucional verificada. Las entradas demo son utilidades locales para revisar el producto.
 - **Páginas estáticas, PWA y ayuda** se sirven como contenido web. El código QR se puede generar a partir de la URL pública de la credencial. Las tareas de semillas, caducidad y envíos conservan sus comandos.
 - **Roadmap 14–21** se considera referencia de requisitos. Funciones nuevas como requisitos de postulación estructurados, plantillas de convocatoria, alta desde el panel administrativo personalizado y agrupación de convocatorias similares quedan fuera de este inventario ejecutable. Las métricas y el filtro de vigencia que sí existen se incluyen.
 
-La práctica diseña el reemplazo de las interfaces HTML que contienen datos dinámicos. El inventario incluye **33 operaciones versionadas propuestas** y **1 operación actual** para compatibilidad.
+La aplicación de `frontend/` consume las **33 operaciones versionadas** y conserva los flujos web de Google, recuperación, ayuda y Django Admin. La versión anterior de DNI sigue disponible para las plantillas existentes. [Frontend](../../frontend/README.md) · [Trazabilidad REST](../evidencias/practica-08/semana-3/operaciones-rest.md)

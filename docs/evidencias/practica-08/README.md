@@ -1,6 +1,10 @@
-# Práctica 08 · Evidencias de la semana 2
+# Práctica 08 · Evidencias
 
-CONECTA UNSA tiene un único despliegue Django con siete contextos de negocio y un adaptador de padrón. Las puertas HTML y la API existente de DNI se verificaron en PostgreSQL 16. El siguiente hito reserva las 33 operaciones REST v1, JWT y el contrato OpenAPI.
+La [semana 3](semana-3/informe-final.md) contiene el cierre técnico, OpenAPI, las 33 operaciones REST, los 70 escenarios y las pruebas del frontend.
+
+## Semana 2
+
+CONECTA UNSA tiene un único despliegue Django con siete contextos de negocio y un adaptador de padrón. Las puertas HTML y la API existente de DNI se verificaron en PostgreSQL 16. La semana 2 dejó el diseño de las 33 operaciones REST v1, JWT y el contrato inicial para la implementación.
 
 | Evidencia | Contenido |
 | --- | --- |

@@ -1,0 +1,40 @@
+{
+  "postgreSQL": "16.16",
+  "python": "3.13",
+  "django": "6.0.6",
+  "pytest": {
+    "aprobadas": 231,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "subpruebas": 5
+  },
+  "selenium": {
+    "frontend": 6,
+    "regresion_html": 3
+  },
+  "cobertura_porcentaje": {
+    "apps_semana_2": 84,
+    "apps_semana_3": 86,
+    "apps_y_proyecto_semana_3": 85
+  },
+  "newman": {
+    "colecciones": 8,
+    "v1": 65,
+    "legacy": 5,
+    "aserciones": 140
+  },
+  "openapi": {
+    "version": "3.0.3",
+    "operaciones": 33,
+    "diagnosticos_swagger_editor": 0
+  },
+  "ensayos_migraciones": {
+    "usuarios": "aprobado",
+    "convocatorias": "aprobado",
+    "notificaciones": "aprobado"
+  },
+  "django_check": "aprobado",
+  "makemigrations_check": "sin cambios",
+  "migrate_check": "aprobado"
+}

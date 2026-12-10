@@ -1,6 +1,6 @@
 # Pruebas de aceptación BDD en Postman
 
-**CONECTA UNSA · Práctica 08 · Bloque 1 · Issue #35**
+**CONECTA UNSA · Práctica 08 · Issue #35**
 
 Responsables asignados: **JPostigo48** (especificaciones Gherkin) y **Cristhianepcc** (colecciones, entorno, scripts y evidencias).
 
@@ -49,9 +49,9 @@ newman run docs/postman/integraciones.postman_collection.json -e 'C:\ruta\tempor
 
 ## Preparar los escenarios v1
 
-La ruta de DNI existente usa la sesión descrita arriba. Las rutas `/api/v1/` requieren la siguiente fase para poder ejecutarse como pruebas de aceptación.
+La ruta de DNI existente usa la sesión descrita arriba. Las rutas `/api/v1/` ya se verificaron con Newman contra Django y PostgreSQL 16. La prueba prepara los datos y restaura sus precondiciones. [Instrucciones para repetir](../evidencias/practica-08/semana-3/aceptacion-rest.md)
 
-| Variables | Cómo preparar los datos cuando exista v1 |
+| Variables | Cómo preparar los datos para v1 |
 | --- | --- |
 | `token_egresado`, `token_reclutador`, `token_admin` | JWT de acceso de cuentas locales sintéticas con los roles correspondientes. Para el administrador, registra su cuenta de prueba en la allowlist. |
 | `token_reclutador_pendiente`, `token_reclutador_verificado` | Reclutador de empresa pendiente y reclutador de empresa activa verificada con datos limpios para comprobar publicación automática. |
@@ -82,6 +82,6 @@ Oculta el editor del entorno y las cabeceras con cookies o tokens antes de captu
 | 8 colecciones, 13 carpetas, 70 requests y un entorno | JSON de colecciones validado con el esquema oficial v2.1, lectura mediante el SDK de Postman, sintaxis JavaScript de los 140 scripts, parseo de los 13 archivos Gherkin y correspondencia 1:1 de módulos, features, escenarios, solicitudes y estados HTTP. Se comprobó que el cuerpo JSON conserva comillas y barras y que Newman omite el envío cuando falta una variable necesaria. |
 | **Existente** · `/api/validar-dni/` | Newman ejecutó **5 requests, 10 aserciones aprobadas y 0 fallidas** contra Django 6.0.6 local, con SQLite temporal, sesión y padrón sintéticos. Respuestas observadas: `400` por formato, `302` sin sesión, `200` sin coincidencia, `200` con coincidencia y `405` para HEAD autenticado. |
 | **Existente** · Pruebas de Django | **7 pruebas aprobadas** de `apps.integraciones` en el mismo entorno aislado. |
-| **Diseñada** · `/api/v1/` | **65 escenarios sin ejecutar contra un controlador v1**. Sus resultados de aceptación quedan por comprobar durante la implementación. |
+| **Implementada** · `/api/v1/` | **65 escenarios aprobados** contra Django y PostgreSQL 16. Con los cinco escenarios de compatibilidad se verificaron 70 requests y 140 aserciones. [Resultados por escenario](../evidencias/practica-08/semana-3/newman.json) |
 
 [Esquema Postman v2.1](https://schema.postman.com/json/collection/v2.1.0/docs/index.html) · [Aserciones Postman](https://learning.postman.com/docs/tests-and-scripts/write-scripts/postman-sandbox-reference/pm-test-expect/) · [Referencia Gherkin](https://cucumber.io/docs/gherkin/reference/)

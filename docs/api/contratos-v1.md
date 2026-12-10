@@ -1,8 +1,8 @@
-# Contratos REST preliminares de CONECTA UNSA
+# Contratos REST v1 de CONECTA UNSA
 
 **Práctica 08 · Bloque 1 · Issue #34 · Responsable asignado: JPostigo48**
 
-Los 33 contratos de `/api/v1/` están pendientes de implementación. Para el origen y el alcance de cada operación, véase el [inventario funcional](inventario.md). El código de estado y las estructuras JSON de este documento son el objetivo de aceptación del [issue #35](https://github.com/Cristhianepcc/conecta-unsa/issues/35).
+Las 33 operaciones de `/api/v1/` están implementadas. El inventario conserva su origen funcional y OpenAPI describe las rutas que expone Django. Estos contratos definen los criterios verificados por Gherkin y Postman. [Inventario](inventario.md) · [OpenAPI](../openapi.yaml) · [Resultados de aceptación](../evidencias/practica-08/semana-3/newman.json)
 
 ## Convenciones
 
