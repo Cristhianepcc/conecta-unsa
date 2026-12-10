@@ -6,8 +6,9 @@
 
 ## Estado y diseño de la Práctica 08
 
-CONECTA UNSA opera como un monolito Django con ocho apps, vistas renderizadas
-en el servidor, Django Admin y PostgreSQL. El [diagnóstico del Bloque 2](docs/architecture/diagnostico.md)
+CONECTA UNSA opera con un backend monolítico modular Django y PostgreSQL. La
+aplicación estática de `frontend/` se sirve en `/app/` y consume las operaciones
+REST versionadas. Django conserva sus vistas HTML de transición y Django Admin. El [diagnóstico del Bloque 2](docs/architecture/diagnostico.md)
 registra el estado anterior a la modularización.
 
 Los bloques 3 a 5 implementan las fronteras de los [siete contextos y la capa de padrón](docs/architecture/context-map.md)
@@ -18,8 +19,10 @@ registra los cambios, las excepciones de composición y las comprobaciones. El
 [matriz de trazabilidad](docs/architecture/trazabilidad.md) conservan la referencia de diseño.
 Las decisiones provisionales del issue #33 siguen pendientes de ratificación.
 
-El [diseño REST del Bloque 1](docs/api/contratos-v1.md) describe la futura interfaz HTTP.
-La implementación JSON actual incluye la consulta de DNI con sesión Django.
+Los [contratos REST](docs/api/contratos-v1.md) y [OpenAPI](docs/openapi.yaml)
+describen las 33 operaciones implementadas. El [frontend](frontend/README.md) se
+puede servir junto a Django o desde un origen autorizado. La API de DNI anterior
+conserva su autenticación por sesión Django.
 
 ---
 
@@ -39,16 +42,21 @@ Elegir optimizando el eje equivocado (tráfico) pierde en los ejes que sí impor
 
 ---
 
-## 1. Decisión: Monolito modular Django, renderizado en el servidor
+## 1. Decisión vigente: backend modular y frontend estático
 
-Un solo proyecto Django dividido en **apps-módulo**. **No** microservicios, **no** SPA separada.
+El backend conserva el despliegue monolítico, las fronteras por contexto y la base PostgreSQL.
+El frontend se compone de HTML, CSS y módulos JavaScript que se pueden servir de forma
+independiente. Django REST Framework adapta HTTP a los casos de uso y contratos internos.
+La autenticación REST usa Simple JWT. Google/allauth conserva la autenticación institucional
+con un canje protegido por CSRF. Django Admin conserva la operación administrativa fuera de REST.
 
-**Por qué:** equipo pequeño (un repo, un deploy, un lenguaje), sin build de Node (templates +
-Tailwind/Alpine por CDN), todo open source sin proveedores atados.
+La decisión inicial fue usar plantillas SSR como presentación principal. Los flujos HTML
+siguen disponibles durante la transición. El módulo de presentación estático comparte
+el diseño institucional y usa REST para la lectura y escritura de sus datos.
 
 ---
 
-## 2. Alternativas evaluadas
+## 2. Alternativas evaluadas al inicio del proyecto
 
 | Arquitectura | Software público / control | Mantenible (equipo chico) | Django Admin gratis | Escala alcance/config | Replicable | Build MVP |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -59,8 +67,9 @@ Tailwind/Alpine por CDN), todo open source sin proveedores atados.
 | 5. Microservicios | ✅ | ❌❌ | ❌ | ⚠️ tráfico | ❌ complejo | ❌ |
 
 **Por qué cae cada una:**
-- **2 (API + SPA):** dos bases de código + build de Node hoy; la API es útil a futuro, no ahora
-  (el monolito puede exponerla después).
+- **2 (API + SPA):** al inicio, React habría añadido un segundo stack y una etapa de
+  compilación de Node. La semana 3 incorporó la API y eligió una aplicación estática
+  con HTML, CSS y JavaScript modular.
 - **3 (Next.js):** lo descarta `stack-conecta-unsa.md`; **pierdes Django Admin** (construirías todo
   el CRUD); Python es más accesible para mantenimiento en contexto académico peruano.
 - **4 (BaaS):** descartado por el stack doc; **datos sensibles del estudiante (Ley 29733) saldrían
@@ -68,16 +77,18 @@ Tailwind/Alpine por CDN), todo open source sin proveedores atados.
 - **5 (Microservicios):** la propuesta dice "monolito, sin microservicios"; complejidad operativa
   sin beneficio a escala universitaria.
 
-**Veredicto:** la Opción 1 domina los ejes de escalabilidad que importan (alcance, replicación,
-equipo) **respetando todos los principios**. La escala de alcance no la da la infraestructura,
-la da el diseño **"configuración-como-datos"** (§5).
+La decisión inicial adoptó la opción 1. La semana 3 mantuvo su backend modular y
+separó las pantallas de negocio con una aplicación estática. La configuración como
+datos sigue siendo el mecanismo para ampliar el alcance (§5).
 
 ---
 
 ## 3. Organización implementada
 
 ```
-Vistas, templates y admin Django           ← Presentación
+Frontend estático bajo /app/               ← Presentación desacoplada
+DRF y JWT bajo /api/v1/                    ← Adaptadores REST y autenticación
+Vistas, templates y admin Django           ← Transición HTML y operación administrativa
 Composición Django                        ← Portada, detalle, moderación y dashboards
 Operaciones públicas Python                ← Contratos C01–C16, IDs y proyecciones
 Políticas de negocio                       ← Matching, publicación, transparencia y moderación
@@ -135,8 +146,8 @@ Las pruebas cubren tanto las políticas aisladas como sus contratos y rutas Djan
 
 | Tema | Decisión | Por qué |
 |---|---|---|
-| Auth | `django-allauth` (Google) + Django auth (empresa) | Estándar probado; no reinventar seguridad |
-| Admin | Django Admin (híbrido) + templates a medida | Operación sin construir CRUD |
+| Auth | `django-allauth` (Google), Django auth (empresa), Simple JWT para v1 | Canje institucional con CSRF, rotación de refresh y control de roles en el servidor |
+| Admin | Django Admin para gestión de datos y panel estático de moderación | Operación interna y revisión de convocatorias mediante COR-02–05 |
 | Notificaciones | Comando `manage.py` + cron Railway + Resend | "Sin Celery/Redis" (propuesta); simple |
 | Config | 12-factor, env vars, settings por entorno | Deploy reproducible, secretos fuera del repo |
 | Runtime | Python 3.13 · Gunicorn · WhiteNoise · `dj-database-url` | Estable, estándar Railway |
@@ -147,7 +158,7 @@ Las pruebas cubren tanto las políticas aisladas como sus contratos y rutas Djan
 
 ```
 HOY:  Monolito modular (un deploy, simple)
-  ├─ ¿app móvil?       → expones API REST desde el mismo Django (DRF)
+  ├─ ¿app móvil?       → consume la interfaz REST versionada de Django
   ├─ ¿módulo crece?    → primero validas sus contratos y límites internos
   └─ ¿más tráfico?     → más workers Gunicorn + caché + réplica de lectura Postgres
 ```
