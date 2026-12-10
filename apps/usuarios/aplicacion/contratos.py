@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from django.contrib.auth import get_user_model
-from django.db import transaction
+from django.db import connection, transaction
 from django.db.models import Count
 
 from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
@@ -44,6 +44,13 @@ class Destinatario:
     correo: str = ""
     frecuencia: str = ""
     first_name: str = ""
+
+
+def bloquear_registro_cuenta(username: str) -> None:
+    """Serializa la comprobación de unicidad sin distinguir mayúsculas en PostgreSQL."""
+    if connection.vendor == "postgresql":
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(UPPER(%s), 19))", [username])
 
 
 def asignar_rol_reclutador(usuario_id: int) -> None:
