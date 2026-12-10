@@ -2,21 +2,19 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 
-from .models import TIPO_GENERAL
-from .services import marcar_leidas
+from .aplicacion.avisos import buzon, marcar_leidas
 
 
 @login_required
 @require_http_methods(["GET"])
 def lista(request):
     """Centro de notificaciones (campana). Al abrirlo se marcan como leídas."""
-    notificaciones = list(request.user.notificaciones.all()[:50])
-    sin_leer = sum(1 for n in notificaciones if not n.leido)  # antes de marcar
-    marcar_leidas(request.user)
+    bandeja = buzon(request.user.pk, "todos", 50)
+    marcar_leidas(request.user.pk)
     return render(
         request,
         "notificaciones/lista.html",
-        {"notificaciones": notificaciones, "sin_leer": sin_leer},
+        {"notificaciones": bandeja.items, "sin_leer": bandeja.sin_leer},
     )
 
 
@@ -27,18 +25,17 @@ def institucionales(request):
 
     Canal dedicado, separado de las notificaciones operativas de la campana.
     """
-    mensajes = list(request.user.notificaciones.filter(tipo=TIPO_GENERAL)[:50])
-    sin_leer = sum(1 for m in mensajes if not m.leido)  # antes de marcar
-    marcar_leidas(request.user, ids=[m.id for m in mensajes if not m.leido])
+    bandeja = buzon(request.user.pk, "institucional", 50)
+    marcar_leidas(request.user.pk, ids=[aviso.id for aviso in bandeja.items if not aviso.leido])
     return render(
         request,
         "notificaciones/institucionales.html",
-        {"mensajes": mensajes, "sin_leer": sin_leer},
+        {"mensajes": bandeja.items, "sin_leer": bandeja.sin_leer},
     )
 
 
 @login_required
 @require_http_methods(["POST"])
 def marcar_todas_leidas(request):
-    marcar_leidas(request.user)
+    marcar_leidas(request.user.pk)
     return redirect("notificaciones:lista")

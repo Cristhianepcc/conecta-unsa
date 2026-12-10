@@ -15,7 +15,7 @@ from apps.usuarios.models import (
     Credencial,
     PerfilTalento,
 )
-from apps.notificaciones.services import construir_resumen
+from apps.notificaciones.aplicacion.resumenes import construir_resumen
 
 from apps.convocatorias.aplicacion.consultas import candidata_por_id, candidatas_vigentes
 from .aplicacion import recomendaciones as services
@@ -169,7 +169,7 @@ class VigenciaFeedTests(BaseMatching):
             fecha_limite=date.today() - timedelta(days=1),
         )
         user = self._egresado(self.sistemas, username="res")
-        ids = [c.id for c in construir_resumen(user)]
+        ids = [c.id for c in construir_resumen(user.pk)]
         self.assertIn(vigente.id, ids)
         self.assertNotIn(vencida.id, ids)
 

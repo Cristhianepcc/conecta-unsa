@@ -41,6 +41,7 @@ class Destinatario:
     usuario_id: int
     correo: str = ""
     frecuencia: str = ""
+    first_name: str = ""
 
 
 def asignar_rol_reclutador(usuario_id: int) -> None:
@@ -92,11 +93,11 @@ def destinatarios_con_talento(proposito: Literal["resumen", "comunicado"]) -> tu
         return tuple(Destinatario(uid) for uid in perfiles.values_list("usuario_id", flat=True))
     if proposito != "resumen":
         raise ValueError("Propósito de notificación desconocido")
-    return tuple(Destinatario(*fila) for fila in perfiles.values_list("usuario_id", "usuario__email", "frecuencia"))
+    return tuple(Destinatario(*fila) for fila in perfiles.values_list("usuario_id", "usuario__email", "frecuencia", "usuario__first_name"))
 
 
 def destinatario_con_talento(usuario_id: int) -> Destinatario | None:
     fila = PerfilTalento.objects.filter(usuario_id=usuario_id).values_list(
-        "usuario_id", "usuario__email", "frecuencia"
+        "usuario_id", "usuario__email", "frecuencia", "usuario__first_name"
     ).first()
     return Destinatario(*fila) if fila else None
