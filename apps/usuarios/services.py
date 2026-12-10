@@ -118,7 +118,7 @@ def revocar_credencial_publica(perfil_talento) -> None:
 
 def completitud_perfil(perfil_talento) -> dict:
     """Medidor de completitud del perfil ('mejora progresiva'): % + checklist de pasos."""
-    n_cred = perfil_talento.credenciales.count()
+    n_cred = perfil_talento.credenciales.count() if perfil_talento.pk else 0
     items = [
         {"label": "Define tu carrera", "done": bool(perfil_talento.carrera_id)},
         {"label": "Indica tu estado académico", "done": bool(perfil_talento.estado_academico)},
