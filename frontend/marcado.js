@@ -7,7 +7,8 @@ class Marcado {
 
 export function html(contenido) { return new Marcado(contenido); }
 export function marca(valor) {
-  return valor instanceof Marcado ? valor.contenido : texto(valor);
+  const contenido = valor instanceof Marcado ? valor : valor?.marcado;
+  return contenido instanceof Marcado ? contenido.contenido : texto(valor);
 }
 
 export function texto(valor) {
@@ -127,4 +128,35 @@ export function url(contexto, nombre, id) {
   if (id === undefined) return ruta;
   const componente = /^[\w-]+$/.test(String(id)) ? id : "";
   return ruta + componente;
+}
+
+const menus = {
+  "/usuarios/dashboard/": "#/feed", "/usuarios/perfil/": "#/perfil", "/usuarios/guardadas/": "#/guardadas",
+  "/usuarios/historial/": "#/historial", "/notificaciones/": "#/notificaciones",
+  "/notificaciones/institucionales/": "#/comunicados", "/empresas/dashboard/": "#/empresa",
+  "/empresas/publicar/": "#/empresa/convocatorias/nueva", "/empresas/perfil/": "#/empresa/perfil",
+  "/panel-admin/": "#/moderacion",
+};
+
+export function rutaMenu(ruta) {
+  return menus[ruta] ?? destinoSeguro(ruta);
+}
+
+export function rutaAviso(ruta) {
+  const segura = destinoSeguro(ruta);
+  if (!segura) return "";
+  const url = new URL(segura);
+  if (url.origin !== new URL(backend("/")).origin) return segura;
+  if (menus[url.pathname]) return menus[url.pathname];
+  const patrones = [
+    [/^\/convocatorias\/(\d+)\/$/, "#/convocatorias/"],
+    [/^\/empresas\/convocatoria\/(\d+)\/editar\/$/, "#/empresa/convocatorias/"],
+    [/^\/panel-admin\/convocatoria\/(\d+)\/$/, "#/moderacion/"],
+    [/^\/usuarios\/credencial\/([\w-]+)\/$/, "#/credenciales-publicas/"],
+  ];
+  for (const [patron, prefijo] of patrones) {
+    const id = url.pathname.match(patron)?.[1];
+    if (id) return prefijo + id;
+  }
+  return ["/como-funciona/", "/privacidad/", "/terminos/", "/usuarios/ayuda/"].includes(url.pathname) ? segura : "";
 }

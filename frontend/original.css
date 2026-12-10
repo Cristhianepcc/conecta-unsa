@@ -2,6 +2,23 @@
 /* Toasts: entrada suave (deslizan desde la derecha sin afectar el layout) */
 @keyframes toastIn { from { opacity: 0; transform: translateX(1rem); } to { opacity: 1; transform: translateX(0); } }
 [data-flash] { animation: toastIn .25s ease-out; }
+
+[data-layout="constancia"] { background: #F8FAFC; }
+[data-layout="constancia"] [data-qr] svg { width: 100%; height: 100%; display: block; }
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  [data-layout="constancia"], [data-layout="constancia"] .print-only {
+    display: block;
+    background: #fff;
+    print-color-adjust: exact;
+  }
+  [data-layout="constancia"] .no-print { display: none; }
+  [data-layout="constancia"] header { position: static; border: 0; box-shadow: none; padding: 0; }
+  [data-layout="constancia"] section, [data-layout="constancia"] aside > div { break-inside: avoid; }
+  [data-layout="constancia"] [data-qr] { height: 34mm; width: 34mm; }
+}
 @media (prefers-reduced-motion: reduce) { [data-flash] { animation: none; } }
 /* Contenedor maestro: ancho casi completo en laptops, con tope elegante
    en monitores grandes y gutters responsivos (UX — aprovecha el viewport
