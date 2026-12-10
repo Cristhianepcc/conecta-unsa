@@ -6,18 +6,17 @@
 
 ## Estado y diseño de la Práctica 08
 
-La arquitectura implementada es un monolito Django con ocho apps, vistas renderizadas
-en el servidor, Django Admin y PostgreSQL. Las capas y dependencias actuales están
-documentadas en el [diagnóstico](docs/architecture/diagnostico.md).
+CONECTA UNSA opera como un monolito Django con ocho apps, vistas renderizadas
+en el servidor, Django Admin y PostgreSQL. El [diagnóstico del Bloque 2](docs/architecture/diagnostico.md)
+registra el estado anterior a la modularización.
 
-El Bloque 2 propone [siete contextos de negocio y una capa anticorrupción](docs/architecture/context-map.md),
-con [cuatro capas físicas](docs/architecture/arquitectura-objetivo.md),
-[contratos internos](docs/architecture/contratos-internos.md) y un
-[plan incremental](docs/architecture/plan-migracion.md). La
-[matriz de trazabilidad](docs/architecture/trazabilidad.md) conecta el diseño con
-los issues #25 al #33. Esta organización está pendiente de implementación.
-Las [decisiones provisionales](docs/architecture/plan-migracion.md#decisiones-provisionales-pendientes-de-ratificación)
-orientan el diseño y quedan pendientes de ratificación por el equipo.
+Los bloques 3 a 5 implementan las fronteras de los [siete contextos y la capa de padrón](docs/architecture/context-map.md)
+mediante los [contratos C01–C16](docs/architecture/contratos-internos.md).
+La [implementación de la Práctica 08](docs/architecture/implementacion-bloques-3-a-5.md)
+registra los cambios, las excepciones de composición y las comprobaciones. El
+[plan de migración](docs/architecture/plan-migracion.md) y la
+[matriz de trazabilidad](docs/architecture/trazabilidad.md) conservan la referencia de diseño.
+Las decisiones provisionales del issue #33 siguen pendientes de ratificación.
 
 El [diseño REST del Bloque 1](docs/api/contratos-v1.md) describe la futura interfaz HTTP.
 La implementación JSON actual incluye la consulta de DNI con sesión Django.
@@ -78,11 +77,12 @@ la da el diseño **"configuración-como-datos"** (§5).
 ## 3. Organización implementada
 
 ```
-Templates (Django) + Tailwind + Alpine.js   ← Presentación (server-rendered)
-Vistas (controllers)                       ← orquestan y aún contienen reglas puntuales
-CAPA DE SERVICIOS                            ← matching, transparencia, duplicados
-Modelos (Django ORM)                         ← datos + reglas simples
-PostgreSQL (+ pg_trgm)                        ← persistencia
+Vistas, templates y admin Django           ← Presentación
+Composición Django                        ← Portada, detalle, moderación y dashboards
+Operaciones públicas Python                ← Contratos C01–C16, IDs y proyecciones
+Políticas de negocio                       ← Matching, publicación, transparencia y moderación
+Modelos Django y adaptadores               ← Datos propios, consultas y entrega de correo
+PostgreSQL (+ pg_trgm)                      ← Persistencia e integridad referencial
 ```
 
 ---
@@ -100,8 +100,10 @@ PostgreSQL (+ pg_trgm)                        ← persistencia
 | `core` | Configuración-como-datos (incluida AdminAllowlist) · portada · panel de moderación |
 | `integraciones` | Adaptador de padrón académico · validación de DNI |
 
-La separación en apps agrupa responsabilidades. El código actual mantiene dependencias
-directas entre apps, incluidas asociaciones ORM y ciclos de imports entre contextos.
+Las dependencias entre contextos pasan por las operaciones de aplicación y el
+vocabulario compartido del Context Map. Las relaciones entre contextos de negocio
+usan IDs, con claves foráneas físicas en PostgreSQL. La composición web y los
+adaptadores de autenticación se comprueban aparte del grafo de negocio.
 
 ---
 
@@ -121,11 +123,11 @@ parámetros legales (RMV, jornadas) · allowlist de admins.
 
 ## 6. Capa de servicios (lógica fuera de vistas/modelos)
 
-Matching, cálculo de transparencia y detección de duplicados en módulos de servicio dedicados.
-
-- **Sin IA, explicable:** cada regla es una función legible y testeable. El matching = filtros
-  (querysets del ORM: elegibilidad + carrera) + ranking (función de puntaje que **devuelve el motivo**).
-- **Testeable:** la lógica crítica se prueba aislada (lo único que vale cubrir con tests en el MVP).
+Matching aplica elegibilidad, compatibilidad y ranking sobre proyecciones de
+Configuración, Talento y Convocatorias. La recomendación conserva el puntaje,
+los motivos y los chips de afinidad. Convocatorias aplica las políticas de publicación,
+transparencia y moderación, y su infraestructura consulta duplicados con PostgreSQL.
+Las pruebas cubren tanto las políticas aisladas como sus contratos y rutas Django.
 
 ---
 

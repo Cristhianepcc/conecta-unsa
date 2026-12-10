@@ -78,11 +78,10 @@ def demo_login(request, rol):
             talento.estado_academico = "egresado"
             talento.save()
     elif rol == "admin":
-        from apps.core.models import AdminAllowlist
+        from apps.core.aplicacion.demo import correo_admin_demo
         from .services import resolver_rol
 
-        email = "demo.admin@unsa.edu.pe"
-        AdminAllowlist.objects.get_or_create(email=email, defaults={"nota": "Admin demo"})
+        email = correo_admin_demo()
         user, _ = user_model.objects.get_or_create(
             username="demo_admin",
             defaults={"email": email, "first_name": "Demo", "last_name": "Admin"},

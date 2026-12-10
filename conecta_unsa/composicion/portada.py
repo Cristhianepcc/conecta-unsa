@@ -23,9 +23,9 @@ CATEGORIAS_PROFESIONALES = [
 ]
 
 
-def _portada(limite=6):
+def contexto_portada():
     ahora = timezone.now()
-    datos = datos_portada(timezone.localdate(), ahora - timedelta(days=7), limite)
+    datos = datos_portada(timezone.localdate(), ahora - timedelta(days=7))
     pares = datos["pares_convocatoria_carrera"]
     carreras = carreras_por_ids({carrera for _, carrera in pares})
     datos_catalogo = catalogo()
@@ -67,27 +67,3 @@ def _portada(limite=6):
             "areas": len(areas_nuevas) + bool(nuevas - con_carrera), "vistas": datos["vistas_nuevas"],
         },
     }
-
-
-def contexto_portada():
-    return _portada()
-
-
-def metricas_landing():
-    return _portada()["metricas"]
-
-
-def categorias_con_conteo():
-    return _portada()["areas"]
-
-
-def categorias_profesionales():
-    return _portada()["categorias"]
-
-
-def convocatorias_destacadas(limite=6):
-    return _portada(limite)["destacadas"]
-
-
-def resumen_semanal_landing():
-    return _portada()["resumen"]
