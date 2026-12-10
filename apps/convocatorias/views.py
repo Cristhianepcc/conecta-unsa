@@ -1,8 +1,15 @@
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseRedirect
-from django.http import Http404
+from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import redirect
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
+
+from apps.usuarios.aplicacion.contratos import actor_autenticado
+
+from .aplicacion.consultas import NoEncontrada, alternar_guardado, detalle, medio_postulacion
+
+
+DETALLE_URL = "convocatorias:detalle"
 
 
 class RedirectExterno(HttpResponseRedirect):
@@ -10,10 +17,6 @@ class RedirectExterno(HttpResponseRedirect):
 
     allowed_schemes = ["http", "https", "mailto"]
 
-from apps.usuarios.aplicacion.contratos import actor_autenticado
-from .aplicacion.consultas import NoEncontrada, alternar_guardado, detalle, medio_postulacion
-
-DETALLE_URL = "convocatorias:detalle"
 
 @login_required
 @require_http_methods(["GET"])
@@ -54,6 +57,8 @@ def guardar(request, pk):
         raise Http404("Convocatoria inexistente") from error
     alternar_guardado(request.user.pk, pk)
     destino = request.POST.get("next")
-    if destino:
+    if url_has_allowed_host_and_scheme(
+        destino, allowed_hosts={request.get_host()}, require_https=request.is_secure(),
+    ):
         return redirect(destino)
     return redirect(DETALLE_URL, pk=pk)

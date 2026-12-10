@@ -36,7 +36,7 @@ def _metricas(datos):
     activas = set(datos["activas"])
     fichas = datos["convocatorias"]
     return {
-        "activas": len(activas), "publicadas": sum(c.estado == "publicada" for c in fichas),
+        "activas": len(activas), "publicadas": datos["conteos"].get("publicada", 0),
         "total": len(fichas), "alcance": sum(alcances(c for c in fichas if c.id in activas).values()),
         **datos["interacciones"],
     }
@@ -56,13 +56,12 @@ def dashboard(request):
     contexto.update(puede_publicar=empresa.activa, completitud=empresa.completitud)
     if empresa.activa:
         datos = datos_panel_empresa(empresa.id, localdate())
-        conteos = {"todas": len(datos["convocatorias"])}
+        conteos = {"todas": len(datos["convocatorias"]), **datos["conteos"]}
         suma = 0
         agregado, filas = {}, []
         for ficha in datos["convocatorias"]:
             criterios = datos["desglose_transparencia"][ficha.id]
             filas.append(FilaPanel(ficha, [criterio for criterio in criterios if not criterio["presente"]]))
-            conteos[ficha.estado] = conteos.get(ficha.estado, 0) + 1
             suma += ficha.transparencia_pct
             for item in criterios:
                 criterio = agregado.setdefault(item["criterio"], {
