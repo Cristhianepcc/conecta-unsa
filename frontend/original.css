@@ -1,0 +1,93 @@
+[x-cloak] { display: none !important; }
+/* Toasts: entrada suave (deslizan desde la derecha sin afectar el layout) */
+@keyframes toastIn { from { opacity: 0; transform: translateX(1rem); } to { opacity: 1; transform: translateX(0); } }
+[data-flash] { animation: toastIn .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { [data-flash] { animation: none; } }
+/* Contenedor maestro: ancho casi completo en laptops, con tope elegante
+   en monitores grandes y gutters responsivos (UX — aprovecha el viewport
+   sin perder la jerarquía institucional). Reemplaza a max-w-6xl mx-auto px-4. */
+.shell {
+  width: 100%;
+  max-width: 96rem;            /* ~1536px: amplio pero legible en pantallas grandes */
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+.campo { display: block; }
+.campo label { font-size: .85rem; font-weight: 500; color: #334155; display: block; }
+.campo input:not([type="checkbox"]):not([type="radio"]),
+.campo select,
+.campo textarea {
+  width: 100%; border: 1px solid #cbd5e1; border-radius: .5rem;
+  padding: .55rem .75rem; margin-top: .25rem; background: #fff; color: #1e293b;
+  transition: border-color .15s, box-shadow .15s;
+}
+.campo input:not([type="checkbox"]):not([type="radio"]):hover,
+.campo select:hover, .campo textarea:hover { border-color: #94a3b8; }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible {
+  outline: none; border-color: #7A1F2C; box-shadow: 0 0 0 3px rgba(122, 31, 44, .18);
+}
+.campo input[type="checkbox"], .campo input[type="radio"] {
+  width: 1.05rem; height: 1.05rem; accent-color: #7A1F2C; flex: none; cursor: pointer;
+}
+.campo input[aria-invalid="true"], .campo .errorlist + input { border-color: #C0392B; }
+.errorlist { color: #C0392B; font-size: .75rem; list-style: none; padding: 0; margin: .25rem 0 0; }
+/* Foco visible accesible (WCAG AA, NFR-A11Y-2) para enlaces, botones y controles */
+a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, summary:focus-visible,
+input[type="radio"]:focus-visible, input[type="checkbox"]:focus-visible {
+  outline: 2px solid #7A1F2C; outline-offset: 2px; border-radius: 4px;
+}
+
+/* Carreras afines: casillas como chips (CheckboxSelectMultiple renderizado por nosotros) */
+  .chips label { display:inline-flex; align-items:center; gap:.4rem; border:1px solid #cbd5e1;
+    border-radius:9999px; padding:.3rem .7rem; font-size:.8rem; color:#334155; cursor:pointer; background:#fff; }
+  .chips label:hover { border-color:#7A1F2C; }
+  .chips input { accent-color:#7A1F2C; }
+
+/* Inputs modernos, solo dentro de este formulario (no toca el resto del sitio) */
+  .form-pro .campo label { display:block; font-size:.8rem; font-weight:600; color:#475569; margin-bottom:.45rem; letter-spacing:.01em; }
+  .form-pro .campo input:not([type="checkbox"]):not([type="radio"]),
+  .form-pro .campo select,
+  .form-pro .campo textarea {
+    width:100%; margin-top:0; background:#FAFAFA; border:1px solid #E6E8EE; border-radius:.75rem;
+    padding:.7rem .9rem; min-height:2.875rem; font-size:.9rem; color:#0f172a;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .form-pro .campo textarea { min-height:auto; line-height:1.55; }
+  .form-pro .campo input:not([type="checkbox"]):not([type="radio"])::placeholder,
+  .form-pro .campo textarea::placeholder { color:#94a3b8; }
+  .form-pro .campo input:not([type="checkbox"]):not([type="radio"]):hover,
+  .form-pro .campo select:hover, .form-pro .campo textarea:hover { border-color:#cbd5e1; }
+  .form-pro .campo input:focus, .form-pro .campo select:focus, .form-pro .campo textarea:focus {
+    outline:none; background:#fff; border-color:#7A1F2C; box-shadow:0 0 0 4px rgba(122,31,44,.10);
+  }
+
+/* Inputs modernos, solo dentro de este formulario (no toca el resto del sitio) */
+  .form-pro .campo label { display:block; font-size:.8rem; font-weight:600; color:#475569; margin-bottom:.45rem; letter-spacing:.01em; }
+  .form-pro .campo input:not([type="checkbox"]):not([type="radio"]),
+  .form-pro .campo select,
+  .form-pro .campo textarea {
+    width:100%; margin-top:0; background:#FAFAFA; border:1px solid #E6E8EE; border-radius:.75rem;
+    padding:.7rem .9rem; min-height:2.875rem; font-size:.9rem; color:#0f172a;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .form-pro .campo textarea { min-height:auto; line-height:1.55; }
+  .form-pro .campo input:not([type="checkbox"]):not([type="radio"])::placeholder,
+  .form-pro .campo textarea::placeholder { color:#94a3b8; }
+  .form-pro .campo input:not([type="checkbox"]):not([type="radio"]):hover,
+  .form-pro .campo select:hover, .form-pro .campo textarea:hover { border-color:#cbd5e1; }
+  .form-pro .campo input:focus, .form-pro .campo select:focus, .form-pro .campo textarea:focus {
+    outline:none; background:#fff; border-color:#7A1F2C; box-shadow:0 0 0 4px rgba(122,31,44,.10);
+  }
+  /* Fila de checkbox tipo "switch sutil" */
+  .form-pro .check-row { display:flex; align-items:flex-start; gap:.65rem; padding:.75rem .9rem;
+    border:1px solid #EDEFF3; border-radius:.75rem; background:#FAFAFA; transition:border-color .15s, background .15s; }
+  .form-pro .check-row:hover { border-color:#e2e8f0; background:#fff; }
+  /* Control segmentado Sí / No / No especificar (tri-estado) */
+  .form-pro .seg-tri { display:flex; width:100%; gap:.25rem; padding:.25rem; border-radius:.75rem;
+    background:#F1F3F7; border:1px solid #E6E8EE; }
+  .form-pro .seg-tri button { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:.35rem;
+    min-height:2.25rem; padding:.4rem .5rem; border-radius:.55rem; font-size:.85rem; font-weight:500;
+    color:#64748b; transition:background .15s, color .15s, box-shadow .15s; }
+  .form-pro .seg-tri button:hover { color:#0f172a; }
+  .form-pro .seg-tri button.seg-on { background:#fff; color:#7A1F2C; font-weight:600;
+    box-shadow:0 1px 2px rgba(15,23,42,.10); }
