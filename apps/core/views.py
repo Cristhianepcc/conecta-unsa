@@ -4,7 +4,9 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 
 from apps.convocatorias.aplicacion.consultas import NoEncontrada
-from apps.convocatorias.aplicacion import moderacion
+from apps.convocatorias.aplicacion.moderacion import (
+    TransicionInvalida, aprobar_lote as aplicar_aprobacion_lote, bandeja, revision,
+)
 from apps.usuarios.aplicacion.contratos import actor_autenticado
 from apps.usuarios.decorators import admin_required
 from conecta_unsa.composicion.moderacion import revisar
@@ -41,7 +43,7 @@ def terminos(request):
 @admin_required
 @require_http_methods(["GET"])
 def panel_admin(request):
-    contexto = moderacion.bandeja(
+    contexto = bandeja(
         actor_autenticado(request.user.pk),
         q=request.GET.get("q", "").strip(), filtro=request.GET.get("filtro") or "todas",
         orden=request.GET.get("orden") or "antiguedad",
@@ -57,7 +59,7 @@ def aprobar_lote(request):
     except ValueError:
         messages.error(request, "Identificadores de convocatoria inválidos.")
         return redirect(_destino_bandeja(request))
-    resultado = moderacion.aprobar_lote(actor_autenticado(request.user.pk), ids)
+    resultado = aplicar_aprobacion_lote(actor_autenticado(request.user.pk), ids)
     aprobadas, omitidas = len(resultado["aprobados"]), len(resultado["omitidos"])
     if aprobadas and omitidas:
         messages.success(request, f"Se publicaron {aprobadas} convocatoria(s); {omitidas} omitida(s) por alertas.")
@@ -87,12 +89,12 @@ def revisar_convocatoria(request, pk):
     actor = actor_autenticado(request.user.pk)
     try:
         if request.method == "GET":
-            return render(request, "core/revisar.html", moderacion.revision(actor, pk))
+            return render(request, "core/revisar.html", revision(actor, pk))
         accion = request.POST.get("accion")
         revisar(actor, pk, accion, request.POST.get("comentario", ""))
     except NoEncontrada as error:
         raise Http404("Convocatoria inexistente") from error
-    except (ValueError, moderacion.TransicionInvalida) as error:
+    except (ValueError, TransicionInvalida) as error:
         messages.error(request, str(error))
         return redirect(REVISAR_CONVOCATORIA_URL, pk=pk)
 

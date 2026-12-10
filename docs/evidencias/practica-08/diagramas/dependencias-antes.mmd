@@ -1,0 +1,24 @@
+flowchart TB
+    accTitle: Dependencias anteriores a la modularización
+    CORE[Core y reglas ORM]
+    USR[Usuarios y PerfilTalento]
+    TAX[Taxonomía y Carrera]
+    EMP[Empresas]
+    CON[Convocatorias]
+    MAT[Matching]
+    NOT[Notificaciones]
+    CON -->|detalle| MAT
+    MAT -->|modelos y filtros ORM| CON
+    MAT --> CORE
+    MAT --> USR
+    EMP -->|vistas, flujo y formularios| CON
+    CON -->|FK| EMP
+    CON -->|M2M| TAX
+    USR -->|FK y M2M| TAX
+    NOT -->|M2M y consultas| CON
+    NOT --> MAT
+    NOT --> USR
+    CORE -->|portada y panel| CON
+    CORE -->|portada| TAX
+    classDef cycle fill:#fae4e6,stroke:#921e3e,color:#501025
+    class CON,MAT cycle
