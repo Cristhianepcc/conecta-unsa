@@ -1,0 +1,64 @@
+"""Montaje del shell estático y puente de sesión para Google/allauth."""
+
+from urllib.parse import urlsplit
+
+from django.conf import settings
+from django.contrib.auth import logout
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
+from django.middleware.csrf import get_token
+from django.shortcuts import redirect
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_protect
+from django.views.decorators.http import require_GET, require_http_methods
+
+
+RECURSOS = {
+    "estilos.css": "text/css",
+    **{archivo + ".js": "application/javascript"
+       for archivo in ("api", "app", "config", "ui", "paginas", "empresa", "ofertas", "gestion", "sw")},
+    "manifest.webmanifest": "application/manifest+json",
+    "icon-192.png": "image/png",
+    "icon-512.png": "image/png",
+}
+
+
+def _enviar(nombre, formato):
+    return FileResponse((settings.BASE_DIR / "frontend" / nombre).open("rb"), content_type=formato)
+
+
+@require_GET
+@never_cache
+def shell(request):
+    return _enviar("index.html", "text/html; charset=utf-8")
+
+
+@require_GET
+@never_cache
+def archivo(request, archivo):
+    if archivo not in RECURSOS:
+        raise Http404
+    return _enviar(archivo, RECURSOS[archivo])
+
+
+@require_http_methods(["GET", "POST"])
+@csrf_protect
+@never_cache
+def seguridad(request):
+    if request.method == "POST":
+        logout(request)
+        return HttpResponse(status=204)
+    return JsonResponse({"data": {"csrf": get_token(request)}})
+
+
+@require_GET
+@never_cache
+def continuar(request):
+    destino = settings.FRONTEND_URL
+    partes = urlsplit(destino)
+    if partes.scheme or partes.netloc:
+        origen = f"{partes.scheme}://{partes.netloc}"
+        if partes.scheme not in ("http", "https") or origen not in settings.CORS_ALLOWED_ORIGINS:
+            destino = "/app/"
+    elif not destino.startswith("/") or destino.startswith("//"):
+        destino = "/app/"
+    return redirect(f"{destino.split('#', 1)[0]}#/google")

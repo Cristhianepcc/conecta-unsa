@@ -10,6 +10,8 @@ from django.urls import include, path, re_path
 from django.views.generic import TemplateView
 from django.views.static import serve as media_serve
 
+from . import frontend
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     # Media subida por usuarios (logos/banners). Se sirve desde el volumen
@@ -22,6 +24,10 @@ urlpatterns = [
         name="media",
     ),
     path("accounts/", include("allauth.urls")),
+    path("app/", frontend.shell, name="frontend"),
+    path("app/<str:archivo>", frontend.archivo, name="frontend-archivo"),
+    path("frontend/seguridad/", frontend.seguridad, name="frontend-seguridad"),
+    path("frontend/continuar/", frontend.continuar, name="frontend-continuar"),
     # PWA: manifest e instalación. El service worker se sirve desde la raíz
     # ("/sw.js") para que su alcance (scope) abarque todo el sitio.
     path(
