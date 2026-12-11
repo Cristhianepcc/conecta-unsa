@@ -108,6 +108,9 @@ CONVOCATORIAS = [
 class Command(BaseCommand):
     help = "Siembra la demo completa (idempotente)."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--local", action="store_true", help="Conserva la configuración y evita descargas.")
+
     def _sembrar_empresas(self):
         empresas = []
         for ruc, razon, comercial, registrada in EMPRESAS:
@@ -245,9 +248,8 @@ class Command(BaseCommand):
                 "DEMO_PASSWORD no está configurada. Define DEMO_PASSWORD en el entorno."
             )
 
-        call_command("seed_taxonomia")
-        call_command("seed_config")
-        call_command("seed_elegibilidad")
+        for comando in ("seed_taxonomia", "seed_config", "seed_elegibilidad"):
+            call_command(comando, solo_faltantes=options["local"])
 
         AdminAllowlist.objects.get_or_create(
             email=ADMIN_DEMO, defaults={"nota": "Administrativo de demo"}
@@ -259,9 +261,10 @@ class Command(BaseCommand):
 
         self._crear_usuarios_demo()
 
-        # Cuentas de empresa (login por email) e imágenes realistas (logo + banner).
-        call_command("seed_cuentas")
-        call_command("seed_imagenes")
+        # Las cuentas e imágenes externas son parte de la preparación de la demo de exhibición.
+        if not options["local"]:
+            call_command("seed_cuentas")
+            call_command("seed_imagenes")
         # Notificaciones in-app para que la campana se vea viva.
         call_command("seed_notificaciones")
 

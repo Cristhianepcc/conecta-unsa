@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="527" viewBox="0 0 920 527" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Flujo REST de una observación</title>
+  <desc id="descripcion">El administrador envía POST por JWT. Revisar.post valida con AccionModeracion. La composición usa una transacción, aplica la transición de la convocatoria y escribe el aviso si existe reclutador. La respuesta contiene estado y comentario.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#54647a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="525" rx="18" fill="#f7f9fc" stroke="#c7d1de"/>
+  <g font-family="system-ui, Segoe UI, Arial, sans-serif">
+    <text x="35" y="42" font-size="25" fill="#242e43" font-weight="730" text-anchor="start">Flujo REST de una observación</text>
+    <rect x="36" y="66" width="244" height="98" rx="11" fill="#fcf1f3" stroke="#d9acb4"/>
+    <text x="52" y="95" font-size="18" fill="#761e3a" font-weight="700" text-anchor="start">Pantalla de revisión</text>
+    <text x="52" y="118" font-size="15" fill="#354761" font-weight="400" text-anchor="start">gestion.js · Observar</text>
+    <text x="52" y="138" font-size="15" fill="#354761" font-weight="400" text-anchor="start">POST con comentario y JWT</text>
+    <rect x="338" y="66" width="244" height="98" rx="11" fill="#fff" stroke="#c7d1de"/>
+    <text x="354" y="95" font-size="18" fill="#1b2f49" font-weight="700" text-anchor="start">Adaptador REST</text>
+    <text x="354" y="118" font-size="15" fill="#354761" font-weight="400" text-anchor="start">core.Revisar.post</text>
+    <text x="354" y="138" font-size="15" fill="#354761" font-weight="400" text-anchor="start">Rol admin y AccionModeracion</text>
+    <rect x="640" y="66" width="244" height="98" rx="11" fill="#edf4fc" stroke="#a9bed8"/>
+    <text x="656" y="95" font-size="18" fill="#1b2f49" font-weight="700" text-anchor="start">Composición</text>
+    <text x="656" y="118" font-size="15" fill="#354761" font-weight="400" text-anchor="start">moderacion.revisar</text>
+    <text x="656" y="138" font-size="15" fill="#354761" font-weight="400" text-anchor="start">Abre transaction.atomic</text>
+    <path d="M280 115 H338" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <path d="M582 115 H640" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="36" y="216" width="848" height="220" rx="11" fill="#edf4fc" stroke="#a9bed8"/>
+    <text x="56" y="239" font-size="14" fill="#41536b" font-weight="550" text-anchor="start">Transacción compartida</text>
+    <path d="M762 164 V193 H245 V254" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <path d="M681 193 V254" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="56" y="254" width="382" height="77" rx="11" fill="#fff" stroke="#c7d1de"/>
+    <text x="72" y="283" font-size="18" fill="#1b2f49" font-weight="700" text-anchor="start">Convocatorias</text>
+    <text x="72" y="306" font-size="15" fill="#354761" font-weight="400" text-anchor="start">decidir_revision → flujo.observar</text>
+    <rect x="482" y="254" width="382" height="77" rx="11" fill="#fff" stroke="#c7d1de"/>
+    <text x="498" y="283" font-size="18" fill="#1b2f49" font-weight="700" text-anchor="start">Notificaciones</text>
+    <text x="498" y="306" font-size="15" fill="#354761" font-weight="400" text-anchor="start">crear_aviso_observacion si hay reclutador</text>
+    <path d="M245 331 V353" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <path d="M681 331 V353" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>
+    <rect x="56" y="353" width="808" height="66" rx="11" fill="#eef5f3" stroke="#a9c7be"/>
+    <text x="72" y="382" font-size="18" fill="#1b2f49" font-weight="700" text-anchor="start">PostgreSQL</text>
+    <text x="72" y="405" font-size="15" fill="#354761" font-weight="400" text-anchor="start">Bloquea la convocatoria y confirma los cambios juntos</text>
+    <path d="M459 436 V458" fill="none" stroke="#54647a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#flecha)"/>
+    <rect x="36" y="458" width="848" height="47" rx="11" fill="#fff" stroke="#c7d1de"/>
+    <text x="53" y="488" font-size="14" fill="#41536b" font-weight="550" text-anchor="start">HTTP 200 · data con id, estado, comentario_revision y fecha_publicacion</text>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @convocatorias
+@implementado @convocatorias
 Feature: Envío y corrección de convocatorias
-  Módulo Convocatorias. Contrato REST v1 pendiente de implementación.
+  Módulo Convocatorias. Contrato REST v1 implementado.
 
   Scenario: [CON-02] Enviar una convocatoria a revisión
     Given una empresa activa y un empleo válido cuya transparencia queda por debajo del umbral de publicación automática
@@ -56,3 +56,48 @@ Feature: Envío y corrección de convocatorias
       """
     Then la respuesta tiene estado HTTP 404
     And el error informa que la convocatoria no se encontró
+
+  Scenario: [CON-08] Leer los datos de la convocatoria propia para editar
+    Given un reclutador con una convocatoria propia observada
+    When se envía GET /api/v1/convocatorias/{{conv_observada_id}}/edicion/
+    Then la respuesta tiene estado HTTP 200
+    And el editor recibe el correo de contacto y el destino de postulación de la empresa
+
+  Scenario: [CON-08] Proteger la lectura del editor de otra empresa
+    Given un reclutador autenticado y una convocatoria de otra empresa
+    When se envía GET /api/v1/convocatorias/{{conv_ajena_id}}/edicion/
+    Then la respuesta tiene estado HTTP 404
+    And el recurso es indistinguible de un ID inexistente
+
+  Scenario: [CON-08] Restringir el editor al rol empresarial
+    Given un egresado autenticado
+    When se envía GET /api/v1/convocatorias/{{conv_observada_id}}/edicion/
+    Then la respuesta tiene estado HTTP 403
+    And el error indica permiso insuficiente
+
+  Scenario: [CON-09] Evaluar la transparencia de un borrador sin publicar
+    Given un reclutador de empresa activa y un borrador parcial con vacantes
+    When se envía POST /api/v1/convocatorias/transparencia/ con el siguiente JSON
+      """
+      {"vacantes":3}
+      """
+    Then la respuesta tiene estado HTTP 200
+    And el servidor puntúa las vacantes y marca los campos fundamentales ausentes
+
+  Scenario: [CON-09] Impedir evaluar un borrador de otra empresa
+    Given un reclutador de empresa activa y un ID de otra empresa
+    When se envía POST /api/v1/convocatorias/transparencia/ con el siguiente JSON
+      """
+      {"convocatoria_id":{{conv_ajena_id}}}
+      """
+    Then la respuesta tiene estado HTTP 404
+    And el servidor protege la ficha ajena
+
+  Scenario: [CON-09] Impedir la evaluación a una empresa pendiente
+    Given un reclutador vinculado a una empresa pendiente de activación
+    When se envía POST /api/v1/convocatorias/transparencia/ con el siguiente JSON
+      """
+      {}
+      """
+    Then la respuesta tiene estado HTTP 403
+    And el servidor indica permiso insuficiente

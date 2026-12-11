@@ -6,7 +6,7 @@ from django.test import TestCase
 from apps.taxonomia.aplicacion.catalogo import carreras_por_ids, expandir
 from apps.taxonomia.models import Area, Carrera, Facultad, GrupoAfin
 from apps.usuarios.aplicacion.contratos import (
-    actor_autenticado, contar_talentos, destinatario_con_talento, destinatarios_con_talento,
+    actor_rest, contar_talentos, destinatario_con_talento, destinatarios_con_talento,
     perfil_matching, registrar_cuenta_reclutador,
 )
 from apps.usuarios.models import CarreraExtra, PerfilTalento
@@ -32,7 +32,7 @@ class ContratosTalentoTests(TestCase):
         self.assertEqual(contar_talentos([self.carrera.pk], ["egresado"]), 1)
         self.assertEqual(destinatario_con_talento(self.cuenta.pk).correo, "talento@example.invalid")
         self.assertEqual(destinatarios_con_talento("comunicado")[0].correo, "")
-        self.assertEqual(actor_autenticado(
+        self.assertEqual(actor_rest(
             registrar_cuenta_reclutador("empresa", "", "credencial-de-prueba")
         ).rol, "reclutador")
 

@@ -127,6 +127,9 @@ GRUPOS_AFINES = {
 class Command(BaseCommand):
     help = "Siembra la taxonomía UNSA (3/16/43) y los GrupoAfin base. Idempotente."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--solo-faltantes", action="store_true")
+
     @transaction.atomic
     def handle(self, *args, **options):
         n_areas = n_fac = n_car = 0
@@ -148,9 +151,10 @@ class Command(BaseCommand):
 
         n_grupos = 0
         for nombre, miembros in GRUPOS_AFINES.items():
-            grupo, _ = GrupoAfin.objects.get_or_create(nombre=nombre)
-            carreras = Carrera.objects.filter(nombre__in=miembros)
-            grupo.carreras.set(carreras)
+            grupo, creado = GrupoAfin.objects.get_or_create(nombre=nombre)
+            if creado or not options["solo_faltantes"]:
+                carreras = Carrera.objects.filter(nombre__in=miembros)
+                grupo.carreras.set(carreras)
             n_grupos += 1
 
         self.stdout.write(

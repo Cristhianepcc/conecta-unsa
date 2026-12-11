@@ -13,12 +13,21 @@ from django.views.decorators.http import require_GET, require_http_methods
 
 
 RECURSOS = {
-    "estilos.css": "text/css",
+    "original.css": "text/css",
     **{archivo + ".js": "application/javascript"
-       for archivo in ("api", "app", "config", "ui", "paginas", "empresa", "ofertas", "gestion", "sw")},
+       for archivo in (
+           "api", "app", "config", "ui", "paginas", "empresa", "ofertas", "gestion", "sw",
+           "tailwind-3.4.17", "tailwind-config", "marcado", "componentes-vista", "layouts-vista", "publico-vista",
+           "talento-vista", "empresa-vista", "gestion-vista",
+           "avisos", "notificaciones-vista", "informacion",
+       )},
     "manifest.webmanifest": "application/manifest+json",
     "icon-192.png": "image/png",
     "icon-512.png": "image/png",
+    "icon-512-maskable.png": "image/png",
+    "logo-unsa.png": "image/png",
+    "landing-pabello.jpg": "image/jpeg",
+    "campus.jpg": "image/jpeg",
 }
 
 
@@ -53,12 +62,29 @@ def seguridad(request):
 @require_GET
 @never_cache
 def continuar(request):
+    return redirect(destino_frontend("google"))
+
+
+def destino_frontend(pantalla=""):
     destino = settings.FRONTEND_URL
     partes = urlsplit(destino)
     if partes.scheme or partes.netloc:
         origen = f"{partes.scheme}://{partes.netloc}"
         if partes.scheme not in ("http", "https") or origen not in settings.CORS_ALLOWED_ORIGINS:
-            destino = "/app/"
-    elif not destino.startswith("/") or destino.startswith("//"):
-        destino = "/app/"
-    return redirect(f"{destino.split('#', 1)[0]}#/google")
+            destino = "/"
+    elif not destino.startswith("/") or destino.startswith("//") or "\\" in destino:
+        destino = "/"
+    base = destino.split("#", 1)[0]
+    return f"{base}#/{pantalla}" if pantalla else base
+
+
+@require_GET
+@never_cache
+def redireccion(request, pantalla="", identificador=None):
+    credencial = pantalla == "credenciales-publicas"
+    if identificador is not None:
+        pantalla = f"{pantalla}/{identificador}"
+    respuesta = redirect(destino_frontend(pantalla))
+    if credencial:
+        respuesta.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return respuesta

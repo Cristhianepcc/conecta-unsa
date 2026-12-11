@@ -7,7 +7,7 @@
   "item": [
     {
       "name": "Feed personalizado",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[MAT-01] Filtrar por elegibilidad y vigencia",
@@ -55,6 +55,10 @@
                   "    pm.expect(ids).to.include(Number(pm.variables.get(\"conv_elegible_id\")));",
                   "    pm.expect(ids).not.to.include(Number(pm.variables.get(\"conv_vencida_id\")));",
                   "    pm.expect(ids).not.to.include(Number(pm.variables.get(\"conv_no_elegible_id\")));",
+                  "    for (const item of pm.response.json().data.items) {",
+                  "        pm.expect(item.convocatoria.empresa).to.have.property(\"banner_src\");",
+                  "        pm.expect(item.convocatoria).to.have.property(\"fecha_publicacion\");",
+                  "    }",
                   "});"
                 ]
               }
@@ -91,7 +95,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Filtrar por elegibilidad y vigencia\n\nGIVEN: un egresado con una convocatoria de empleo que califica, una publicada vencida y una vigente de tipo no elegible.\n\nWHEN: GET /api/v1/matching/feed/.\n\nTHEN: HTTP 200. el feed incluye la elegible y excluye las convocatorias vencida y no elegible."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Filtrar por elegibilidad y vigencia\n\nGIVEN: un egresado con una convocatoria de empleo que califica, una publicada vencida y una vigente de tipo no elegible.\n\nWHEN: GET /api/v1/matching/feed/.\n\nTHEN: HTTP 200. el feed incluye la elegible y excluye las convocatorias vencida y no elegible."
           }
         },
         {
@@ -183,7 +187,7 @@
                 }
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Ordenar por transparencia\n\nGIVEN: un egresado con al menos dos convocatorias de empleo elegibles y distintos porcentajes de transparencia.\n\nWHEN: GET /api/v1/matching/feed/?tipo=empleo&orden=transparencia.\n\nTHEN: HTTP 200. los empleos se ordenan por transparencia descendente."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Ordenar por transparencia\n\nGIVEN: un egresado con al menos dos convocatorias de empleo elegibles y distintos porcentajes de transparencia.\n\nWHEN: GET /api/v1/matching/feed/?tipo=empleo&orden=transparencia.\n\nTHEN: HTTP 200. los empleos se ordenan por transparencia descendente."
           }
         },
         {
@@ -263,7 +267,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Denegar el feed a un reclutador\n\nGIVEN: un reclutador autenticado.\n\nWHEN: GET /api/v1/matching/feed/.\n\nTHEN: HTTP 403. el error indica que el rol no puede consultar el feed."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Denegar el feed a un reclutador\n\nGIVEN: un reclutador autenticado.\n\nWHEN: GET /api/v1/matching/feed/.\n\nTHEN: HTTP 403. el error indica que el rol no puede consultar el feed."
           }
         },
         {
@@ -350,7 +354,7 @@
                 }
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Validar el parámetro de orden\n\nGIVEN: un egresado autenticado que pide un orden inexistente.\n\nWHEN: GET /api/v1/matching/feed/?orden=sin_orden.\n\nTHEN: HTTP 400. la validación identifica el parámetro orden."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/matching/feed.feature · [MAT-01] Validar el parámetro de orden\n\nGIVEN: un egresado autenticado que pide un orden inexistente.\n\nWHEN: GET /api/v1/matching/feed/?orden=sin_orden.\n\nTHEN: HTTP 400. la validación identifica el parámetro orden."
           }
         }
       ]

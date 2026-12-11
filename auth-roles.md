@@ -1,5 +1,7 @@
 # Autenticación y Roles — CONECTA UNSA
 
+Estado vigente. El frontend se sirve en `/`. AUTH-01 autentica a la empresa, AUTH-02 canjea la sesión institucional de Google con CSRF y AUTH-03/04 gestionan el refresh. AUTH-05 permite ingresar con contraseña a cuentas sintéticas sembradas solo en el entorno de desarrollo habilitado. El diseño inicial de roles que sigue sirve como referencia histórica. [Contratos vigentes](docs/api/contratos-v1.md#autenticación-y-usuarios)
+
 > Define quién entra al sistema y cómo. 3 roles, **2 puertas de ingreso**.
 > Principio de seguridad: **el rol lo decide la identidad, no la pestaña que se elige.**
 

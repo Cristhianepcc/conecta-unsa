@@ -13,14 +13,18 @@ from apps.core.models import ParametroLegal, PesoTransparencia
 class Command(BaseCommand):
     help = "Siembra ParametroLegal y PesoTransparencia base. Idempotente."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--solo-faltantes", action="store_true")
+
     def handle(self, *args, **options):
+        metodo = "get_or_create" if options["solo_faltantes"] else "update_or_create"
         for clave, valor, descripcion in constants.PARAMETROS_LEGALES_BASE:
-            ParametroLegal.objects.update_or_create(
+            getattr(ParametroLegal.objects, metodo)(
                 clave=clave, defaults={"valor": valor, "descripcion": descripcion}
             )
 
         for criterio, etiqueta, peso in constants.CRITERIOS_TRANSPARENCIA:
-            PesoTransparencia.objects.update_or_create(
+            getattr(PesoTransparencia.objects, metodo)(
                 criterio=criterio, defaults={"etiqueta": etiqueta, "peso": peso}
             )
 

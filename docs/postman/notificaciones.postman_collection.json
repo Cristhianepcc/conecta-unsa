@@ -7,7 +7,7 @@
   "item": [
     {
       "name": "Buzón y confirmación de lectura",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[NOT-01] Consultar el buzón propio",
@@ -91,7 +91,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-01] Consultar el buzón propio\n\nGIVEN: un usuario con una notificación propia no leída y otra notificación que pertenece a una cuenta distinta.\n\nWHEN: GET /api/v1/notificaciones/.\n\nTHEN: HTTP 200. el buzón contiene la propia aún no leída y excluye la ajena."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-01] Consultar el buzón propio\n\nGIVEN: un usuario con una notificación propia no leída y otra notificación que pertenece a una cuenta distinta.\n\nWHEN: GET /api/v1/notificaciones/.\n\nTHEN: HTTP 200. el buzón contiene la propia aún no leída y excluye la ajena."
           }
         },
         {
@@ -179,7 +179,7 @@
                 }
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-01] Leer comunicados institucionales\n\nGIVEN: un usuario con un comunicado general y una notificación operativa propios.\n\nWHEN: GET /api/v1/notificaciones/?canal=institucionales.\n\nTHEN: HTTP 200. el canal contiene solo el tipo general."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-01] Leer comunicados institucionales\n\nGIVEN: un usuario con un comunicado general y una notificación operativa propios.\n\nWHEN: GET /api/v1/notificaciones/?canal=institucionales.\n\nTHEN: HTTP 200. el canal contiene solo el tipo general."
           }
         },
         {
@@ -276,7 +276,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-02] Marcar como leída solo una notificación propia\n\nGIVEN: un usuario con una notificación propia y otra ajena, ambas sin leer.\n\nWHEN: PATCH /api/v1/notificaciones/lectura/.\n\nTHEN: HTTP 200. el resultado informa exactamente una actualización y devuelve el nuevo contador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"ids\": [\n    {{not_propia_id}},\n    {{not_ajena_id}}\n  ]\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-02] Marcar como leída solo una notificación propia\n\nGIVEN: un usuario con una notificación propia y otra ajena, ambas sin leer.\n\nWHEN: PATCH /api/v1/notificaciones/lectura/.\n\nTHEN: HTTP 200. el resultado informa exactamente una actualización y devuelve el nuevo contador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"ids\": [\n    {{not_propia_id}},\n    {{not_ajena_id}}\n  ]\n}\n```"
           }
         },
         {
@@ -362,7 +362,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-02] Requerir autenticación para actualizar el buzón\n\nGIVEN: un cliente sin JWT.\n\nWHEN: PATCH /api/v1/notificaciones/lectura/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/notificaciones/bandeja.feature · [NOT-02] Requerir autenticación para actualizar el buzón\n\nGIVEN: un cliente sin JWT.\n\nWHEN: PATCH /api/v1/notificaciones/lectura/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
           }
         }
       ]

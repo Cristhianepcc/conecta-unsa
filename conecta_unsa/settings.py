@@ -40,6 +40,7 @@ DEBUG = env_bool("DEBUG", True)
 # Modo demo: habilita accesos directos a los dashboards en el login (sin Google),
 # para que el jurado vea los flujos. ⚠️ NO usar en producción real (apagar con DEMO_MODE=False).
 DEMO_MODE = env_bool("DEMO_MODE", DEBUG)
+FRONTEND_DEMO_LOGIN = env_bool("FRONTEND_DEMO_LOGIN", False)
 
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1,.railway.app")
 
@@ -112,7 +113,6 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "apps.notificaciones.context_processors.notificaciones",
             ],
         },
     },
@@ -142,13 +142,12 @@ AUTHENTICATION_BACKENDS = [
 
 SITE_ID = 1
 
-# Login / logout (puertas en la feature 02-autenticacion)
-LOGIN_URL = "usuarios:login"
-LOGIN_REDIRECT_URL = "usuarios:post_login"
-LOGOUT_REDIRECT_URL = "core:home"
+# El canje institucional y el acceso del usuario desembocan en la SPA.
+LOGIN_URL = "frontend-acceso"
+LOGIN_REDIRECT_URL = "frontend-continuar"
+LOGOUT_REDIRECT_URL = "frontend"
 
 # allauth: el ruteo de rol lo decide el adapter (la pestaña NO otorga permisos).
-ACCOUNT_ADAPTER = "apps.usuarios.adapters.CuentaAdapter"
 SOCIALACCOUNT_ADAPTER = "apps.usuarios.adapters.AdaptadorSocial"
 
 ACCOUNT_LOGIN_METHODS = {"email"}
@@ -162,8 +161,7 @@ SOCIALACCOUNT_PROVIDERS = {
     "google": {
         "SCOPE": ["profile", "email"],
         "AUTH_PARAMS": {"access_type": "online"},
-        # Producción: restringir "hd" a "unsa.edu.pe" (auth-roles.md §3).
-        # En demo se acepta cualquier Gmail para permitir la presentación (CA-7).
+        # El canje REST comprueba hd y correo verificado en la procedencia de la sesión.
         "APP": {
             "client_id": os.environ.get("GOOGLE_CLIENT_ID", ""),
             "secret": os.environ.get("GOOGLE_CLIENT_SECRET", ""),
@@ -248,7 +246,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # API v1. La clave efímera permite trabajar localmente sin publicar una clave estática.
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework_simplejwt.authentication.JWTAuthentication",),
+    "DEFAULT_AUTHENTICATION_CLASSES": ("apps.usuarios.infraestructura.jwt.AutenticacionJWT",),
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
     "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
     "DEFAULT_PARSER_CLASSES": ("rest_framework.parsers.JSONParser",),
@@ -280,7 +278,7 @@ SPECTACULAR_SETTINGS = {
 }
 
 # Frontend: por defecto se sirve en el mismo origen. Un despliegue separado declara sus orígenes.
-FRONTEND_URL = os.environ.get("FRONTEND_URL", "/app/")
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "/")
 CORS_ALLOWED_ORIGINS = env_list("FRONTEND_ORIGINS")
 CORS_ALLOW_CREDENTIALS = True
 CORS_URLS_REGEX = r"^/(?:api/v1/|frontend/seguridad/$)"

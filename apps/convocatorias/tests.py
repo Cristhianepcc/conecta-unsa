@@ -3,12 +3,14 @@
 from datetime import date, timedelta
 from decimal import Decimal
 
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.test import TestCase
-from django.urls import reverse
 
 from apps.core import constants
-from apps.empresas.models import ESTADO_ACTIVA, Empresa
+from apps.empresas.models import ESTADO_ACTIVA, Empresa, Reclutador
+from apps.usuarios.aplicacion.contratos import Actor
 from apps.taxonomia.models import Area
 from apps.taxonomia.services import expandir
 
@@ -18,11 +20,11 @@ from .models import (
     MODALIDAD_REMOTO,
     Convocatoria,
 )
+from .aplicacion.editor import CAMPOS_EDITABLES, publicar_rest
 from .dominio.reglas import REGLAS_POR_TIPO
 from .services import (
     calcular_transparencia,
     campos_requeridos,
-    publicar,
     validar_legal,
 )
 
@@ -56,22 +58,6 @@ class BaseConvocatoria(TestCase):
 
 
 class TiposTests(BaseConvocatoria):
-    def test_formulario_no_usa_exclude(self):
-        from .forms import ConvocatoriaForm
-
-        self.assertFalse(hasattr(ConvocatoriaForm._meta, "exclude") and ConvocatoriaForm._meta.exclude)
-        self.assertIn("titulo", ConvocatoriaForm._meta.fields)
-        self.assertNotIn("estado", ConvocatoriaForm._meta.fields)
-
-    def test_detalle_rechaza_post(self):
-        from django.contrib.auth import get_user_model
-
-        user = get_user_model().objects.create_user("conv-user", password="x")
-        conv = self._conv()
-        self.client.force_login(user)
-        resp = self.client.post(reverse("convocatorias:detalle", args=[conv.pk]))
-        self.assertEqual(resp.status_code, 405)
-
     def test_ca1__ocho_tipos(self):
         """CA-1: existen 8 tipos de convocatoria soportados."""
         self.assertEqual(len(constants.TIPOS_CONVOCATORIA), 8)
@@ -167,25 +153,27 @@ class TransparenciaTests(BaseConvocatoria):
 
 
 class PublicacionTests(BaseConvocatoria):
-    def test_ca2__nivel1_completo_permite_publicar(self):
-        """CA-2: con Nivel 1 completo, publicar deja la convocatoria en pendiente."""
-        conv = self._conv()
-        errores = publicar(conv)
-        self.assertEqual(errores, [])
-        conv.refresh_from_db()
-        self.assertEqual(conv.estado, ESTADO_PENDIENTE)
-        self.assertGreater(conv.transparencia_pct, 0)
+    def setUp(self):
+        usuario = get_user_model().objects.create_user("autor_publicacion")
+        Reclutador.objects.create(usuario=usuario, empresa=self.empresa)
+        self.actor = Actor(usuario.pk, "reclutador", True)
+        referencia = self._conv(titulo="Referencia de campos")
+        self.campos = {campo: getattr(referencia, campo) for campo in CAMPOS_EDITABLES}
 
-    def test_ca2__nivel1_incompleto_no_publica(self):
-        conv = self._conv(titulo="x", descripcion="", ubicacion="", duracion_estimada="")
-        errores = publicar(conv)
-        self.assertTrue(errores)
+    def test_nivel1_completo_permite_publicar(self):
+        ficha = publicar_rest(self.actor, {**self.campos, "titulo": "Analista eléctrico"})
+        self.assertEqual(ficha.estado, ESTADO_PENDIENTE)
+        self.assertGreater(ficha.transparencia_pct, 0)
 
-    def test_ca10__sin_no_discriminacion_no_publica(self):
-        """CA-10: publicar exige el checkbox de no discriminación."""
-        conv = self._conv(no_discriminacion=False)
-        errores = publicar(conv)
-        self.assertTrue(any("discriminación" in e.lower() for e in errores))
+    def test_nivel1_incompleto_no_publica(self):
+        with self.assertRaises(ValidationError):
+            publicar_rest(self.actor, {**self.campos, "titulo": "Incompleta", "descripcion": "", "ubicacion": ""})
+        self.assertFalse(Convocatoria.objects.filter(titulo="Incompleta").exists())
+
+    def test_sin_declaracion_de_no_discriminacion_no_publica(self):
+        with self.assertRaises(ValidationError) as error:
+            publicar_rest(self.actor, {**self.campos, "no_discriminacion": False})
+        self.assertIn("no_discriminacion", error.exception.message_dict)
 
 
 class TargetingTests(BaseConvocatoria):

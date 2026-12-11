@@ -6,6 +6,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 from django.urls import reverse
+from rest_framework.test import APIClient
 from unittest.mock import patch
 
 from apps.usuarios.models import ROL_RECLUTADOR
@@ -18,31 +19,11 @@ User = get_user_model()
 
 def _datos_registro(ruc="20123456789", username="empresa_acme"):
     return {
-        # Bloque A
-        "ruc": ruc,
-        "razon_social": "ACME S.A.C.",
-        "nombre_comercial": "ACME",
-        "tipo": "sac",
-        "ciiu": "6201",
-        "telefono": "054-123456",
-        "direccion": "Av. Siempre Viva 123",
-        "web": "",
-        "linkedin": "",
-        "logo_url": "",
-        "banner_url": "",
-        "video_url": "",
-        "descripcion": "Software.",
-        # Bloque B
-        "dni": "12345678",
-        "nombres": "Juan",
-        "ap_paterno": "Pérez",
-        "ap_materno": "Gómez",
-        "cargo": "RR.HH.",
-        "email": "juan@acme.pe",
-        "telefono": "987654321",
-        "username": username,
-        "password1": "claveSegura123",
-        "password2": "claveSegura123",
+        "empresa": {"ruc": ruc, "razon_social": "ACME S.A.C."},
+        "reclutador": {
+            "nombres": "Juan", "ap_paterno": "Pérez", "email": "juan@example.invalid",
+            "username": username, "password1": "Clave-prueba-546", "password2": "Clave-prueba-546",
+        },
     }
 
 
@@ -111,18 +92,17 @@ class SeedImagenesRefactorTests(TestCase):
         self.assertIsNone(_resumen_transparencia([], 0, {}))
 
     def test_resumen_atencion_separa_observadas_y_por_vencer(self):
-        from datetime import timedelta
         from conecta_unsa.composicion.empresa import _resumen_atencion
 
         class Conv:
             estado = ESTADO_PENDIENTE
-            dias_restantes = None
+            dias_para_cierre = None
 
         observada = Conv()
         observada.estado = "observada"
         por_vencer = Conv()
         por_vencer.estado = "publicada"
-        por_vencer.dias_restantes = 3
+        por_vencer.dias_para_cierre = 3
 
         resumen = _resumen_atencion([observada, por_vencer])
         self.assertEqual(resumen["observadas"], 1)
@@ -144,14 +124,17 @@ class SeedImagenesRefactorTests(TestCase):
 
 
 class RegistroEmpresaTests(TestCase):
+    def registrar(self, **datos):
+        return APIClient().post(reverse("api_v1:empresas"), _datos_registro(**datos), format="json")
+
     def test_registro_rechaza_metodos_distintos(self):
-        resp = self.client.put(reverse("empresas:registro"))
+        resp = self.client.put(reverse("api_v1:empresas"))
         self.assertEqual(resp.status_code, 405)
 
     def test_ca1__registro_crea_empresa_pendiente(self):
         """CA-1: el registro crea la empresa en estado pendiente."""
-        resp = self.client.post(reverse("empresas:registro"), _datos_registro())
-        self.assertRedirects(resp, reverse("empresas:registro_exito"))
+        resp = self.registrar()
+        self.assertEqual(resp.status_code, 201)
         empresa = Empresa.objects.get(ruc="20123456789")
         self.assertEqual(empresa.estado, ESTADO_PENDIENTE)
         self.assertEqual(empresa.reclutador.nombres, "Juan")
@@ -167,24 +150,12 @@ class RegistroEmpresaTests(TestCase):
         self.assertFalse(Empresa.objects.filter(ruc=empresa.ruc).exists())
         self.assertFalse(User.objects.filter(username="empresa_acme").exists())
 
-    def test_ca7__ruc_duplicado_rechazado(self):
-        """CA-7: un RUC ya existente impide el registro duplicado."""
-        self.client.post(reverse("empresas:registro"), _datos_registro())
-        resp = self.client.post(
-            reverse("empresas:registro"), _datos_registro(username="otro_user")
-        )
-        self.assertEqual(resp.status_code, 200)  # vuelve al form con error
-        self.assertContains(resp, "Ya existe Empresa con este RUC.", status_code=200)
-        self.assertEqual(Empresa.objects.filter(ruc="20123456789").count(), 1)
-
-    def test__username_duplicado_rechazado(self):
-        self.client.post(reverse("empresas:registro"), _datos_registro())
-        resp = self.client.post(
-            reverse("empresas:registro"),
-            _datos_registro(ruc="20999999999"),  # mismo username
-        )
-        self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, "Ese usuario ya está en uso.")
+    def test_ruc_duplicado_rechazado(self):
+        self.assertEqual(self.registrar().status_code, 201)
+        resp = self.registrar(username="otro_user")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("empresa.ruc", resp.json()["error"]["campos"])
+        self.assertEqual(Empresa.objects.count(), 1)
 
 
 class EstadoEmpresaTests(TestCase):

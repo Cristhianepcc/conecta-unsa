@@ -1,0 +1,6738 @@
+{
+  "portada-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/inicio/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-512.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/favicon.ico"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "acceso-escritorio.png": [
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "registro-escritorio.png": [
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "alta-perfil-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "feed-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "preferencias-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "credenciales-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "credencial-publica-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/credenciales-publicas/talento-visual/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "detalle-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/convocatorias/122/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "guardadas-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/convocatorias/guardadas/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "historial-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/convocatorias/historial/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "empresa-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/dashboard/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/empresa/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "perfil-empresa-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/dashboard/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/empresa/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "publicar-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/dashboard/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/empresa/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/convocatorias/transparencia/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "editar-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/convocatorias/125/edicion/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/dashboard/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/empresa/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/convocatorias/transparencia/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "notificaciones-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "comunicados-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "administracion-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/convocatorias/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "revision-escritorio.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/convocatorias/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/convocatorias/123/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "portada-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/inicio/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "acceso-movil.png": [
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "registro-movil.png": [
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "alta-perfil-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "feed-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "preferencias-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "credenciales-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "credencial-publica-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/credenciales-publicas/talento-visual/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "detalle-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/convocatorias/122/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "guardadas-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/convocatorias/guardadas/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "historial-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/convocatorias/historial/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "empresa-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/dashboard/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/empresa/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "perfil-empresa-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/dashboard/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/empresa/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "publicar-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/dashboard/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/empresa/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/convocatorias/transparencia/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "editar-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/convocatorias/125/edicion/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/empresas/me/dashboard/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/empresa/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/convocatorias/transparencia/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "notificaciones-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "comunicados-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/matching/feed/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/usuarios/me/perfil/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "administracion-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/convocatorias/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "revision-movil.png": [
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/convocatorias/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/convocatorias/123/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/notificaciones/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "GET",
+      "ruta": "/api/v1/taxonomia/"
+    },
+    {
+      "clase": "REST",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/institucional/"
+    },
+    {
+      "clase": "puente institucional",
+      "metodo": "GET",
+      "ruta": "/frontend/seguridad/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/api.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/app.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/avisos.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/componentes-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/empresa.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/gestion.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/layouts-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/logo-unsa.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/marcado.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/notificaciones-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ofertas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/original.css"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/paginas.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/publico-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-3.4.17.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/tailwind-config.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/talento-vista.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/app/ui.js"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ]
+}

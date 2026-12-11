@@ -39,11 +39,21 @@ def opciones(*valores):
     return {"type": "string", "enum": list(valores)}
 
 
+EMPRESA_PUBLICA = objeto(id=ID, nombre=TEXTO, verificada=BOOLEANO, logo_src=TEXTO,
+                         banner_src=TEXTO, es_referencial=BOOLEANO)
+BANDAS = {
+    "banda_salarial_min": nulo(MONTO),
+    "banda_salarial_max": nulo(MONTO),
+}
 RESUMEN = objeto(
-    id=ID, titulo=TEXTO, tipo=TEXTO, empresa=objeto(id=ID, nombre=TEXTO, verificada=BOOLEANO),
+    id=ID, titulo=TEXTO, tipo=TEXTO, empresa=EMPRESA_PUBLICA,
     estado=TEXTO, modalidad=TEXTO, ubicacion=TEXTO, fecha_limite=nulo(FECHA),
     transparencia_pct=ENTERO, etiqueta_transparencia=TEXTO,
+    creada_en=INSTANTE, fecha_publicacion=nulo(INSTANTE), dias_para_cierre=nulo(ENTERO),
+    cierra_pronto=BOOLEANO, salario_confidencial=BOOLEANO, **BANDAS,
 )
+AFINIDAD = dict(guardada=BOOLEANO, match=ENTERO, motivos=arreglo(TEXTO), chips=arreglo(TEXTO))
+CRITERIO_TRANSPARENCIA = objeto(criterio=TEXTO, etiqueta=TEXTO, puntos=ENTERO, presente=BOOLEANO)
 
 CAMPOS_CONVOCATORIA = {
     "descripcion": TEXTO, "duracion_estimada": TEXTO, "no_discriminacion": BOOLEANO,
@@ -51,10 +61,11 @@ CAMPOS_CONVOCATORIA = {
     "requiere_convenio": nulo(BOOLEANO), "ciclo_minimo": nulo(ENTERO), "tiempo_egreso_meses": nulo(ENTERO),
     "regimen": TEXTO, "bases_url": TEXTO, "cronograma": TEXTO, "entidad_otorgante": TEXTO,
     "no_vinculo": BOOLEANO, "incluye_seguro": nulo(BOOLEANO),
-    "banda_salarial_min": nulo(MONTO), "banda_salarial_max": nulo(MONTO),
-    "salario_confidencial": BOOLEANO, "vacantes": nulo(ENTERO), "beneficios": TEXTO,
+    "vacantes": nulo(ENTERO), "beneficios": TEXTO,
     "discapacidad": BOOLEANO, "carreras_objetivo": arreglo(ID),
 }
+GESTION = dict(**RESUMEN["properties"], **CAMPOS_CONVOCATORIA, creada_por=TEXTO,
+               comentario_revision=TEXTO, medio_postulacion=TEXTO, email_contacto=TEXTO)
 EMPRESA_EDITABLE = {
     campo: TEXTO for campo in (
         "razon_social", "nombre_comercial", "tipo", "ciiu", "telefono", "direccion", "web", "linkedin",
@@ -96,7 +107,7 @@ COMPONENTES = {
             "campos": {"type": "object", "additionalProperties": arreglo(TEXTO)},
         },
     }),
-    "Cuenta": objeto(id=ID, rol=opciones("egresado", "reclutador", "admin"), perfil_completo=BOOLEANO,
+    "Cuenta": objeto(id=ID, nombre_visible=TEXTO, rol=opciones("egresado", "reclutador", "admin"), perfil_completo=BOOLEANO,
                      destino=opciones("completar-perfil", "dashboard-egresado", "dashboard-empresa", "panel-admin")),
     "Tokens": objeto(access=TEXTO, refresh=TEXTO, cuenta=referencia("Cuenta")),
     "Visibilidad": objeto(activa=BOOLEANO, slug=nulo(TEXTO)),
@@ -107,18 +118,31 @@ COMPONENTES = {
         completitud=objeto(pct=ENTERO, hechos=ENTERO, total=ENTERO, items=arreglo(objeto(label=TEXTO, done=BOOLEANO))),
         credenciales=arreglo(referencia("Credencial")), credencial_publica=referencia("Visibilidad"),
     ),
-    "CredencialPublica": objeto(slug=TEXTO, nombre=TEXTO, carrera=nulo(TEXTO), estado_academico=nulo(TEXTO),
-                                actualizado_en=INSTANTE, credenciales=arreglo(objeto(tipo=TEXTO, detalle=TEXTO, fuente=TEXTO))),
+    "CredencialPublica": objeto(
+        slug=TEXTO, nombre=TEXTO, carrera=nulo(TEXTO), estado_academico=nulo(TEXTO),
+        actualizado_en=INSTANTE, codigo=TEXTO, emitida_en=FECHA, identidad_verificada=BOOLEANO,
+        verificada_en={**nulo(FECHA), "description": "Fecha del cotejo con el padrón, si quedó registrada."},
+        credenciales=arreglo(objeto(tipo=TEXTO, detalle=TEXTO, fuente=TEXTO, anio=ENTERO)),
+    ),
     "Empresa": objeto(
         **EMPRESA_EDITABLE, id=ID, ruc=TEXTO, logo_src=TEXTO, banner_src=TEXTO,
         estado=TEXTO, verificada=BOOLEANO, puede_publicar=BOOLEANO,
     ),
     "ConvResumen": RESUMEN,
-    "ConvGestion": objeto(**RESUMEN["properties"], **CAMPOS_CONVOCATORIA,
-                          creada_por=TEXTO, comentario_revision=TEXTO, fecha_publicacion=nulo(INSTANTE),
-                          medio_postulacion=TEXTO, email_contacto=TEXTO),
+    "ConvAfinidad": objeto(**RESUMEN["properties"], **AFINIDAD),
+    "ConvPanel": objeto(**RESUMEN["properties"], comentario_revision=TEXTO,
+                        desglose_transparencia=arreglo(CRITERIO_TRANSPARENCIA)),
+    "ConvGestion": objeto(**GESTION),
+    "ConvRevision": objeto(**(GESTION | {"empresa": objeto(
+        **EMPRESA_PUBLICA["properties"], ruc=TEXTO, razon_social=TEXTO, estado=TEXTO, estado_nombre=TEXTO,
+        web=TEXTO, linkedin=TEXTO,
+    )})),
     "ConvDetalle": objeto(**RESUMEN["properties"], **CAMPOS_CONVOCATORIA,
-                          activa=BOOLEANO, guardada=BOOLEANO, match=ENTERO, motivos=arreglo(TEXTO), chips=arreglo(TEXTO)),
+                          activa=BOOLEANO, medio_disponible=BOOLEANO, medio_es_correo=BOOLEANO, **AFINIDAD),
+    "TransparenciaBorrador": objeto(
+        transparencia_pct=ENTERO, etiqueta_transparencia=TEXTO, desglose_transparencia=arreglo(CRITERIO_TRANSPARENCIA),
+        faltantes={**arreglo(TEXTO), "description": "Campos de Nivel 1 y decisión salarial pendientes en el editor."},
+    ),
     "Aviso": objeto(id=ID, tipo=TEXTO, mensaje=TEXTO, url=TEXTO, leido=BOOLEANO, creado_en=INSTANTE),
     "Catalogo": objeto(
         areas=arreglo(objeto(id=ID, nombre=TEXTO, orden=ENTERO)),
@@ -131,13 +155,14 @@ COMPONENTES = {
         completitud=objeto(pct=ENTERO, completos=ENTERO, total=ENTERO, items=arreglo(objeto(label=TEXTO, ok=BOOLEANO))),
         metricas=nulo(objeto(activas=ENTERO, publicadas=ENTERO, total=ENTERO, alcance=ENTERO,
                              vistas=CONTADOR_DELTA, guardadas=CONTADOR_DELTA)),
-        convocatorias=arreglo(referencia("ConvResumen")), conteos={"type": "object", "additionalProperties": ENTERO},
+        convocatorias=arreglo(referencia("ConvPanel")), conteos={"type": "object", "additionalProperties": ENTERO},
         atencion=nulo(objeto(observadas=ENTERO, por_vencer=ENTERO, obs_unica_id=nulo(ID))),
         transparencia_resumen=nulo(objeto(promedio=ENTERO, total=ENTERO, criterios=arreglo(
             objeto(criterio=TEXTO, etiqueta=TEXTO, puntos=ENTERO, cumplen=ENTERO, falta=ENTERO, total=ENTERO),
         ))),
     ),
     "Portada": objeto(
+        demo_habilitada=BOOLEANO,
         metricas=objeto(convocatorias_activas=ENTERO, carreras_cubiertas=ENTERO, indice_transparencia=ENTERO,
                         empresas_participantes=ENTERO, vistas=ENTERO),
         categorias=arreglo(objeto(label=TEXTO, icono=TEXTO, conteo=ENTERO)),
@@ -145,8 +170,9 @@ COMPONENTES = {
         resumen=objeto(desde=FECHA, hasta=FECHA, nuevas=ENTERO, empresas=ENTERO, areas=ENTERO, vistas=ENTERO),
     ),
 }
-for campo in ("banda_salarial_min", "banda_salarial_max"):
-    COMPONENTES["ConvDetalle"]["required"].remove(campo)
+for nombre in ("ConvResumen", "ConvAfinidad", "ConvPanel", "ConvDetalle"):
+    for campo in BANDAS:
+        COMPONENTES[nombre]["required"].remove(campo)
 
 
 @dataclass(frozen=True)
@@ -185,6 +211,9 @@ registrar("auth/refresh/", "POST", "AUTH-03", "Rotar el refresh token", objeto(a
           rol="publica", entrada=autenticacion.PeticionRefresh, errores=(400, 401), ejemplo={"refresh": "<refresh>"})
 registrar("auth/logout/", "POST", "AUTH-04", "Revocar el refresh token", None, rol="publica", exito=204,
           entrada=autenticacion.PeticionRefresh, errores=(400, 401))
+registrar("auth/demo/", "POST", "AUTH-05", "Autenticar una cuenta sintética en desarrollo", "Tokens", rol="publica",
+          entrada=autenticacion.CredencialesDemo, errores=(400, 401, 404),
+          ejemplo={"rol": "egresado", "password": "<contraseña de demostración>"})
 registrar("usuarios/me/", "GET", "USR-01", "Leer la identidad autenticada", "Cuenta")
 registrar("usuarios/me/perfil/", "GET", "USR-02", "Leer el perfil de talento", "Perfil", rol="egresado")
 registrar("usuarios/me/perfil/", "PUT", "USR-03", "Completar el perfil y otorgar consentimiento", "Perfil",
@@ -225,9 +254,14 @@ registrar("convocatorias/{id}/guardado/", "PUT", "CON-05", "Fijar el estado de g
           objeto(convocatoria_id=ID, guardada=BOOLEANO), rol="egresado", entrada=convocatorias.EstadoGuardado,
           errores=(400, 404), ejemplo={"guardada": True})
 registrar("convocatorias/guardadas/", "GET", "CON-06", "Listar convocatorias guardadas",
-          arreglo(referencia("ConvResumen")), rol="egresado")
+          arreglo(referencia("ConvAfinidad")), rol="egresado")
 registrar("convocatorias/historial/", "GET", "CON-07", "Listar convocatorias visitadas",
-          arreglo(referencia("ConvResumen")), rol="egresado")
+          arreglo(referencia("ConvAfinidad")), rol="egresado")
+registrar("convocatorias/{id}/edicion/", "GET", "CON-08", "Leer la convocatoria propia para edición",
+          "ConvGestion", rol="reclutador", errores=(404,))
+registrar("convocatorias/transparencia/", "POST", "CON-09", "Evaluar transparencia sin guardar el borrador",
+          "TransparenciaBorrador", rol="reclutador", entrada=convocatorias.BorradorTransparencia,
+          errores=(400, 404, 409))
 registrar("matching/feed/", "GET", "MAT-01", "Consultar recomendaciones de Matching",
           objeto(items=arreglo(objeto(convocatoria=referencia("ConvResumen"), match=ENTERO, chips=arreglo(TEXTO),
                                        guardada=BOOLEANO)), total=ENTERO, resumen_n=ENTERO,
@@ -246,7 +280,9 @@ registrar("admin/convocatorias/", "GET", "COR-02", "Listar convocatorias en revi
                  conteos=objeto(todas=ENTERO, pendiente=ENTERO, observada=ENTERO, duplicado=ENTERO, limpias=ENTERO)),
           rol="admin", query=core.FiltrosModeracion, errores=(400,))
 registrar("admin/convocatorias/{id}/", "GET", "COR-03", "Abrir el detalle de moderación",
-          objeto(convocatoria=referencia("ConvGestion"), faltantes=arreglo(TEXTO), **DATOS_REVISION),
+          objeto(convocatoria=referencia("ConvRevision"), faltantes=arreglo(TEXTO), alertas=DATOS_REVISION["alertas"],
+                 duplicados=arreglo(objeto(convocatoria_id=ID, similitud={"type": "number"},
+                                           convocatoria=referencia("ConvResumen")))),
           rol="admin", errores=(404,))
 registrar("admin/convocatorias/{id}/revision/", "POST", "COR-04", "Aplicar una decisión de moderación",
           objeto(id=ID, estado=TEXTO, comentario_revision=TEXTO, fecha_publicacion=nulo(INSTANTE)),

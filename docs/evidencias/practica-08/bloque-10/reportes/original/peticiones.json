@@ -1,0 +1,1858 @@
+{
+  "portada-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/favicon.ico"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-512.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "acceso-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/login/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "registro-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/registro/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "alta-perfil-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/completar-perfil/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "feed-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/dashboard/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "preferencias-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/perfil/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "credenciales-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/perfil/credencial-publica/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "credencial-publica-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/credencial/talento-visual/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "detalle-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/convocatorias/1/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "guardadas-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/guardadas/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "historial-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/historial/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "empresa-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/dashboard/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "perfil-empresa-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/perfil/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "publicar-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/publicar/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "editar-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/convocatoria/4/editar/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "notificaciones-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/notificaciones/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "comunicados-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/notificaciones/institucionales/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "administracion-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/panel-admin/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "revision-escritorio.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/panel-admin/convocatoria/2/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "portada-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "acceso-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/login/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "registro-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/registro/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "alta-perfil-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/completar-perfil/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "feed-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/dashboard/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "preferencias-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/perfil/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "credenciales-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/perfil/credencial-publica/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "credencial-publica-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/credencial/talento-visual/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "detalle-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/convocatorias/1/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "guardadas-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/guardadas/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "historial-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/usuarios/historial/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "empresa-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/dashboard/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/campus.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "perfil-empresa-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/perfil/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/landing-pabello.jpg"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "publicar-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/publicar/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "editar-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/empresas/convocatoria/4/editar/"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "notificaciones-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/notificaciones/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "comunicados-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/notificaciones/institucionales/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "administracion-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/panel-admin/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ],
+  "revision-movil.png": [
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/manifest.webmanifest"
+    },
+    {
+      "clase": "otra navegación local",
+      "metodo": "GET",
+      "ruta": "/panel-admin/convocatoria/2/"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/LOGO_UNSA.png"
+    },
+    {
+      "clase": "recurso estático",
+      "metodo": "GET",
+      "ruta": "/static/img/pwa/icon-192.png"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.jsdelivr.net"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "cdn.tailwindcss.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.googleapis.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "fonts.gstatic.com"
+    },
+    {
+      "clase": "recurso externo",
+      "metodo": "GET",
+      "ruta": "unpkg.com"
+    }
+  ]
+}

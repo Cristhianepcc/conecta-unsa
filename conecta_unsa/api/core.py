@@ -5,6 +5,7 @@ from rest_framework import serializers
 
 from apps.convocatorias.aplicacion.consultas import NoEncontrada
 from apps.convocatorias.aplicacion.moderacion import TransicionInvalida, aprobar_lote_rest, bandeja, revision
+from apps.usuarios.aplicacion.demo import demo_habilitada
 from conecta_unsa.composicion.moderacion import revisar
 from conecta_unsa.composicion.portada import contexto_portada
 
@@ -36,6 +37,7 @@ class Inicio(VistaPublica):
     def get(self, request):
         contenido = contexto_portada()
         return datos({
+            "demo_habilitada": demo_habilitada(),
             "metricas": contenido["metricas"], "categorias": contenido["categorias"],
             "destacadas": [resumen_convocatoria(conv) for conv in contenido["destacadas"]],
             "resumen": contenido["resumen"],
@@ -70,9 +72,20 @@ class Revision(Admin):
             resultado = revision(request.actor, id)
         except NoEncontrada as error:
             raise Http404 from error
+        conv = resultado["conv"]
+        ficha = convocatoria_gestion(conv)
+        empresa = conv.empresa
+        ficha["empresa"].update(
+            ruc=empresa.ruc, razon_social=empresa.razon_social, estado=empresa.estado,
+            estado_nombre=empresa.estado_nombre, web=empresa.web, linkedin=empresa.linkedin,
+        )
         return datos({
-            "convocatoria": convocatoria_gestion(resultado["conv"]), "alertas": sorted(resultado["alertas"]),
-            "duplicados": _duplicados((conv.id, similitud) for conv, similitud in resultado["duplicados"]),
+            "convocatoria": ficha, "alertas": sorted(resultado["alertas"]),
+            "duplicados": [
+                {"convocatoria_id": candidata.id, "similitud": float(similitud),
+                 "convocatoria": resumen_convocatoria(candidata)}
+                for candidata, similitud in resultado["duplicados"]
+            ],
             "faltantes": resultado["faltantes"],
         })
 

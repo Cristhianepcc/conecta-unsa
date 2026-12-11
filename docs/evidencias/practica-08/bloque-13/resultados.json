@@ -1,0 +1,34 @@
+{
+  "revision_codigo": "b34ad6b4ce7a247e9e562e87dda1dfa746e6b24f",
+  "entorno": {
+    "sistema": "Windows",
+    "postgresql": "16.16",
+    "motor": "nativo con clúster temporal",
+    "cuentas": "sintéticas"
+  },
+  "pytest": {
+    "pruebas_aprobadas": 203,
+    "subpruebas_aprobadas": 81,
+    "fallos": 0,
+    "omitidas": 0,
+    "advertencias": 79,
+    "segundos": 271.477
+  },
+  "rest": {
+    "operaciones": 36,
+    "openapi_validado": true,
+    "features_gherkin": 12,
+    "colecciones_postman": 8,
+    "solicitudes_newman_aprobadas": 76,
+    "aserciones_newman_aprobadas": 152
+  },
+  "navegador": {
+    "pruebas_aprobadas": 12,
+    "pantallas_comparadas": 19,
+    "pares_de_capturas": 38,
+    "origen_independiente": true,
+    "pwa_en_raiz": true,
+    "canje_sesion_institucional_simulada": true
+  },
+  "pendientes": ["Docker en esta revisión", "Jenkins y Quality Gate remotos", "OAuth con Google Workspace real"]
+}
