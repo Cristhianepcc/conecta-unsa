@@ -523,7 +523,7 @@ export function v_usuarios_credencial_publica_content(s) {
   return `<main class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 lg:py-10">
   <!-- Membrete (solo impresión / PDF) -->
   <div class="print-only" style="text-align:center; margin-bottom:10mm;">
-    <p style="font-size:11pt; font-weight:700; color:#0F172A;">Constancia de credenciales publicadas</p>
+    <p style="font-size:11pt; font-weight:700; color:#0F172A;">Constancia de credenciales</p>
     <p style="font-size:9pt; color:#475569;">CONECTA UNSA · Universidad Nacional de San Agustín de Arequipa</p>
   </div>
 
@@ -545,7 +545,7 @@ export function v_usuarios_credencial_publica_content(s) {
             <p class="mt-1 text-lg text-granate-700 font-medium">${texto(predeterminado(s.carrera?.nombre, "—"))}</p>
             <p class="text-slate-500">${texto(predeterminado(s.talento?.get_estado_academico_display, ""))}</p>
             <span class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-exito/10 text-exito text-xs font-semibold px-2.5 py-1">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Credencial pública de CONECTA UNSA
+              <i data-lucide="${s.talento?.identidad_verificada ? "shield-check" : "shield"}" class="w-3.5 h-3.5"></i> ${s.talento?.identidad_verificada ? "Identidad verificada por la UNSA" : "Perfil autodeclarado"}
             </span>
           </div>
         </div>
@@ -565,7 +565,7 @@ export function v_usuarios_credencial_publica_content(s) {
               <p class="text-sm text-slate-500">${texto(fila12?.obj?.detalle)}</p>
               <span class="mt-1.5 inline-flex items-center gap-1 text-xs ${(truth(fila12?.obj?.verificada)) ? `text-exito` : `text-slate-400`}">
                 ${(truth(fila12?.obj?.verificada)) ? `<i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verificada` : `Autodeclarada`}
-                · ${texto(date(fila12?.obj?.creada_en, "Y"))}
+                · ${texto(fila12?.obj?.anio)}
               </span>
             </div>
           </div>
@@ -604,7 +604,7 @@ export function v_usuarios_credencial_publica_content(s) {
       <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <ul class="space-y-3 text-sm">
           <li class="flex items-center gap-3"><i data-lucide="calendar-plus" class="w-4 h-4 text-slate-400"></i><span class="text-slate-500 flex-1">Emitida</span><span class="font-medium text-slate-800">${texto(date(s.talento?.usuario?.date_joined, "d/m/Y"))}</span></li>
-          <li class="flex items-center gap-3"><i data-lucide="badge-check" class="w-4 h-4 text-exito"></i><span class="text-slate-500 flex-1">Actualizada</span><span class="font-medium text-slate-800">${texto(date(s.actualizado_en, "d/m/Y"))}</span></li>
+          ${s.verificada_en ? `<li class="flex items-center gap-3"><i data-lucide="badge-check" class="w-4 h-4 text-exito"></i><span class="text-slate-500 flex-1">Validada</span><span class="font-medium text-slate-800">${texto(date(s.verificada_en, "d/m/Y"))}</span></li>` : ""}
           <li class="flex items-center gap-3"><i data-lucide="infinity" class="w-4 h-4 text-slate-400"></i><span class="text-slate-500 flex-1">Vigencia</span><span class="font-medium text-slate-800">Permanente</span></li>
         </ul>
       </div>
@@ -770,9 +770,9 @@ export function v_convocatorias_detalle_dashboard_content(s) {
             </button>
           </form>` : ``}
         </div>
-        ${(truth(s.conv?.medio_efectivo)) ? `
+        ${s.puede_postular ? `
         <p class="mt-3 inline-flex items-start gap-1.5 text-xs text-slate-500 leading-relaxed">
-          ${(truth(s.conv?.medio_es_correo)) ? `<i data-lucide="mail" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i><span>Envía tu CV a <span class="font-medium text-slate-700 break-all">${texto(s.conv?.medio_efectivo)}</span></span>
+          ${(truth(s.conv?.medio_es_correo)) ? `<i data-lucide="mail" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i><span>Envía tu CV por correo a la empresa.</span>
           ` : `<i data-lucide="external-link" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i><span>Postulas en el sitio web de la empresa.</span>`}
         </p>
         ` : ``}

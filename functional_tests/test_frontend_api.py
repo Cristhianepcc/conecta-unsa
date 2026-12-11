@@ -183,10 +183,14 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         Reclutador.objects.create(usuario=cuenta, empresa=empresa, nombres="Equipo", ap_paterno="Demo")
         return cuenta, empresa
 
-    def ingresar_empresa(self, usuario, antes_de_enviar=None):
-        self.abrir("login")
+    def ingresar_empresa(self, usuario, antes_de_enviar=None, *, origen=None):
+        if origen:
+            self.driver.get(origen + "/#/login")
+        else:
+            self.abrir("login")
         self.pantalla("Iniciar sesión")
         self.boton("Soy empresa")
+        self.wait.until(lambda d: d.find_element(By.NAME, "username").is_displayed())
         self.llenar({"username": usuario, "password": self.clave})
         if antes_de_enviar:
             antes_de_enviar()
@@ -306,9 +310,14 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         self.enlace("Inicio")
         self.enlace("Publicar convocatoria")
         self.pantalla("Publicar convocatoria")
+        puntaje = (By.CSS_SELECTOR, "[data-puntaje]")
+        self.wait.until(lambda d: d.find_element(*puntaje).text == "0%")
         datos = self.datos_publicacion()
         carrera = datos.pop("carreras_objetivo")
+        datos["salario_confidencial"] = True
         self.llenar(datos)
+        self.wait.until(lambda d: d.find_element(*puntaje).text not in ("—", "0%", ""))
+        self.assertFalse(Convocatoria.objects.filter(empresa_id=empresa.pk).exists())
         casilla = self.driver.find_element(By.CSS_SELECTOR, f"input[name=carreras_objetivo][value='{carrera}']")
         casilla.send_keys(Keys.SPACE)
         self.assertTrue(casilla.is_selected())
@@ -318,6 +327,8 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         self.enlace("Volver al panel")
         self.enlace("Editar")
         self.pantalla("Editar convocatoria")
+        for campo in ("email_contacto", "medio_postulacion"):
+            self.assertEqual(self.driver.find_element(By.NAME, campo).get_attribute("value"), datos[campo])
         self.llenar({"titulo": "Convocatoria corregida en navegador"})
         self.boton("Guardar y reenviar")
         self.texto("Convocatoria actualizada")
@@ -327,6 +338,7 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
             ("GET", "/api/v1/inicio/"), ("POST", "/api/v1/auth/empresa/"),
             ("GET", "/api/v1/empresas/me/dashboard/"), ("PATCH", "/api/v1/empresas/me/"),
             ("POST", "/api/v1/convocatorias/"), ("PATCH", f"/api/v1/convocatorias/{ficha.pk}/"),
+            ("POST", "/api/v1/convocatorias/transparencia/"), ("GET", f"/api/v1/convocatorias/{ficha.pk}/edicion/"),
         )
 
     def test_registro_y_dashboard_pendiente(self):
@@ -348,6 +360,11 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
     def test_shell_independiente_consume_api_y_canjea_sesion_en_otro_puerto(self):
         usuario = get_user_model().objects.create_user("talento_origen", email="origen.navegador@unsa.edu.pe")
         sesion, _ = sesion_social(usuario)
+        reclutador, empresa = self.empresa()
+        convocatoria = self.convocatoria(empresa, "pendiente")
+        admin = get_user_model().objects.create_user("admin_origen", email="admin.origen@unsa.edu.pe")
+        AdminAllowlist.objects.create(email=admin.email)
+        sesion_admin, _ = sesion_social(admin)
         with TemporaryDirectory() as carpeta:
             estatico = Path(carpeta) / "frontend"
             copytree(settings.BASE_DIR / "frontend", estatico, ignore=ignore_patterns("README.md"))
@@ -373,6 +390,21 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
                         self.assertTrue(self.driver.current_url.startswith(origen))
                         self.api_usada(("GET", "/api/v1/inicio/"), ("POST", "/api/v1/auth/institucional/"),
                                        ("GET", "/api/v1/usuarios/me/perfil/"))
+                        self.ingresar_empresa(reclutador.username, origen=origen)
+                        self.driver.execute_script("location.hash = arguments[0]", f"/empresa/convocatorias/{convocatoria.pk}")
+                        self.pantalla("Editar convocatoria")
+                        self.wait.until(lambda d: "%" in d.find_element(By.CSS_SELECTOR, "[data-puntaje]").text)
+                        self.api_usada(("GET", f"/api/v1/convocatorias/{convocatoria.pk}/edicion/"),
+                                       ("POST", "/api/v1/convocatorias/transparencia/"))
+                        self.driver.get(self.live_server_url + "/static/img/pwa/icon-192.png")
+                        for nombre, valor in sesion_admin.cookies.items():
+                            self.driver.add_cookie({"name": nombre, "value": valor.value, "path": "/"})
+                        self.driver.get(origen + "/#/google")
+                        self.pantalla("Bandeja de revisión")
+                        self.driver.execute_script("location.hash = arguments[0]", f"/moderacion/{convocatoria.pk}")
+                        self.pantalla("Revisar convocatoria")
+                        self.texto(empresa.ruc)
+                        self.api_usada(("GET", f"/api/v1/admin/convocatorias/{convocatoria.pk}/"))
                 finally:
                     servidor.shutdown()
                     hilo.join()

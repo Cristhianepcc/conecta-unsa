@@ -419,7 +419,7 @@ export function v_empresas_dashboard_dashboard_content(s) {
         </ul>
         ` : `
         <ul class="mt-3 space-y-2 text-sm text-slate-600">
-          <li class="flex items-start gap-2"><i data-lucide="dot" class="w-4 h-4 text-granate-700 shrink-0 mt-0.5"></i> Publica la banda salarial: sube tu transparencia (30%).</li>
+          <li class="flex items-start gap-2"><i data-lucide="dot" class="w-4 h-4 text-granate-700 shrink-0 mt-0.5"></i> Publica la banda salarial para aumentar tu transparencia.</li>
           <li class="flex items-start gap-2"><i data-lucide="dot" class="w-4 h-4 text-granate-700 shrink-0 mt-0.5"></i> Completa descripción, beneficios y vacantes.</li>
           <li class="flex items-start gap-2"><i data-lucide="dot" class="w-4 h-4 text-granate-700 shrink-0 mt-0.5"></i> Indica si es abierta a personas con discapacidad.</li>
         </ul>
@@ -598,7 +598,7 @@ export function v_empresas_editar_perfil_dashboard_content(s) {
 
     <fieldset class="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm">
       <legend class="float-none w-full mb-6">
-        <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap">
           <div class="flex items-center gap-3">
             <span class="grid h-9 w-9 place-items-center rounded-xl bg-granate-50 text-granate-700"><i data-lucide="building-2" class="w-5 h-5"></i></span>
             <div>
@@ -901,7 +901,7 @@ export function v_empresas_publicar_dashboard_content(s) {
   </div>
 
   <form data-accion="guardar-convocatoria" method="post" novalidate
-        x-data="formConvocatoria()">
+        x-data="formConvocatoria()" @input="programarEvaluacion($event.target.name)">
 
     <div class="grid gap-6 lg:grid-cols-3 items-start">
       <div class="lg:col-span-2 min-w-0">
@@ -916,10 +916,9 @@ export function v_empresas_publicar_dashboard_content(s) {
          class="inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100">
         Cancelar
       </a>
-      <button type="submit"
-
+      <button type="submit" :disabled="!listo"
               :title="faltan.length ? 'Falta completar: ' + faltan.join(', ') : ''"
-
+              :class="!listo ? 'opacity-50 cursor-not-allowed' : 'hover:bg-granate-800'"
               class="inline-flex items-center justify-center gap-2 rounded-xl bg-granate-700 px-9 py-3 text-sm font-semibold text-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-granate-700 focus-visible:ring-offset-2 transition">
         <i data-lucide="send" class="w-4 h-4"></i> Publicar convocatoria
       </button>
@@ -951,8 +950,7 @@ export function v_empresas_editar_dashboard_content(s) {
     <div class="min-w-0">
       <p class="font-semibold text-alerta">Requiere corrección</p>
       <p class="mt-1 text-sm text-slate-700">
-        ${s.conv?.comentario_revision ? texto(s.conv.comentario_revision) :
-         `Consulta la observación en <a class="text-granate-700 underline" href="#/notificaciones">Notificaciones</a>.`}
+        ${texto(s.conv?.comentario_revision)}
       </p>
       <p class="mt-2 text-xs text-slate-500">Corrige lo señalado y reenvía: volverá a revisión de la universidad.</p>
     </div>
@@ -960,7 +958,8 @@ export function v_empresas_editar_dashboard_content(s) {
   ` : ``}
 
   <form data-accion="guardar-convocatoria" method="post" novalidate
-        x-data="formConvocatoria()">
+        x-data="formConvocatoria()" data-convocatoria="${texto(s.conv.id)}"
+        @input="programarEvaluacion($event.target.name)">
 
     <div class="grid gap-6 lg:grid-cols-3 items-start">
       <div class="lg:col-span-2 min-w-0">
@@ -975,10 +974,9 @@ export function v_empresas_editar_dashboard_content(s) {
          class="inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100">
         Cancelar
       </a>
-      <button type="submit"
-
+      <button type="submit" :disabled="!listo"
               :title="faltan.length ? 'Falta completar: ' + faltan.join(', ') : ''"
-
+              :class="!listo ? 'opacity-50 cursor-not-allowed' : 'hover:bg-granate-800'"
               class="inline-flex items-center justify-center gap-2 rounded-xl bg-granate-700 px-9 py-3 text-sm font-semibold text-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-granate-700 focus-visible:ring-offset-2 transition">
         <i data-lucide="refresh-cw" class="w-4 h-4"></i> ${(truth(s.observada)) ? `Corregir y reenviar` : `Guardar y reenviar`}
       </button>

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Credencial verificada — {{ talento.usuario.get_full_name|default:talento.usuario.username }} · CONECTA UNSA{% endblock %}
+{% block title %}Credencial pública — {{ talento.usuario.get_full_name|default:talento.usuario.username }} · CONECTA UNSA{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 
 {% block extra_head %}
@@ -46,7 +46,7 @@
       <span class="font-bold text-sm text-slate-800">CONECTA <span class="text-granate-700">UNSA</span></span>
     </a>
     <span class="ml-auto inline-flex items-center gap-1.5 rounded-full bg-exito/10 text-exito text-sm font-semibold px-3 py-1.5">
-      <i data-lucide="badge-check" class="w-4 h-4"></i> Credencial verificada
+      <i data-lucide="{% if talento.identidad_verificada %}badge-check{% else %}badge{% endif %}" class="w-4 h-4"></i> Credencial {% if talento.identidad_verificada %}verificada{% else %}publicada{% endif %}
     </span>
   </div>
 </header>
@@ -69,7 +69,7 @@
 <main class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 lg:py-10">
   <!-- Membrete (solo impresión / PDF) -->
   <div class="print-only" style="text-align:center; margin-bottom:10mm;">
-    <p style="font-size:11pt; font-weight:700; color:#0F172A;">Constancia de credenciales verificadas</p>
+    <p style="font-size:11pt; font-weight:700; color:#0F172A;">Constancia de credenciales</p>
     <p style="font-size:9pt; color:#475569;">CONECTA UNSA · Universidad Nacional de San Agustín de Arequipa</p>
   </div>
 
@@ -91,7 +91,7 @@
             <p class="mt-1 text-lg text-granate-700 font-medium">{{ carrera.nombre|default:"—" }}</p>
             <p class="text-slate-500">{{ talento.get_estado_academico_display|default:"" }}</p>
             <span class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-exito/10 text-exito text-xs font-semibold px-2.5 py-1">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Identidad verificada por la UNSA
+              <i data-lucide="{% if talento.identidad_verificada %}shield-check{% else %}shield{% endif %}" class="w-3.5 h-3.5"></i> {% if talento.identidad_verificada %}Identidad verificada por la UNSA{% else %}Perfil autodeclarado{% endif %}
             </span>
           </div>
         </div>
@@ -150,7 +150,7 @@
       <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <ul class="space-y-3 text-sm">
           <li class="flex items-center gap-3"><i data-lucide="calendar-plus" class="w-4 h-4 text-slate-400"></i><span class="text-slate-500 flex-1">Emitida</span><span class="font-medium text-slate-800">{{ talento.usuario.date_joined|date:"d/m/Y" }}</span></li>
-          <li class="flex items-center gap-3"><i data-lucide="badge-check" class="w-4 h-4 text-exito"></i><span class="text-slate-500 flex-1">Validada</span><span class="font-medium text-slate-800">{{ verificada_en|date:"d/m/Y" }}</span></li>
+          {% if verificada_en %}<li class="flex items-center gap-3"><i data-lucide="badge-check" class="w-4 h-4 text-exito"></i><span class="text-slate-500 flex-1">Validada</span><span class="font-medium text-slate-800">{{ verificada_en|date:"d/m/Y" }}</span></li>{% endif %}
           <li class="flex items-center gap-3"><i data-lucide="infinity" class="w-4 h-4 text-slate-400"></i><span class="text-slate-500 flex-1">Vigencia</span><span class="font-medium text-slate-800">Permanente</span></li>
         </ul>
       </div>

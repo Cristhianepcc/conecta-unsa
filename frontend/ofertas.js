@@ -45,14 +45,9 @@ export async function feed({ query, refrescar }) {
 
 export async function listaConvocatorias({ ruta, refrescar }) {
   const guardadas = ruta === "guardadas";
-  const [lista, fijadas, resumen] = await Promise.all([
-    api("convocatorias/" + ruta + "/"),
-    guardadas ? null : api("convocatorias/guardadas/"),
-    api("matching/feed/"),
-  ]);
-  const porId = new Map(resumen.items.map((item) => [item.convocatoria.id, item]));
-  const ids = (fijadas ?? lista).map((c) => c.id);
-  const items = oportunidades(lista.map((c) => porId.get(c.id) ?? { convocatoria: c }));
+  const lista = await api("convocatorias/" + ruta + "/");
+  const ids = lista.filter((c) => c.guardada).map((c) => c.id);
+  const items = oportunidades(lista.map((c) => ({ ...c, convocatoria: c })));
   return {
     titulo: guardadas ? "Convocatorias guardadas" : "Historial de vistas", seccion: ruta,
     pintar: guardadas ? v_usuarios_guardadas_dashboard_content : v_usuarios_historial_dashboard_content,
@@ -68,8 +63,8 @@ export async function detalle({ id, cuenta, refrescar }) {
     datos: {
       conv: convocatoriaVista(ficha), match: ficha.match, chips: ficha.chips, guardada: ficha.guardada,
       carreras_objetivo: carreras.filter(([id]) => ficha.carreras_objetivo.includes(id)).map(([, nombre]) => nombre),
-      puede_guardar: cuenta.rol === "egresado" && ficha.estado === "publicada",
-      puede_postular: ficha.estado === "publicada",
+      puede_guardar: cuenta.rol === "egresado" && (ficha.estado === "publicada" || ficha.guardada),
+      puede_postular: ficha.activa && ficha.medio_disponible,
     },
     acciones: {
       "guardar-convocatoria-usuario": guardarDe(new Set(ficha.guardada ? [ficha.id] : []), refrescar),

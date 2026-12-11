@@ -1,4 +1,3 @@
-import { backend } from "./api.js";
 import { destinoSeguro, html, texto } from "./marcado.js";
 
 export const TIPOS = [
@@ -70,24 +69,19 @@ export function empresaVista(e = {}) {
   return {
     ...e, nombre, nombre_comercial: e.nombre_comercial || e.nombre, logo_src: destinoSeguro(e.logo_src),
     banner_src: destinoSeguro(e.banner_src),
-    get_estado_display: etiqueta([["pendiente", "Pendiente de activación"], ["activa", "Activa"], ["rechazada", "Rechazada"]], e.estado),
+    web: destinoSeguro(e.web), linkedin: destinoSeguro(e.linkedin),
+    get_estado_display: e.estado_nombre ??
+      etiqueta([["pendiente", "Pendiente de activación"], ["activa", "Activa"], ["rechazada", "Rechazada"]], e.estado),
     toString: () => nombre ?? "",
   };
 }
 
-const hoyEnLima = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" });
-function diasParaCierre(fecha) {
-  return Math.round((Date.parse(fecha) - Date.parse(hoyEnLima.format(new Date()))) / 86400000);
-}
-
 export function convocatoriaVista(c, e) {
-  const dias = c.fecha_limite ? diasParaCierre(c.fecha_limite) : null;
   return {
     ...c, empresa: empresaVista(e?.id === c.empresa.id ? { ...e, ...c.empresa } : c.empresa),
     get_tipo_display: etiqueta(TIPOS, c.tipo), get_modalidad_display: etiqueta(MODALIDADES, c.modalidad),
     get_estado_display: etiqueta(estadosConv, c.estado),
-    dias_para_cierre: dias, dias_restantes: dias,
-    cierra_pronto: dias !== null && dias >= 0 && dias <= 3,
+    dias_restantes: c.dias_para_cierre,
   };
 }
 

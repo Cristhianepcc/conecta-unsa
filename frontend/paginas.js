@@ -54,7 +54,11 @@ export async function google() {
 }
 
 const opciones = (items, placeholder = "---------") => [["", placeholder], ...items];
-const rotulos = { idioma: "languages", taller: "graduation-cap", beca: "award", articulo: "file-text", tesis: "book-open" };
+const iconosCredencial = {
+  idioma: "languages", tesis: "file-text", articulo: "file-text", voluntariado: "heart-handshake",
+  representacion: "users", practica_convalidada: "briefcase", beca: "award", olimpiada: "trophy",
+  intercambio: "globe", incubadora_jaku: "rocket", taller: "graduation-cap", evento: "calendar-days",
+};
 
 function credencialVista(c) {
   return { ...c, get_tipo_display: etiqueta(CREDENCIALES, c.tipo),
@@ -160,13 +164,16 @@ export async function credencialPublica({ id }) {
   return {
     titulo: "Credencial de " + ficha.nombre, layout: "constancia", pintar: v_usuarios_credencial_publica_content,
     datos: {
-      talento: { usuario: { get_full_name: ficha.nombre },
+      talento: { usuario: { get_full_name: ficha.nombre, date_joined: ficha.emitida_en },
+        identidad_verificada: ficha.identidad_verificada,
         get_estado_academico_display: etiqueta(ESTADOS, ficha.estado_academico) },
       carrera: { nombre: ficha.carrera },
-      credenciales: ficha.credenciales.map((c) => ({ icono: rotulos[c.tipo] ?? "circle-dot", obj: credencialVista(c) })),
-      url_publica: enlace.href, actualizado_en: ficha.actualizado_en,
+      credenciales: ficha.credenciales.map((c) => ({
+        icono: iconosCredencial[c.tipo] ?? "badge-check", obj: credencialVista(c),
+      })),
+      url_publica: enlace.href, verificada_en: ficha.verificada_en,
       qr_svg: qr ? html(qr.createSvgTag({ cellSize: 4, margin: 4, scalable: true })) : "QR no disponible",
-      codigo: "No disponible en REST",
+      codigo: ficha.codigo,
     },
   };
 }

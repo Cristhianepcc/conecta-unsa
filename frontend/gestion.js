@@ -3,15 +3,13 @@ import { catalogo } from "./paginas.js";
 import { convocatoriaVista } from "./ui.js";
 import { v_core_panel_admin_dashboard_content, v_core_panel_admin_topbar_actions, v_core_revisar_dashboard_content } from "./gestion-vista.js";
 
-const representacionDuplicada = (d) => [{ id: d.convocatoria_id, titulo: "Convocatoria " + d.convocatoria_id }, d.similitud];
-
 export async function bandeja({ query, refrescar }) {
   const q = query.get("q") || "";
   const filtro = query.get("filtro") || "todas";
   const orden = query.get("orden") || "antiguedad";
   const datos = await api("admin/convocatorias/?" + new URLSearchParams({ q, filtro, orden }));
   const items = datos.bandeja.map((i) => ({
-    ...i, conv: convocatoriaVista(i.convocatoria), duplicados: i.duplicados.map(representacionDuplicada),
+    ...i, conv: convocatoriaVista(i.convocatoria),
     aprobable: i.convocatoria.estado === "pendiente" && !i.alertas.length,
   }));
   return {
@@ -38,10 +36,9 @@ export async function bandeja({ query, refrescar }) {
 export async function revisar({ id, refrescar }) {
   const [data, carreras] = await Promise.all([api("admin/convocatorias/" + id + "/"), catalogo()]);
   const conv = convocatoriaVista(data.convocatoria);
-  if (!conv.empresa.razon_social) conv.empresa.razon_social = conv.empresa.nombre;
   return {
     titulo: "Revisar convocatoria", rol: "Bolsa de Trabajo", seccion: "panel", pintar: v_core_revisar_dashboard_content,
-    datos: { ...data, conv, duplicados: data.duplicados.map(representacionDuplicada),
+    datos: { ...data, conv, duplicados: data.duplicados.map((d) => [convocatoriaVista(d.convocatoria), d.similitud]),
       carreras_objetivo: carreras.filter(([id]) => conv.carreras_objetivo.includes(id)).map(([, nombre]) => nombre),
       puede_aprobar: conv.estado === "pendiente",
       puede_observar: ["pendiente", "publicada"].includes(conv.estado),

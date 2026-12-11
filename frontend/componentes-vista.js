@@ -487,31 +487,46 @@ export function v_empresas_fecha_limite(s) {
 }
 
 // convocatorias/_panel_transparencia.html
-export function v_convocatorias_panel_transparencia(s) {
-  const pct = s.conv?.transparencia_pct;
-  const confirmado = Number.isFinite(pct);
+export function v_convocatorias_panel_transparencia() {
   return `<aside class="lg:sticky lg:top-20">
-  <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+  <div data-transparencia class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
     <div class="flex items-end justify-between gap-3">
       <div>
         <p class="text-sm font-semibold text-slate-700">Transparencia</p>
-        <p class="text-xs text-slate-500 mt-0.5">El servidor calcula la transparencia al enviar la convocatoria.</p>
+        <p class="text-xs text-slate-500 mt-0.5">Se calcula en vivo.</p>
       </div>
-      <span class="text-3xl font-extrabold tabular-nums leading-none text-slate-700">${confirmado ? texto(pct) + "%" : "—"}</span>
+      <span class="text-3xl font-extrabold tabular-nums leading-none" data-puntaje
+            :class="colores.texto" x-text="evaluacion ? evaluacion.transparencia_pct + '%' : '—'"></span>
     </div>
 
     <div class="mt-3 h-2.5 rounded-full bg-slate-200/80 overflow-hidden">
-      ${confirmado ? `<div class="h-full rounded-full bg-granate-700" style="width: ${texto(pct)}%"></div>` : ""}
+      <div class="h-full rounded-full transition-all duration-500 ease-out"
+           :class="colores.fondo" :style="'width: ' + (evaluacion?.transparencia_pct ?? 0) + '%'"></div>
     </div>
-    <p class="mt-2 text-xs font-medium text-slate-500">El cálculo en vivo requiere información adicional del contrato REST.</p>
+    <p class="mt-2 text-xs font-medium" :class="colores.texto"
+       x-text="colores.nivel ?? ''"></p>
+    <p class="mt-2 text-xs text-peligro" role="status" x-show="error" x-cloak x-text="error"></p>
     <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4">
-      <template x-for="criterio in criterios" :key="criterio">
+      <template x-for="item in evaluacion?.desglose_transparencia ?? []" :key="item.criterio">
         <li class="flex items-center gap-2.5 text-sm">
-          <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-400">·</span>
-          <span class="flex-1 leading-snug text-slate-700" x-text="criterio"></span>
+          <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold transition-colors"
+                :class="item.presente ? 'bg-exito text-white' : 'bg-slate-200 text-slate-200'">✓</span>
+          <span class="flex-1 leading-snug"
+                :class="item.presente ? 'text-slate-400 line-through decoration-slate-300' : 'text-slate-700'"
+                x-text="item.etiqueta"></span>
+          <span class="shrink-0 text-xs font-semibold tabular-nums"
+                :class="item.presente ? 'text-exito' : 'text-slate-400'"
+                x-text="(item.presente ? '' : '+') + item.puntos + '%'"></span>
         </li>
       </template>
     </ul>
+    <p class="mt-4 flex items-start gap-2 rounded-xl bg-granate-50/70 p-3 text-xs text-granate-800" x-show="proximo" x-cloak>
+      <i data-lucide="arrow-up-circle" class="w-4 h-4 shrink-0 mt-0.5"></i><span x-text="proximo"></span>
+    </p>
+    <p class="mt-4 flex items-center gap-2 rounded-xl bg-exito/10 p-3 text-xs font-medium text-exito"
+       x-show="evaluacion && !proximo" x-cloak>
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i> ¡Cumples todos los factores!
+    </p>
   </div>
 </aside>`;
 }

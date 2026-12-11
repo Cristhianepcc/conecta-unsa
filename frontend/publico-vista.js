@@ -305,7 +305,7 @@ ${(truth(s.destacadas)) ? `
       <a href="${texto(url({...s}, "usuarios:login"))}" class="rounded-full px-4 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100">Remoto</a>
     </div>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       ${repetir(s.destacadas, (fila52, j52) => `
       <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-md">
         <div class="flex items-start justify-between gap-3">
@@ -354,8 +354,8 @@ ${(truth(s.destacadas)) ? `
           ` : ``}
         </div>
 
-        <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
-          <span class="text-xs text-slate-400">Publicado hace ${texto(timesince(fila52?.creada_en))}</span>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+          <span class="text-xs text-slate-400">Publicado hace ${texto(timesince(fila52?.fecha_publicacion ?? fila52?.creada_en))}</span>
           <a href="${texto(url({...s, c: fila52}, "usuarios:login"))}"
              class="inline-flex items-center gap-1.5 rounded-lg bg-granate-700 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-granate-800">
             Ver oportunidad <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>

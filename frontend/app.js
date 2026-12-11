@@ -39,12 +39,11 @@ let acciones = {};
 let mensajeSiguiente = "";
 
 function contexto(cuenta, ruta, campana) {
-  const role = roles[cuenta?.rol] ?? "";
   return {
     destino: ubicacion(cuenta), ruta_filtros: "#/" + ruta,
     vn: ruta === "" ? "core:home" : "",
     user: { is_authenticated: Boolean(cuenta) },
-    request: { user: { perfil: { rol: cuenta?.rol }, get_full_name: role }, GET: {} },
+    request: { user: { perfil: { rol: cuenta?.rol }, get_full_name: cuenta?.nombre_visible }, GET: {} },
     ...campana,
   };
 }

@@ -159,7 +159,7 @@ export function v_core_panel_admin_dashboard_content(s) {
             <!-- Badges de alerta (texto + ícono) -->
             ${(truth(fila118?.alertas)) ? `
             <div class="mt-1.5 flex flex-wrap gap-1.5">
-              ${(contiene(fila118?.alertas, "duplicado")) ? `${v_core_alerta_badge({...s, item: fila118, tipo: "duplicado", sim: fila118?.duplicados?.[0]?.[1]})}` : ``}
+              ${(contiene(fila118?.alertas, "duplicado")) ? `${v_core_alerta_badge({...s, item: fila118, tipo: "duplicado", sim: fila118?.duplicados?.[0]?.similitud})}` : ``}
               ${(contiene(fila118?.alertas, "incompleta")) ? `${v_core_alerta_badge({...s, item: fila118, tipo: "incompleta"})}` : ``}
               ${(contiene(fila118?.alertas, "baja_transparencia")) ? `${v_core_alerta_badge({...s, item: fila118, tipo: "baja_transparencia"})}` : ``}
               ${(contiene(fila118?.alertas, "exceso_difusion")) ? `${v_core_alerta_badge({...s, item: fila118, tipo: "exceso_difusion"})}` : ``}
@@ -373,7 +373,7 @@ export function v_core_revisar_dashboard_content(s) {
         </h2>
         <dl class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
           <div><dt class="text-xs uppercase tracking-wide text-slate-500">Razón social</dt><dd class="mt-0.5 text-slate-700">${texto(s.conv?.empresa?.razon_social)}</dd></div>
-          <div><dt class="text-xs uppercase tracking-wide text-slate-500">RUC</dt><dd class="mt-0.5 text-slate-700 tabular-nums">${texto(s.conv?.empresa?.ruc || "No disponible en REST")}</dd></div>
+          <div><dt class="text-xs uppercase tracking-wide text-slate-500">RUC</dt><dd class="mt-0.5 text-slate-700 tabular-nums">${texto(s.conv?.empresa?.ruc || "—")}</dd></div>
           <div><dt class="text-xs uppercase tracking-wide text-slate-500">Estado</dt><dd class="mt-0.5 text-slate-700">${texto(s.conv?.empresa?.get_estado_display)}${(truth(s.conv?.empresa?.es_referencial)) ? ` · referencial` : ``}</dd></div>
           ${((truth(s.conv?.empresa?.web)) || (truth(s.conv?.empresa?.linkedin))) ? `
           <div><dt class="text-xs uppercase tracking-wide text-slate-500">Enlaces</dt><dd class="mt-0.5 flex gap-3">

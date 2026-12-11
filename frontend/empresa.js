@@ -78,7 +78,9 @@ export async function dashboardEmpresa() {
       ...panel, empresa, puede_publicar: empresa.puede_publicar,
       conteos: Object.fromEntries(["todas", "publicada", "pendiente", "observada", "borrador"].map((k) =>
         [k, conteos[k] ?? 0])),
-      convocatorias: panel.convocatorias.map((c) => convocatoriaVista(c, empresa)),
+      convocatorias: panel.convocatorias.map((c) => ({
+        ...convocatoriaVista(c, empresa), faltan_transp: c.desglose_transparencia.filter((item) => !item.presente),
+      })),
       atencion: atencion && { ...atencion, obs_unica: atencion.obs_unica_id ? { id: atencion.obs_unica_id } : null },
     },
   };
@@ -134,7 +136,7 @@ const detalles = [
   ["discapacidad", "Abierta a personas con discapacidad", { tipo: "checkbox" }],
 ];
 
-function escritura(datos, editando, inicial) {
+function escritura(datos) {
   const cuerpo = { carreras_objetivo: datos.getAll("carreras_objetivo").map(Number) };
   for (const [k, , config] of [...basicos, ...detalles]) {
     if (config?.tipo === "checkbox") {
@@ -144,13 +146,9 @@ function escritura(datos, editando, inicial) {
       cuerpo[k] = valor === "" || valor === null ? null : valor === "true";
     } else {
       const valor = datos.get(k);
-      if (editando && !valor && ["medio_postulacion", "email_contacto", "fecha_limite"].includes(k)) continue;
       if (config?.tipo === "number") {
-        if (editando || valor) {
-          const decimal = k.startsWith("banda_salarial_") || k === "subvencion_remuneracion";
-          if (editando && valor === "" && !(k in inicial)) continue;
-          cuerpo[k] = valor ? (decimal ? valor : Number(valor)) : null;
-        }
+        const decimal = k.startsWith("banda_salarial_") || k === "subvencion_remuneracion";
+        cuerpo[k] = valor ? (decimal ? valor : Number(valor)) : null;
       } else cuerpo[k] = valor ?? "";
     }
   }
@@ -161,7 +159,7 @@ export async function editorConvocatoria({ id }) {
   const editando = id !== "nueva";
   const recurso = "convocatorias/" + (editando ? id + "/" : "");
   const [ficha, carreras, propia] = await Promise.all([
-    editando ? api(recurso) : {}, catalogo(), api("empresas/me/"),
+    editando ? api(recurso + "edicion/") : {}, catalogo(), api("empresas/me/"),
   ]);
   const empresa = empresaVista(propia);
   const conv = editando ? convocatoriaVista(ficha, empresa) : {};
@@ -178,7 +176,7 @@ export async function editorConvocatoria({ id }) {
     datos: { conv, empresa, form, observada },
     acciones: { async "guardar-convocatoria"({ datos }) {
       const resultado = await api(recurso, {
-        metodo: editando ? "PATCH" : "POST", cuerpo: escritura(datos, editando, ficha),
+        metodo: editando ? "PATCH" : "POST", cuerpo: escritura(datos),
       });
       return editando ? "Convocatoria actualizada · " + resultado.estado : "Convocatoria enviada · " + resultado.estado;
     } },
@@ -186,25 +184,82 @@ export async function editorConvocatoria({ id }) {
 }
 
 const ayudaTipo = {
-  practica_preprofesional: "Declara el convenio UNSA y el ciclo mínimo.",
-  practica_profesional: "Declara el convenio UNSA y el tiempo máximo de egreso.",
-  trainee: "Indica el régimen laboral.", empleo: "Indica el régimen laboral.",
-  cas: "Adjunta las bases y el cronograma.", voluntariado: "Revisa las condiciones para voluntariado.",
-  beca: "Indica la entidad otorgante.", consultoria: "Indica el régimen.",
+  practica_preprofesional: "Declara el convenio UNSA y el ciclo mínimo. La subvención no puede ser menor a la RMV.",
+  practica_profesional: "Declara el convenio UNSA y el tiempo máximo de egreso. La subvención no puede ser menor a la RMV.",
+  trainee: "Indica el régimen laboral. La remuneración no puede ser menor a la RMV.",
+  empleo: "Indica el régimen laboral. La remuneración no puede ser menor a la RMV.",
+  cas: "Adjunta las bases y el cronograma; el honorario es libre.",
+  voluntariado: "No requiere campos adicionales: el voluntariado no admite remuneración.",
+  beca: "Indica la entidad otorgante y el monto de la beca.",
+  consultoria: "Indica el régimen; el honorario es libre y no genera vínculo laboral.",
 };
+
+const camposBorrador = [
+  "tipo", "titulo", "descripcion", "duracion_estimada", "modalidad", "ubicacion", "fecha_limite",
+  "no_discriminacion", "vacantes", "banda_salarial_min",
+  "banda_salarial_max", "salario_confidencial", "beneficios", "medio_postulacion", "email_contacto", "discapacidad",
+];
+const etiquetasCampos = Object.fromEntries([...basicos, ...detalles].map(([campo, etiqueta]) => [campo, etiqueta]));
+etiquetasCampos.banda_salarial = "Rango salarial o marcar confidencial";
 
 export function formConvocatoria() {
   return {
-    tipo: "",
-    criterios: ["Banda salarial visible", "Descripción completa", "Duración estimada", "Modalidad y ubicación",
-      "Número de vacantes", "Beneficios", "Contacto verificable", "Apertura a discapacidad"],
+    tipo: "", evaluacion: null, error: "", timer: null, revision: 0, evaluando: true,
     init() {
-      const tipo = this.$root.querySelector("[name=tipo]");
-      const actual = tipo?.querySelector("option[selected]")?.value ?? "";
-      this.tipo = actual;
+      this.tipo = this.$root.elements.tipo.value;
+      this.programarEvaluacion();
+    },
+    destroy() {
+      clearTimeout(this.timer);
+      this.revision++;
+    },
+    programarEvaluacion(campo) {
+      if (campo && !camposBorrador.includes(campo)) return;
+      clearTimeout(this.timer);
+      this.evaluando = true;
+      const revision = ++this.revision;
+      this.timer = setTimeout(() => this.evaluar(revision), 250);
+    },
+    async evaluar(revision) {
+      const borrador = escritura(new FormData(this.$root));
+      const cuerpo = Object.fromEntries(camposBorrador.map((campo) => [campo, borrador[campo]]));
+      cuerpo.fecha_limite ||= null;
+      const id = this.$root.dataset.convocatoria;
+      if (id) cuerpo.convocatoria_id = Number(id);
+      try {
+        const evaluacion = await api("convocatorias/transparencia/", { metodo: "POST", cuerpo });
+        if (revision === this.revision) {
+          this.evaluacion = evaluacion;
+          this.error = "";
+        }
+      } catch (error) {
+        if (revision === this.revision) {
+          this.evaluacion = null;
+          this.error = error.message;
+        }
+      } finally {
+        if (revision === this.revision) this.evaluando = false;
+      }
+    },
+    get proximo() {
+      const criterio = this.evaluacion?.desglose_transparencia.find((item) => !item.presente);
+      return criterio ? "Mejora más rápida: " + criterio.etiqueta + " (+" + criterio.puntos + "%)" : "";
+    },
+    get faltan() {
+      return this.evaluacion?.faltantes.map((campo) => etiquetasCampos[campo] ?? campo) ?? [];
+    },
+    get listo() {
+      return !this.evaluando && (this.evaluacion ? !this.faltan.length : Boolean(this.error));
+    },
+    get colores() {
+      return {
+        alta: { texto: "text-exito", fondo: "bg-exito", nivel: "Nivel alto" },
+        media: { texto: "text-alerta", fondo: "bg-alerta", nivel: "Nivel medio" },
+        baja: { texto: "text-peligro", fondo: "bg-peligro", nivel: "Nivel bajo" },
+      }[this.evaluacion?.etiqueta_transparencia?.toLowerCase()] ?? { texto: "text-slate-700", fondo: "" };
     },
     ayudaTipo() {
-      return ayudaTipo[this.tipo] || "Completa los campos que correspondan al tipo de convocatoria.";
+      return ayudaTipo[this.tipo] || "Completa lo que aplique a tu tipo de convocatoria (algunos son obligatorios por ley).";
     },
   };
 }

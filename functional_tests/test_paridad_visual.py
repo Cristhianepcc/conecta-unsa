@@ -1,4 +1,4 @@
-"""Capturas comparables del Bloque 9 sobre datos sintéticos en PostgreSQL."""
+"""Capturas comparables sobre datos sintéticos en PostgreSQL."""
 
 import json
 import os
@@ -60,25 +60,33 @@ class CapturasParidad(StaticLiveServerTestCase):
         self.talento.perfil.save(update_fields=["perfil_completo"])
         carrera = Carrera.objects.get(nombre="Ingeniería Industrial")
         ficha = PerfilTalento.objects.create(usuario=self.talento, carrera_id=carrera.pk, estado_academico="egresado",
-                                             tipos_preferidos=["empleo"], cred_activa=True, cred_slug="talento-visual")
+                                             tipos_preferidos=["empleo"], cred_activa=True, cred_slug="talento-visual",
+                                             identidad_verificada=True, identidad_verificada_en=timezone.now())
         Credencial.objects.create(perfil=ficha, tipo="idioma", detalle="Inglés intermedio · ejemplo",
                                   visible_para_empresas=True)
         empresa = Empresa.objects.create(ruc="20900000042", razon_social="Organización de Ejemplo",
                                          estado="activa", descripcion="Empresa sintética para la comparación visual.",
-                                         web="https://example.invalid/", tipo="sac", direccion="Arequipa")
+                                         web="https://example.invalid/", tipo="sac", direccion="Arequipa",
+                                         logo_url="/static/img/LOGO_UNSA.png", banner_url="/static/img/landing-pabello.jpg")
         Reclutador.objects.create(usuario=self.empresa, empresa=empresa, nombres="Equipo", ap_paterno="Ejemplo")
         datos = dict(empresa_id=empresa.pk, tipo="empleo", descripcion="Participa en un proyecto de análisis de "
                      "indicadores y mejora de procesos. Esta publicación es sintética.",
                      modalidad="hibrido", ubicacion="Arequipa", duracion_estimada="6 meses",
                      fecha_limite=timezone.localdate() + timedelta(days=28), regimen="Sector privado",
                      medio_postulacion="https://example.invalid/postular", email_contacto="empleo@example.invalid",
-                     no_discriminacion=True, transparencia_pct=82)
+                     no_discriminacion=True, transparencia_pct=82, banda_salarial_min="1600.00",
+                     banda_salarial_max="2300.00")
         self.publicada = Convocatoria.objects.create(titulo="Analista de ingeniería", estado="publicada",
                                                     fecha_publicacion=timezone.now(), **datos)
         self.pendiente = Convocatoria.objects.create(titulo="Asistencia de proyectos", estado="pendiente", **datos)
+        Convocatoria.objects.create(titulo="Asistencia de proyectos técnicos", estado="borrador", **datos)
         self.observada = Convocatoria.objects.create(titulo="Diseño de procedimientos", estado="observada",
                                                     comentario_revision="Completa la descripción del puesto.", **datos)
-        for conv in (self.publicada, self.pendiente, self.observada):
+        self.caducada = Convocatoria.objects.create(
+            titulo="Proyecto anterior de ingeniería", estado="caducada",
+            **{**datos, "fecha_limite": timezone.localdate() - timedelta(days=1), "salario_confidencial": True},
+        )
+        for conv in (self.publicada, self.pendiente, self.observada, self.caducada):
             conv.reemplazar_carreras_objetivo((carrera.pk,))
         self.restaurar_interacciones()
         Notificacion.objects.create(usuario=self.talento, mensaje="Comunicado de ejemplo para la comunidad.")
@@ -106,7 +114,7 @@ class CapturasParidad(StaticLiveServerTestCase):
             ("empresa", "/empresas/dashboard/", "empresa", self.empresa, "Organización de Ejemplo"),
             ("perfil-empresa", "/empresas/perfil/", "empresa/perfil", self.empresa, "perfil"),
             ("publicar", "/empresas/publicar/", "empresa/convocatorias/nueva", self.empresa, "Publicar convocatoria"),
-            ("editar", f"/empresas/convocatoria/{obs}/editar/", f"empresa/convocatorias/{obs}", self.empresa, "convocatoria"),
+            ("editar", f"/empresas/convocatoria/{obs}/editar/", f"empresa/convocatorias/{obs}", self.empresa, "Corregir convocatoria"),
             ("notificaciones", "/notificaciones/", "notificaciones", self.talento, "Notificaciones"),
             ("comunicados", "/notificaciones/institucionales/", "comunicados", self.talento, "institucionales"),
             ("administracion", "/panel-admin/", "moderacion", self.admin, "Asistencia de proyectos"),
@@ -126,21 +134,23 @@ class CapturasParidad(StaticLiveServerTestCase):
         elif usuario == self.empresa:
             self.chrome.get(self.live_server_url + "/app/#/login")
             self.espera.until(lambda d: d.find_element(By.CSS_SELECTOR, "[role=tab][data-puerta=empresa]")).click()
+            self.espera.until(lambda d: d.find_element(By.NAME, "username").is_displayed())
             self.chrome.find_element(By.NAME, "username").send_keys(usuario.username)
             form = self.chrome.find_element(By.NAME, "password")
             form.send_keys(self.clave)
             self.chrome.find_element(By.CSS_SELECTOR, "form[data-accion=login-empresa] button[type=submit]").click()
             self.espera.until(lambda d: d.current_url.endswith("#/empresa"))
-            self.chrome.get(self.live_server_url + "/app/#/" + resto)
+            self.chrome.execute_script("location.hash = arguments[0]", "/" + resto)
         else:
             self.chrome.get(self.live_server_url + "/app/#/google")
             self.espera.until(lambda d: not d.current_url.endswith("#/google"))
-            self.chrome.get(self.live_server_url + "/app/#/" + resto)
+            self.chrome.execute_script("location.hash = arguments[0]", "/" + resto)
 
     def restaurar_interacciones(self):
         InteraccionConvocatoria.objects.all().delete()
         for tipo in ("vista", "guardada"):
-            InteraccionConvocatoria.objects.create(usuario=self.talento, convocatoria=self.publicada, tipo=tipo)
+            for convocatoria in (self.caducada, self.publicada):
+                InteraccionConvocatoria.objects.create(usuario=self.talento, convocatoria=convocatoria, tipo=tipo)
 
     def peticiones(self):
         peticiones = set()
@@ -187,9 +197,27 @@ class CapturasParidad(StaticLiveServerTestCase):
                     self.navegar(ruta, usuario, resto, api)
                     self.espera.until(lambda d: texto.casefold() in d.find_element(By.TAG_NAME, "body").text.casefold(),
                                      f"{nombre}: {texto}")
+                    datos_visibles = {
+                        "portada": ("1", "1600"),
+                        "feed": ("Hola, Talento Ejemplo", "1600"),
+                        "credencial-publica": ("TALENTO-VISUAL", "Identidad verificada por la UNSA", "Validada"),
+                        "guardadas": ("Proyecto anterior de ingeniería", "% compatible"),
+                        "historial": ("Proyecto anterior de ingeniería", "% compatible"),
+                        "empresa": ("Completa la descripción del puesto.",),
+                        "editar": ("Completa la descripción del puesto.",),
+                        "revision": ("20900000042", "Asistencia de proyectos técnicos"),
+                    }
+                    cuerpo = self.chrome.find_element(By.TAG_NAME, "body").text
+                    for valor in datos_visibles.get(nombre, ()):
+                        self.assertIn(valor, cuerpo)
+                    if nombre == "editar":
+                        contacto = self.chrome.find_element(By.NAME, "email_contacto")
+                        self.assertEqual(contacto.get_attribute("value"), "empleo@example.invalid")
                     self.chrome.execute_async_script("const done=arguments[0]; document.fonts.ready.then(() => done());")
                     self.espera.until(lambda d: d.execute_script("return Boolean(window.Alpine && window.lucide && window.tailwind)"),
                                      "Bibliotecas visuales no cargadas")
+                    if api and nombre in ("publicar", "editar"):
+                        self.espera.until(lambda d: "%" in d.find_element(By.CSS_SELECTOR, "[data-puntaje]").text)
                     self.chrome.execute_async_script("const done=arguments[0]; requestAnimationFrame(() => requestAnimationFrame(() => done()));")
                     metricas = self.chrome.execute_script("""
                         return {inter: [...document.fonts].some(f => f.family.includes('Inter') && f.status === 'loaded'),
@@ -198,6 +226,9 @@ class CapturasParidad(StaticLiveServerTestCase):
                                 iconos: document.querySelectorAll('svg.lucide').length}
                     """)
                     self.assertTrue(metricas["inter"], "Inter debe estar cargada para una comparación válida.")
+                    if pantalla == "movil" and nombre in ("portada", "perfil-empresa"):
+                        self.assertEqual(metricas["viewport"][0], ancho)
+                        self.assertLessEqual(metricas["anchoDocumento"], ancho)
                     archivo = f"{nombre}-{pantalla}.png"
                     self.assertTrue(self.chrome.save_screenshot(str(salida / archivo)))
                     evidencia.append({"captura": archivo, "ruta": ruta if not api else "#/" + resto, **metricas})
