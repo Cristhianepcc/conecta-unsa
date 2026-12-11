@@ -1,0 +1,29 @@
+{
+  "entorno_ejecutado": "Windows nativo con PostgreSQL 16.16",
+  "pytest": {
+    "pruebas": 238,
+    "subpruebas": 43,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 324.74
+  },
+  "newman_lockfile": {
+    "version": "6.2.3",
+    "colecciones": 8,
+    "solicitudes": 78,
+    "aserciones": 156,
+    "fallos": 0
+  },
+  "openapi": {
+    "operaciones": 35,
+    "coincide_con_repositorio": true
+  },
+  "compose_config": {
+    "version": "5.6.0",
+    "valido": true
+  },
+  "contenedores_windows": "pendiente: motor Docker ausente",
+  "contenedores_linux": "pendiente: entorno Linux ausente",
+  "jenkins": "pendiente de ejecución en el servidor"
+}
