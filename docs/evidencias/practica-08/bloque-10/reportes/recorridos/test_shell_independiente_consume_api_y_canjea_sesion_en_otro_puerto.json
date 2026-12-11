@@ -1,0 +1,50 @@
+[
+  {
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/institucional/"
+  },
+  {
+    "metodo": "OPTIONS",
+    "ruta": "/api/v1/auth/institucional/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/convocatorias/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "OPTIONS",
+    "ruta": "/api/v1/admin/convocatorias/"
+  },
+  {
+    "metodo": "OPTIONS",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/convocatorias/121/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "OPTIONS",
+    "ruta": "/api/v1/admin/convocatorias/121/"
+  },
+  {
+    "metodo": "OPTIONS",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "OPTIONS",
+    "ruta": "/api/v1/notificaciones/"
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/inicio/"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/institucional/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/integraciones/validar-dni/"
+  },
+  {
+    "metodo": "PUT",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "PATCH",
+    "ruta": "/api/v1/usuarios/me/preferencias/"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/v1/usuarios/me/credenciales/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/credenciales-publicas/talento_demo/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "DELETE",
+    "ruta": "/api/v1/usuarios/me/credenciales/15/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/matching/feed/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/matching/feed/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/matching/feed/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/usuarios/me/perfil/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/convocatorias/117/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "PUT",
+    "ruta": "/api/v1/convocatorias/117/guardado/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/convocatorias/117/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/taxonomia/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/v1/convocatorias/117/postulacion/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/convocatorias/guardadas/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/convocatorias/historial/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "PATCH",
+    "ruta": "/api/v1/notificaciones/lectura/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/logout/"
+  }
+]
