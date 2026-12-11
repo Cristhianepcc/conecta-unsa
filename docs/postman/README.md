@@ -15,41 +15,13 @@ Cada colección representa un módulo, cada carpeta una `Feature` y cada request
 
 Consulta la [guía de importación de Postman](https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-data/).
 
-## Ejecutar el ejemplo contra Django
+## Ejecutar la aceptación
 
-1. Prepara un entorno local con una base de datos de desarrollo y las dependencias del proyecto. Consulta [EMPEZAR-AQUI.md](../../EMPEZAR-AQUI.md) y [.env.example](../../.env.example). Para una base de pruebas nueva, ejecuta desde la raíz del repositorio:
+Desde la raíz, ejecuta `make test-newman` en Linux o `.\dev.ps1 test-newman` en Windows. La prueba crea sus propias cuentas, prepara PostgreSQL de pruebas y ejecuta las ocho colecciones. `test-bdd` comprueba la correspondencia de las 12 features con los 76 requests.
 
-   ```powershell
-   python manage.py migrate
-   python manage.py seed_taxonomia
-   python manage.py runserver 127.0.0.1:8000
-   ```
+En Postman puedes abrir **Integraciones** › **Validación de identidad académica v1** › **[INT-01] Validar el formato del DNI en v1**. Configura `token_egresado` con un JWT sintético y `dni_invalido=abc`. Debe devolver `400` con `error.codigo=validacion` y un error en `error.campos.dni`. El escenario AUTH-05 de aceptación se ejecuta con acceso demo deshabilitado y espera `404`.
 
-2. Con `DEBUG=True` y `DEMO_MODE=True` en el entorno local, abre `http://127.0.0.1:8000/usuarios/login/` en el navegador e inicia una sesión de prueba con la opción demo de egresado. También puedes iniciar sesión con una cuenta local de prueba existente.
-3. En las herramientas de desarrollo del navegador, abre **Application** o **Storage** › **Cookies** › `http://127.0.0.1:8000` y copia el valor de `sessionid`. Pégalo únicamente como valor local de `django_session_id` en Postman. Los requests autenticados de esta carpeta lo usan en la cabecera `Cookie`. El caso anónimo desactiva el envío automático de cookies y no incorpora esa cabecera.
-4. Abre **Integraciones** › **Validación de DNI existente** › **[INT-LEG] Rechazar un DNI con formato inválido**. Comprueba que **Params** muestre `dni={{dni_invalido}}` y que el entorno tenga `dni_invalido=abc`.
-5. Pulsa **Send**. Debe aparecer **400 Bad Request** con este JSON:
-
-   ```json
-   {
-     "estado": "formato_invalido",
-     "mensaje": "El DNI debe tener 8 dígitos."
-   }
-   ```
-
-   Abre **Test Results** para ver las dos aserciones aprobadas. El código `400` es el resultado esperado de esta prueba de validación.
-
-Si el ejemplo devuelve `302`, renueva la sesión del navegador y actualiza la variable local. En el escenario anónimo, `302` es el resultado esperado y se prueba la cabecera `Location`. El seguimiento automático de redirecciones está desactivado. Si el request no se envía y el script indica una variable vacía, revisa el entorno seleccionado.
-
-Puedes ejecutar toda la carpeta en Postman con **Run folder**. Antes de hacerlo, configura también `dni_validado` con un DNI sintético que exista en el padrón local de prueba y cuya carrera esté activa. `dni_no_encontrado` ya apunta a un valor ausente del padrón demo actual. Para usar Newman, prepara una copia **temporal** del JSON del entorno con los valores de prueba disponibles para el runner, guárdala fuera del repositorio y elimínala después de ejecutar:
-
-```powershell
-newman run docs/postman/integraciones.postman_collection.json -e 'C:\ruta\temporal\conecta-local.postman_environment.json' --folder 'Validación de DNI existente'
-```
-
-## Preparar los escenarios v1
-
-La ruta de DNI existente usa la sesión descrita arriba. Las rutas `/api/v1/` ya se verificaron con Newman contra Django y PostgreSQL 16. La prueba prepara los datos y restaura sus precondiciones. [Instrucciones para repetir](../evidencias/practica-08/semana-3/aceptacion-rest.md)
+## Datos de prueba para ejecución manual
 
 | Variables | Cómo preparar los datos para v1 |
 | --- | --- |
@@ -70,12 +42,12 @@ Ejecuta los escenarios sobre una base de pruebas. Restaura el estado del `Given`
 
 ## Capturas para la entrega
 
-1. **Estructura de colecciones**. En **Collections**, deja visibles los ocho módulos. Expande **Integraciones** › **Validación de DNI existente** para mostrar sus requests. Expande también una carpeta de **Convocatorias** si hay espacio. La captura debe mostrar los tres niveles: colección, carpeta y request.
-2. **Request con script BDD**. Abre **[INT-LEG] Rechazar un DNI con formato inválido**, envíalo y selecciona **Scripts › Post-response**. Deja visibles el método `GET`, la ruta, los comentarios `// GIVEN`, `// WHEN`, `// THEN` y las líneas con `pm.test()` y `pm.expect()`. Mantén visible **400 Bad Request** y, si cabe, **Test Results** con ambas pruebas aprobadas.
+1. **Estructura de colecciones**. En **Collections**, deja visibles los ocho módulos. Expande **Integraciones** › **Validación de identidad académica v1** para mostrar sus requests. Expande también una carpeta de **Convocatorias** si hay espacio. La captura debe mostrar los tres niveles: colección, carpeta y request.
+2. **Request con script BDD**. Abre **[INT-01] Validar el formato del DNI en v1**, envíalo y selecciona **Scripts › Post-response**. Deja visibles el método `GET`, la ruta, los comentarios `// GIVEN`, `// WHEN`, `// THEN` y las líneas con `pm.test()` y `pm.expect()`. Mantén visible **400 Bad Request** y, si cabe, **Test Results** con ambas pruebas aprobadas.
 
 Oculta el editor del entorno y las cabeceras con cookies o tokens antes de capturar. Las dos capturas están pendientes de obtener desde la interfaz de Postman.
 
-## Resultado de las verificaciones
+## Resultados históricos
 
 | Alcance | Resultado |
 | --- | --- |

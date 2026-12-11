@@ -162,6 +162,7 @@ COMPONENTES = {
         ))),
     ),
     "Portada": objeto(
+        demo_habilitada=BOOLEANO,
         metricas=objeto(convocatorias_activas=ENTERO, carreras_cubiertas=ENTERO, indice_transparencia=ENTERO,
                         empresas_participantes=ENTERO, vistas=ENTERO),
         categorias=arreglo(objeto(label=TEXTO, icono=TEXTO, conteo=ENTERO)),
@@ -210,6 +211,9 @@ registrar("auth/refresh/", "POST", "AUTH-03", "Rotar el refresh token", objeto(a
           rol="publica", entrada=autenticacion.PeticionRefresh, errores=(400, 401), ejemplo={"refresh": "<refresh>"})
 registrar("auth/logout/", "POST", "AUTH-04", "Revocar el refresh token", None, rol="publica", exito=204,
           entrada=autenticacion.PeticionRefresh, errores=(400, 401))
+registrar("auth/demo/", "POST", "AUTH-05", "Autenticar una cuenta sintética en desarrollo", "Tokens", rol="publica",
+          entrada=autenticacion.CredencialesDemo, errores=(400, 401, 404),
+          ejemplo={"rol": "egresado", "password": "<contraseña de demostración>"})
 registrar("usuarios/me/", "GET", "USR-01", "Leer la identidad autenticada", "Cuenta")
 registrar("usuarios/me/perfil/", "GET", "USR-02", "Leer el perfil de talento", "Perfil", rol="egresado")
 registrar("usuarios/me/perfil/", "PUT", "USR-03", "Completar el perfil y otorgar consentimiento", "Perfil",

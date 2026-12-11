@@ -44,6 +44,9 @@ services:
       DATABASE_URL: postgresql://conecta:conecta@db:5432/conecta_unsa
       EMAIL_BACKEND: django.core.mail.backends.console.EmailBackend
       DEMO_MODE: ${DEMO_MODE:-True}
+      FRONTEND_DEMO_LOGIN: ${FRONTEND_DEMO_LOGIN:-True}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-}
+      FRONTEND_URL: ${FRONTEND_URL:-/}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
@@ -53,7 +56,7 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "scripts/smoke_http.py", "/api/v1/inicio/"]
+      test: ["CMD", "python", "scripts/smoke_http.py", "/", "/api/v1/inicio/"]
       interval: 5s
       timeout: 4s
       retries: 12

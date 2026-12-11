@@ -4,6 +4,7 @@ import { dashboardEmpresa, editorConvocatoria, formConvocatoria, perfilEmpresa, 
 import { detalle, feed, listaConvocatorias } from "./ofertas.js";
 import { avisoVista, notificaciones } from "./avisos.js";
 import { bandeja, revisar } from "./gestion.js";
+import { ayuda, informacion } from "./informacion.js";
 import { aviso, registrarError } from "./ui.js";
 import { html, texto } from "./marcado.js";
 import { v_partials_sidebar_por_rol } from "./componentes-vista.js";
@@ -19,10 +20,12 @@ const rutas = [
   [/^google$/, null, google],
   [/^registro$/, null, registroEmpresa],
   [/^registro\/exito$/, null, registroExito],
+  [/^(como-funciona|privacidad|terminos)$/, null, informacion],
   [/^credenciales-publicas\/([\w-]+)$/, null, credencialPublica],
   [/^perfil$/, "egresado", perfil],
   [/^credencial$/, "egresado", credencialPropia],
   [/^feed$/, "egresado", feed],
+  [/^ayuda$/, "egresado", ayuda],
   [/^(guardadas|historial)$/, "egresado", listaConvocatorias],
   [/^empresa$/, "reclutador", dashboardEmpresa],
   [/^empresa\/perfil$/, "reclutador", perfilEmpresa],
@@ -41,7 +44,7 @@ let mensajeSiguiente = "";
 function contexto(cuenta, ruta, campana) {
   return {
     destino: ubicacion(cuenta), ruta_filtros: "#/" + ruta,
-    vn: ruta === "" ? "core:home" : "",
+    vn: { "": "core:home", "como-funciona": "core:como_funciona" }[ruta] ?? "",
     user: { is_authenticated: Boolean(cuenta) },
     request: { user: { perfil: { rol: cuenta?.rol }, get_full_name: cuenta?.nombre_visible }, GET: {} },
     ...campana,
@@ -216,7 +219,13 @@ document.querySelector("[data-salto]").addEventListener("click", (evento) => {
 
 window.addEventListener("hashchange", renderizar);
 window.addEventListener("sesion-caducada", () => irALogin("La sesión ha vencido. Vuelve a iniciar sesión."));
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => undefined);
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").then(async () => {
+    const rutaAnterior = new URL("./app/", location.href);
+    const anterior = await navigator.serviceWorker.getRegistration(rutaAnterior);
+    if (anterior?.scope === rutaAnterior.href) await anterior.unregister();
+  }).catch(() => undefined);
+}
 
 window.Alpine?.data("perfilDni", perfilDni);
 window.Alpine?.data("formConvocatoria", formConvocatoria);

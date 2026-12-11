@@ -107,6 +107,8 @@ export function estatico(ruta) {
 
 const rutas = {
   "core:home": "#/", "usuarios:login": "#/login", "usuarios:logout": "#/salir",
+  "core:como_funciona": "#/como-funciona", "core:privacidad": "#/privacidad", "core:terminos": "#/terminos",
+  "usuarios:ayuda": "#/ayuda",
   "usuarios:dashboard": "#/feed", "usuarios:perfil": "#/perfil", "usuarios:credencial_config": "#/credencial",
   "usuarios:guardadas": "#/guardadas", "usuarios:historial": "#/historial",
   "empresas:registro": "#/registro", "empresas:dashboard": "#/empresa", "empresas:editar_perfil": "#/empresa/perfil",
@@ -115,12 +117,10 @@ const rutas = {
   "notificaciones:institucionales": "#/comunicados",
   "convocatorias:detalle": "#/convocatorias/", "empresas:editar": "#/empresa/convocatorias/",
   "core:revisar_convocatoria": "#/moderacion/", "usuarios:credencial_publica": "#/credenciales-publicas/",
-  pwa_manifest: "./manifest.webmanifest",
 };
 
 const rutasDjango = {
-  "core:como_funciona": "/como-funciona/", "core:privacidad": "/privacidad/", "core:terminos": "/terminos/",
-  "usuarios:ayuda": "/usuarios/ayuda/", admin: "/admin/", "admin:index": "/admin/",
+  admin: "/admin/", "admin:index": "/admin/",
   account_reset_password: "/accounts/password/reset/",
   google_login: "/accounts/google/login/?next=%2Ffrontend%2Fcontinuar%2F",
 };
@@ -136,6 +136,8 @@ export function url(contexto, nombre, id) {
 }
 
 const menus = {
+  "/como-funciona/": "#/como-funciona", "/privacidad/": "#/privacidad", "/terminos/": "#/terminos",
+  "/usuarios/ayuda/": "#/ayuda",
   "/usuarios/dashboard/": "#/feed", "/usuarios/perfil/": "#/perfil", "/usuarios/guardadas/": "#/guardadas",
   "/usuarios/historial/": "#/historial", "/notificaciones/": "#/notificaciones",
   "/notificaciones/institucionales/": "#/comunicados", "/empresas/dashboard/": "#/empresa",
@@ -144,10 +146,12 @@ const menus = {
 };
 
 export function rutaMenu(ruta) {
+  if (ruta?.startsWith("#/")) return ruta;
   return menus[ruta] ?? destinoSeguro(ruta);
 }
 
 export function rutaAviso(ruta) {
+  if (/^\/#\/[a-z0-9/-]+$/.test(ruta)) return ruta.slice(1);
   const segura = destinoSeguro(ruta);
   if (!segura) return "";
   const url = new URL(segura);
@@ -163,5 +167,5 @@ export function rutaAviso(ruta) {
     const id = url.pathname.match(patron)?.[1];
     if (id) return prefijo + id;
   }
-  return ["/como-funciona/", "/privacidad/", "/terminos/", "/usuarios/ayuda/"].includes(url.pathname) ? segura : "";
+  return "";
 }

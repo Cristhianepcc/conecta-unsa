@@ -20,3 +20,15 @@ Feature: Validación de identidad académica v1
     When se envía GET /api/v1/integraciones/validar-dni/?dni={{dni_no_encontrado}}
     Then la respuesta tiene estado HTTP 403
     And el error indica que el rol carece de permiso
+
+  Scenario: [INT-01] Informar un DNI sin coincidencia
+    Given un egresado autenticado y un DNI de prueba ausente
+    When se envía GET /api/v1/integraciones/validar-dni/?dni={{dni_no_encontrado}}
+    Then la respuesta tiene estado HTTP 200
+    And el resultado contiene solo el estado no_encontrado
+
+  Scenario: [INT-01] Denegar el padrón sin JWT
+    Given un cliente sin JWT
+    When se envía GET /api/v1/integraciones/validar-dni/?dni={{dni_no_encontrado}}
+    Then la respuesta tiene estado HTTP 401
+    And el error indica que falta autenticación

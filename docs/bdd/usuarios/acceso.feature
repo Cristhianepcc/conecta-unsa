@@ -78,3 +78,12 @@ Feature: Acceso a CONECTA UNSA
     When se envía GET /api/v1/usuarios/me/
     Then la respuesta tiene estado HTTP 401
     And el error indica que falta autenticación
+
+  Scenario: [AUTH-05] Denegar el acceso demo fuera del entorno habilitado
+    Given un despliegue con el acceso demo deshabilitado
+    When se envía POST /api/v1/auth/demo/ con el siguiente JSON
+      """
+      {"rol":"admin","password":"valor-sintetico-de-prueba"}
+      """
+    Then la respuesta tiene estado HTTP 404
+    And el recurso no está disponible y no emite tokens

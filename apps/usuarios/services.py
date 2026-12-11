@@ -1,4 +1,4 @@
-"""Ruteo de rol post-login (auth-roles.md §2).
+"""Resolución de roles, consentimiento y perfil de talento.
 
 Regla de seguridad: el rol lo decide la **identidad**, no la pestaña elegida.
 - admin  → SOLO si el correo está en AdminAllowlist (NFR-SEC-4).
@@ -11,14 +11,6 @@ from django.utils import timezone
 from apps.core.aplicacion.configuracion import admin_autorizado
 
 from .models import ROL_ADMIN, ROL_EGRESADO, ROL_RECLUTADOR, Perfil
-
-# Destino (nombre de URL) por rol.
-DESTINO_POR_ROL = {
-    ROL_ADMIN: "core:panel_admin",
-    ROL_RECLUTADOR: "empresas:dashboard",
-    ROL_EGRESADO: "usuarios:dashboard",
-}
-
 
 def asegurar_perfil(user) -> Perfil:
     """Devuelve (creando si hace falta) el Perfil del usuario."""
@@ -46,18 +38,6 @@ def resolver_rol(user) -> str:
         perfil.rol = ROL_EGRESADO
         perfil.save(update_fields=["rol"])
     return ROL_EGRESADO
-
-
-def resolver_rol_y_destino(user) -> str:
-    """Devuelve el nombre de URL al que enrutar al usuario tras autenticarse."""
-    rol = resolver_rol(user)
-    perfil = user.perfil
-
-    # Egresado en su primer ingreso → completar perfil (consentimiento + datos académicos).
-    if rol == ROL_EGRESADO and not perfil.perfil_completo:
-        return "usuarios:completar_perfil"
-
-    return DESTINO_POR_ROL.get(rol, "usuarios:dashboard")
 
 
 def registrar_consentimiento(perfil: Perfil, matching: bool = False) -> None:

@@ -143,15 +143,6 @@ def registrar_vista(usuario_id, convocatoria_id):
     )
 
 
-def alternar_guardado(usuario_id, convocatoria_id):
-    guardada, creada = InteraccionConvocatoria.objects.get_or_create(
-        usuario_id=usuario_id, convocatoria_id=convocatoria_id, tipo=INTERACCION_GUARDADA,
-    )
-    if not creada:
-        guardada.delete()
-    return creada
-
-
 def ids_guardados(usuario_id):
     return set(InteraccionConvocatoria.objects.filter(
         usuario_id=usuario_id, tipo=INTERACCION_GUARDADA

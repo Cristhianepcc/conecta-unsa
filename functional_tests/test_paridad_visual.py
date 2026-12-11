@@ -27,9 +27,10 @@ from apps.taxonomia.models import Carrera
 from apps.usuarios.models import Credencial, PerfilTalento
 from apps.usuarios.services import resolver_rol
 from conecta_unsa.api.test_autenticacion import sesion_social
+from conecta_unsa.frontend import RECURSOS
 
 
-@skipUnless(os.getenv("BLOQUE9_CAPTURAS"), "Define BLOQUE9_CAPTURAS para producir evidencia visual.")
+@skipUnless(os.getenv("FRONTEND_CAPTURAS"), "Define FRONTEND_CAPTURAS para producir evidencia visual.")
 @override_settings(DEMO_MODE=False)
 class CapturasParidad(StaticLiveServerTestCase):
     def setUp(self):
@@ -92,47 +93,41 @@ class CapturasParidad(StaticLiveServerTestCase):
         Notificacion.objects.create(usuario=self.talento, mensaje="Comunicado de ejemplo para la comunidad.")
         Notificacion.objects.create(usuario=self.talento, tipo="observada", mensaje="Aviso operativo de ejemplo.")
         self.sesiones = {u.pk: sesion_social(u)[0] for u in (self.talento, self.nuevo, self.admin)}
-        from django.test import Client
-        cliente = Client()
-        cliente.force_login(self.empresa)
-        self.sesiones[self.empresa.pk] = cliente
 
     def traza_paginas(self):
         pub, pend, obs = self.publicada.pk, self.pendiente.pk, self.observada.pk
         return [
-            ("portada", "/", "", None, "Encuentra"),
-            ("acceso", "/usuarios/login/", "login", None, "Iniciar sesión"),
-            ("registro", "/empresas/registro/", "registro", None, "Registra"),
-            ("alta-perfil", "/usuarios/completar-perfil/", "perfil", self.nuevo, "Completa"),
-            ("feed", "/usuarios/dashboard/", "feed", self.talento, "convocatoria"),
-            ("preferencias", "/usuarios/perfil/", "perfil", self.talento, "Preferencias"),
-            ("credenciales", "/usuarios/perfil/credencial-publica/", "credencial", self.talento, "Credencial"),
-            ("credencial-publica", "/usuarios/credencial/talento-visual/", "credenciales-publicas/talento-visual", None, "Talento"),
-            ("detalle", f"/convocatorias/{pub}/", f"convocatorias/{pub}", self.talento, "Analista de ingeniería"),
-            ("guardadas", "/usuarios/guardadas/", "guardadas", self.talento, "guardadas"),
-            ("historial", "/usuarios/historial/", "historial", self.talento, "Historial"),
-            ("empresa", "/empresas/dashboard/", "empresa", self.empresa, "Organización de Ejemplo"),
-            ("perfil-empresa", "/empresas/perfil/", "empresa/perfil", self.empresa, "perfil"),
-            ("publicar", "/empresas/publicar/", "empresa/convocatorias/nueva", self.empresa, "Publicar convocatoria"),
-            ("editar", f"/empresas/convocatoria/{obs}/editar/", f"empresa/convocatorias/{obs}", self.empresa, "Corregir convocatoria"),
-            ("notificaciones", "/notificaciones/", "notificaciones", self.talento, "Notificaciones"),
-            ("comunicados", "/notificaciones/institucionales/", "comunicados", self.talento, "institucionales"),
-            ("administracion", "/panel-admin/", "moderacion", self.admin, "Asistencia de proyectos"),
-            ("revision", f"/panel-admin/convocatoria/{pend}/", f"moderacion/{pend}", self.admin, "Asistencia de proyectos"),
+            ("portada", "", None, "Encuentra"),
+            ("acceso", "login", None, "Iniciar sesión"),
+            ("registro", "registro", None, "Registra"),
+            ("alta-perfil", "perfil", self.nuevo, "Completa"),
+            ("feed", "feed", self.talento, "convocatoria"),
+            ("preferencias", "perfil", self.talento, "Preferencias"),
+            ("credenciales", "credencial", self.talento, "Credencial"),
+            ("credencial-publica", "credenciales-publicas/talento-visual", None, "Talento"),
+            ("detalle", f"convocatorias/{pub}", self.talento, "Analista de ingeniería"),
+            ("guardadas", "guardadas", self.talento, "guardadas"),
+            ("historial", "historial", self.talento, "Historial"),
+            ("empresa", "empresa", self.empresa, "Organización de Ejemplo"),
+            ("perfil-empresa", "empresa/perfil", self.empresa, "perfil"),
+            ("publicar", "empresa/convocatorias/nueva", self.empresa, "Publicar convocatoria"),
+            ("editar", f"empresa/convocatorias/{obs}", self.empresa, "Corregir convocatoria"),
+            ("notificaciones", "notificaciones", self.talento, "Notificaciones"),
+            ("comunicados", "comunicados", self.talento, "institucionales"),
+            ("administracion", "moderacion", self.admin, "Asistencia de proyectos"),
+            ("revision", f"moderacion/{pend}", self.admin, "Asistencia de proyectos"),
         ]
 
-    def navegar(self, ruta, usuario, resto, api=False):
-        self.chrome.get(self.live_server_url + "/static/img/pwa/icon-192.png")
+    def navegar(self, usuario, resto):
+        self.chrome.get(self.live_server_url + "/icon-192.png")
         self.chrome.delete_all_cookies()
-        if usuario:
+        if usuario and usuario != self.empresa:
             for nombre, cookie in self.sesiones[usuario.pk].cookies.items():
                 self.chrome.add_cookie({"name": nombre, "value": cookie.value, "path": "/"})
-        if not api:
-            self.chrome.get(self.live_server_url + ruta)
-        elif not usuario:
-            self.chrome.get(self.live_server_url + "/app/#/" + resto)
+        if not usuario:
+            self.chrome.get(self.live_server_url + "/#/" + resto)
         elif usuario == self.empresa:
-            self.chrome.get(self.live_server_url + "/app/#/login")
+            self.chrome.get(self.live_server_url + "/#/login")
             self.espera.until(lambda d: d.find_element(By.CSS_SELECTOR, "[role=tab][data-puerta=empresa]")).click()
             self.espera.until(lambda d: d.find_element(By.NAME, "username").is_displayed())
             self.chrome.find_element(By.NAME, "username").send_keys(usuario.username)
@@ -142,7 +137,7 @@ class CapturasParidad(StaticLiveServerTestCase):
             self.espera.until(lambda d: d.current_url.endswith("#/empresa"))
             self.chrome.execute_script("location.hash = arguments[0]", "/" + resto)
         else:
-            self.chrome.get(self.live_server_url + "/app/#/google")
+            self.chrome.get(self.live_server_url + "/#/google")
             self.espera.until(lambda d: not d.current_url.endswith("#/google"))
             self.chrome.execute_script("location.hash = arguments[0]", "/" + resto)
 
@@ -171,7 +166,7 @@ class CapturasParidad(StaticLiveServerTestCase):
                 clase, destino = "puente institucional", url.path
             elif url.path.startswith("/media/"):
                 clase, destino = "archivo multimedia", url.path
-            elif url.path.startswith(("/app/", "/static/")) or url.path == "/favicon.ico":
+            elif url.path.startswith("/static/") or url.path in ("/", "/favicon.ico") or url.path[1:] in RECURSOS:
                 clase, destino = "recurso estático", url.path
             else:
                 clase, destino = "otra navegación local", url.path
@@ -179,22 +174,20 @@ class CapturasParidad(StaticLiveServerTestCase):
         return [{"clase": c, "metodo": m, "ruta": r} for c, m, r in sorted(peticiones)]
 
     def test_capturas(self):
-        salida = Path(os.environ["BLOQUE9_CAPTURAS"])
+        salida = Path(os.environ["FRONTEND_CAPTURAS"])
         salida.mkdir(parents=True, exist_ok=True)
         evidencia = []
         traza = {}
-        api = os.getenv("BLOQUE9_API") == "1"
         for pantalla, ancho, alto in (("escritorio", 1360, 960), ("movil", 390, 844)):
             self.chrome.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
                 "width": ancho, "height": alto, "deviceScaleFactor": 1, "mobile": pantalla == "movil",
             })
-            for nombre, ruta, resto, usuario, texto in self.traza_paginas():
+            for nombre, resto, usuario, texto in self.traza_paginas():
                 with self.subTest(pantalla=pantalla, pagina=nombre):
-                    # Las vistas HTML marcan el buzón al abrirlo. Cada captura inicia con el mismo estado.
                     Notificacion.objects.update(leido=False)
                     self.restaurar_interacciones()
                     self.chrome.get_log("performance")
-                    self.navegar(ruta, usuario, resto, api)
+                    self.navegar(usuario, resto)
                     self.espera.until(lambda d: texto.casefold() in d.find_element(By.TAG_NAME, "body").text.casefold(),
                                      f"{nombre}: {texto}")
                     datos_visibles = {
@@ -216,7 +209,7 @@ class CapturasParidad(StaticLiveServerTestCase):
                     self.chrome.execute_async_script("const done=arguments[0]; document.fonts.ready.then(() => done());")
                     self.espera.until(lambda d: d.execute_script("return Boolean(window.Alpine && window.lucide && window.tailwind)"),
                                      "Bibliotecas visuales no cargadas")
-                    if api and nombre in ("publicar", "editar"):
+                    if nombre in ("publicar", "editar"):
                         self.espera.until(lambda d: "%" in d.find_element(By.CSS_SELECTOR, "[data-puntaje]").text)
                     self.chrome.execute_async_script("const done=arguments[0]; requestAnimationFrame(() => requestAnimationFrame(() => done()));")
                     metricas = self.chrome.execute_script("""
@@ -231,11 +224,10 @@ class CapturasParidad(StaticLiveServerTestCase):
                         self.assertLessEqual(metricas["anchoDocumento"], ancho)
                     archivo = f"{nombre}-{pantalla}.png"
                     self.assertTrue(self.chrome.save_screenshot(str(salida / archivo)))
-                    evidencia.append({"captura": archivo, "ruta": ruta if not api else "#/" + resto, **metricas})
+                    evidencia.append({"captura": archivo, "ruta": "#/" + resto, **metricas})
                     traza[archivo] = self.peticiones()
-                    if api:
-                        self.assertFalse([p for p in traza[archivo] if p["clase"] == "otra navegación local"])
-                        if nombre == "credencial-publica":
-                            self.assertTrue(self.chrome.find_elements(By.CSS_SELECTOR, "[data-qr] svg"))
+                    self.assertFalse([p for p in traza[archivo] if p["clase"] == "otra navegación local"])
+                    if nombre == "credencial-publica":
+                        self.assertTrue(self.chrome.find_elements(By.CSS_SELECTOR, "[data-qr] svg"))
         (salida / "peticiones.json").write_text(json.dumps(traza, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (salida / "medidas.json").write_text(json.dumps(evidencia, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

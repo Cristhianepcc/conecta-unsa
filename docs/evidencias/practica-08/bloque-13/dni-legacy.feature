@@ -1,4 +1,5 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
+# Evidencia histórica del adaptador retirado. La aceptación vigente usa INT-01.
 @existente @integraciones
 Feature: Validación de DNI existente
   Módulo Integraciones. Contrato que usa el backend actual.

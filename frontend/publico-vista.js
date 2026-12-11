@@ -86,18 +86,30 @@ export function v_usuarios_login_content(s) {
         <p class="mt-3 text-xs text-slate-400">El personal administrativo también ingresa con Google;
           el sistema lo reconoce automáticamente.</p>
         <a class="mt-3 inline-block text-xs text-granate-700 hover:underline" href="#/google">Tengo una sesión institucional iniciada</a>
-
-
+        ${s.demo ? `
+        <details class="mt-4 rounded-lg border border-slate-200 p-3 text-sm">
+          <summary class="cursor-pointer font-medium text-slate-700">Acceso de demostración</summary>
+          <form method="post" data-accion="login-demo" class="mt-3 space-y-3">
+            <div class="campo">
+              <label for="demo-rol">Cuenta de demostración</label>
+              <select id="demo-rol" name="rol">
+                <option value="egresado">Egresado</option>
+                <option value="admin">Moderación</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="demo-clave">Contraseña de demostración</label>
+              <input id="demo-clave" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="rounded-lg bg-granate-700 px-4 py-2 font-medium text-white">Entrar a la demostración</button>
+          </form>
+        </details>
+        ` : ""}
       </div>
 
       <!-- Puerta Empresa: usuario / contraseña -->
       <div x-show="puerta==='empresa'" x-cloak class="mt-7">
 
-        ${(truth(s.error_empresa)) ? `
-        <div class="mb-4 flex items-center gap-2 rounded-lg border border-peligro/30 bg-peligro/5 px-3 py-2.5 text-sm text-peligro" role="alert">
-          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i> ${texto(s.error_empresa)}
-        </div>
-        ` : ``}
         <form method="post" data-accion="login-empresa" class="space-y-4">
 
           ${repetir(s.form_empresa, (fila30, j30) => `

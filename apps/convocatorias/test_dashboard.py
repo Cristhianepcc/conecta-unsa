@@ -6,6 +6,8 @@ from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
+from rest_framework.test import APIClient
+from apps.usuarios.infraestructura.jwt import emitir
 
 from apps.core import constants
 from apps.empresas.models import ESTADO_ACTIVA, Empresa
@@ -50,7 +52,8 @@ class BaseDashboard(TestCase):
         talento.carrera_id = (carrera or self.sistemas).pk
         talento.estado_academico = "egresado"
         talento.save()
-        self.client.force_login(user)
+        self.client = APIClient()
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + emitir(user)["access"])
         return user
 
 
@@ -60,7 +63,7 @@ class FeedTests(BaseDashboard):
         self._conv("Para Sistemas", [self.sistemas])
         self._conv("Para Medicina", [self.medicina])
         self._login_egresado(self.sistemas)
-        resp = self.client.get(reverse("usuarios:dashboard"))
+        resp = self.client.get(reverse("api_v1:matching-feed"))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "Para Sistemas")
         self.assertNotContains(resp, "Para Medicina")
@@ -68,18 +71,19 @@ class FeedTests(BaseDashboard):
     def test_ca2__tarjeta_muestra_transparencia(self):
         self._conv("Para Sistemas", [self.sistemas])
         self._login_egresado(self.sistemas)
-        resp = self.client.get(reverse("usuarios:dashboard"))
-        self.assertContains(resp, "70%")
+        resp = self.client.get(reverse("api_v1:matching-feed"))
+        fila, = resp.json()["data"]["items"]
+        self.assertEqual(fila["convocatoria"]["transparencia_pct"], 70)
 
 
 class PostularTests(BaseDashboard):
-    def test_ca3__postular_redirige_y_registra_vista(self):
+    def test_ca3__postular_entrega_destino_y_registra_vista(self):
         """CA-3: postular redirige al medio externo y registra la vista."""
         conv = self._conv("Empleo", [self.sistemas])
         user = self._login_egresado(self.sistemas)
-        resp = self.client.get(reverse("convocatorias:postular", args=[conv.id]))
-        self.assertEqual(resp.status_code, 302)
-        self.assertEqual(resp.url, "https://acme.pe/aplica")
+        resp = self.client.post(reverse("api_v1:postulacion", args=[conv.id]), {}, format="json")
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["data"]["destino"], "https://acme.pe/aplica")
         self.assertTrue(
             InteraccionConvocatoria.objects.filter(
                 usuario=user, convocatoria=conv, tipo=INTERACCION_VISTA
@@ -89,7 +93,7 @@ class PostularTests(BaseDashboard):
     def test_ca3__ver_detalle_registra_vista(self):
         conv = self._conv("Empleo", [self.sistemas])
         user = self._login_egresado(self.sistemas)
-        self.client.get(reverse("convocatorias:detalle", args=[conv.id]))
+        self.client.get(reverse("api_v1:convocatoria", args=[conv.id]))
         self.assertIn(conv, list(historial_de(user)))
 
     def test_ca3__postular_por_correo_abre_mailto(self):
@@ -98,9 +102,9 @@ class PostularTests(BaseDashboard):
         conv.medio_postulacion = "rrhh@empresa.pe"
         conv.save(update_fields=["medio_postulacion"])
         self._login_egresado(self.sistemas)
-        resp = self.client.get(reverse("convocatorias:postular", args=[conv.id]))
-        self.assertEqual(resp.status_code, 302)
-        self.assertTrue(resp.url.startswith("mailto:rrhh@empresa.pe?subject="))
+        resp = self.client.post(reverse("api_v1:postulacion", args=[conv.id]), {}, format="json")
+        self.assertEqual(resp.status_code, 200)
+        self.assertTrue(resp.json()["data"]["destino"].startswith("mailto:rrhh@empresa.pe?subject="))
 
 
 class GuardarTests(BaseDashboard):
@@ -109,18 +113,17 @@ class GuardarTests(BaseDashboard):
         conv = self._conv("Empleo", [self.sistemas])
         user = self._login_egresado(self.sistemas)
 
-        self.client.post(reverse("convocatorias:guardar", args=[conv.id]))
+        self.client.put(reverse("api_v1:guardado", args=[conv.id]), {"guardada": True}, format="json")
         self.assertTrue(esta_guardada(user, conv))
         self.assertIn(conv, list(guardadas_de(user)))
 
-        # Toggle: guardar de nuevo la quita.
-        self.client.post(reverse("convocatorias:guardar", args=[conv.id]))
+        self.client.put(reverse("api_v1:guardado", args=[conv.id]), {"guardada": False}, format="json")
         self.assertFalse(esta_guardada(user, conv))
 
     def test_ca4__historial_y_guardadas_paginas(self):
         conv = self._conv("Empleo", [self.sistemas])
         self._login_egresado(self.sistemas)
-        self.client.post(reverse("convocatorias:guardar", args=[conv.id]))
-        self.assertContains(self.client.get(reverse("usuarios:guardadas")), "Empleo")
-        self.client.get(reverse("convocatorias:detalle", args=[conv.id]))
-        self.assertContains(self.client.get(reverse("usuarios:historial")), "Empleo")
+        self.client.put(reverse("api_v1:guardado", args=[conv.id]), {"guardada": True}, format="json")
+        self.assertContains(self.client.get(reverse("api_v1:guardadas")), "Empleo")
+        self.client.get(reverse("api_v1:convocatoria", args=[conv.id]))
+        self.assertContains(self.client.get(reverse("api_v1:historial")), "Empleo")

@@ -396,6 +396,52 @@ paths:
           description: Permiso insuficiente o CSRF inválido
       summary: Aprobar pendientes limpias en lote
       description: Requiere rol admin derivado en el servidor.
+  /api/v1/auth/demo/:
+    post:
+      operationId: AUTH-05
+      tags:
+      - AUTH
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CredencialesDemo'
+            example:
+              rol: egresado
+              password: <contraseña de demostración>
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Tokens'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Autenticar una cuenta sintética en desarrollo
+      description: Operación pública.
   /api/v1/auth/empresa/:
     post:
       operationId: AUTH-01
@@ -2132,6 +2178,27 @@ components:
           maxLength: 254
         discapacidad:
           type: boolean
+    CredencialesDemo:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        rol:
+          enum:
+          - egresado
+          - admin
+          type: string
+          description: |-
+            * `egresado` - egresado
+            * `admin` - admin
+          x-spec-enum-id: 88254b292edf677f
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 4096
+      required:
+      - password
+      - rol
     CredencialesEmpresa:
       type: object
       description: Valida campos explícitos, incluidos los que intentan escribir datos
@@ -3907,6 +3974,8 @@ components:
     Portada:
       type: object
       properties:
+        demo_habilitada:
+          type: boolean
         metricas:
           type: object
           properties:
@@ -3970,6 +4039,7 @@ components:
           - areas
           - vistas
       required:
+      - demo_habilitada
       - metricas
       - categorias
       - destacadas

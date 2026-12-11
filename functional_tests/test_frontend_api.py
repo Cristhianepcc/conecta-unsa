@@ -14,6 +14,7 @@ from unittest.mock import patch
 from urllib.parse import urlsplit
 
 from django.conf import settings
+from django.core import mail
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.core.management import call_command
@@ -36,6 +37,7 @@ from apps.empresas.models import Empresa, Reclutador
 from apps.notificaciones.models import Notificacion
 from apps.taxonomia.models import Carrera
 from conecta_unsa.api.test_autenticacion import sesion_social
+from conecta_unsa.frontend import RECURSOS
 
 
 class FrontendMountTests(TestCase):
@@ -44,11 +46,11 @@ class FrontendMountTests(TestCase):
         FRONTEND_URL="http://127.0.0.1:5173/",
     )
     def test_shell_y_cors_explicito(self):
-        shell = self.client.get("/app/")
+        shell = self.client.get("/")
         self.assertEqual(shell.status_code, 200)
         self.assertIn(b"./app.js", b"".join(shell.streaming_content))
         self.assertIn("no-store", shell.headers["Cache-Control"])
-        self.assertEqual(self.client.get("/app/README.md").status_code, 404)
+        self.assertEqual(self.client.get("/README.md").status_code, 404)
         puente = self.client.get("/frontend/continuar/")
         self.assertEqual(puente.url, "http://127.0.0.1:5173/#/google")
         for origen in ("http://127.0.0.1:5173", "https://otro.example.invalid"):
@@ -61,6 +63,45 @@ class FrontendMountTests(TestCase):
                 )
                 self.assertEqual(respuesta.headers.get("Access-Control-Allow-Origin"),
                                  origen if origen == "http://127.0.0.1:5173" else None)
+
+    @override_settings(FRONTEND_URL="/")
+    def test_recursos_root_y_compatibilidad_solo_de_lectura(self):
+        for ruta, destino in (
+            ("/app/", "/"),
+            ("/usuarios/credencial/compartida-42/", "/#/credenciales-publicas/compartida-42"),
+            ("/convocatorias/42/", "/#/convocatorias/42"),
+            ("/privacidad/", "/#/privacidad"),
+        ):
+            with self.subTest(ruta=ruta):
+                self.assertRedirects(self.client.get(ruta), destino, fetch_redirect_response=False)
+                self.assertEqual(self.client.post(ruta).status_code, 405)
+        for ruta in ("/api/validar-dni/", "/usuarios/demo/admin/", "/convocatorias/42/guardar/"):
+            self.assertEqual(self.client.get(ruta).status_code, 404)
+        for recurso in RECURSOS:
+            with self.subTest(recurso=recurso):
+                respuesta = self.client.get("/" + recurso)
+                self.assertEqual(respuesta.headers["Content-Type"], RECURSOS[recurso])
+                self.assertTrue(b"".join(respuesta.streaming_content))
+        self.assertEqual(self.client.get("/admin/login/").status_code, 200)
+
+    @override_settings(FRONTEND_URL="/")
+    def test_recuperacion_restablece_password_y_regresa_al_frontend(self):
+        usuario = get_user_model().objects.create_user("recuperacion", email="recupera@example.invalid",
+                                                       password="clave-anterior-pruebas")
+        respuesta = self.client.post("/accounts/password/reset/", {"email": usuario.email})
+        self.assertEqual(respuesta.status_code, 302)
+        self.assertEqual(len(mail.outbox), 1)
+        enlace = next(palabra for palabra in mail.outbox[0].body.split()
+                      if "/accounts/password/reset/key/" in palabra)
+        formulario = self.client.get(urlsplit(enlace).path, follow=True)
+        self.assertEqual(formulario.status_code, 200)
+        nueva = token_urlsafe(24)
+        destino = formulario.redirect_chain[-1][0]
+        confirmado = self.client.post(destino, {"password1": nueva, "password2": nueva}, follow=True)
+        self.assertContains(confirmado, "Volver a Conecta UNSA")
+        usuario.refresh_from_db()
+        self.assertTrue(usuario.check_password(nueva))
+        self.assertRedirects(self.client.get("/frontend/acceso/"), "/#/login", fetch_redirect_response=False)
 
     def test_cierre_del_puente_requiere_csrf_y_limpia_sesion_django(self):
         cliente = Client(enforce_csrf_checks=True)
@@ -134,7 +175,7 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
                 campo.send_keys(valor)
 
     def abrir(self, ruta=""):
-        self.driver.get(self.live_server_url + "/app/#/" + ruta)
+        self.driver.get(self.live_server_url + "/#/" + ruta)
 
     def iniciar_google(self, usuario):
         self.abrir()
@@ -155,9 +196,10 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
             if url.netloc == urlsplit(self.live_server_url).netloc:
                 peticiones.append((peticion["method"], url.path))
         self.assertTrue(set(esperadas).issubset(peticiones), f"Se observaron {peticiones}")
-        prefijos = ("/api/v1/", "/app/", "/static/", "/frontend/seguridad/")
+        prefijos = ("/api/v1/", "/static/", "/frontend/seguridad/")
         ajenas = [(metodo, ruta) for metodo, ruta in peticiones
-                  if ruta not in ("/favicon.ico",) and not ruta.startswith(prefijos)]
+                  if ruta not in ("/", "/favicon.ico")
+                  and ruta.removeprefix("/") not in RECURSOS and not ruta.startswith(prefijos)]
         self.assertEqual(ajenas, [], "El recorrido debe utilizar las rutas REST para los datos.")
         if self.evidencias:
             carpeta = Path(self.evidencias)
@@ -360,6 +402,63 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         self.api_usada(("POST", "/api/v1/empresas/"), ("POST", "/api/v1/auth/empresa/"),
                        ("GET", "/api/v1/empresas/me/dashboard/"))
 
+    def test_registro_invalido_conserva_los_datos_del_formulario(self):
+        self.abrir("registro")
+        self.pantalla("Registrar empresa")
+        self.llenar({
+            "empresa.ruc": "2090000045", "empresa.razon_social": "Registro inválido",
+            "reclutador.username": "registro_invalido", "reclutador.password1": self.clave,
+            "reclutador.password2": self.clave, "reclutador.nombres": "Equipo", "reclutador.ap_paterno": "Demo",
+        })
+        self.boton("Enviar registro")
+        self.texto("11 dígitos")
+        self.assertEqual(self.driver.find_element(By.NAME, "empresa.ruc").get_attribute("value"), "2090000045")
+        self.assertFalse(Empresa.objects.filter(razon_social="Registro inválido").exists())
+
+    def test_portada_ayuda_y_paginas_legales_en_el_mismo_frontend(self):
+        self.abrir()
+        self.pantalla("Encuentra tu oportunidad ideal")
+        self.texto("EGRESADO / ESTUDIANTE")
+        self.texto("EMPRESA / RECLUTADOR")
+        self.assertTrue(self.driver.find_elements(By.CSS_SELECTOR, 'a[href="mailto:empleabilidad@unsa.edu.pe"]'))
+        recursos = self.driver.execute_async_script("""
+            const done = arguments[0];
+            navigator.serviceWorker.ready.then(async (registro) => {
+              const cache = await caches.open("conecta-frontend-v3");
+              done({scope: registro.scope, rutas: (await cache.keys()).map(req => new URL(req.url).pathname)});
+            }).catch(() => done(null));
+        """)
+        self.assertEqual(recursos["scope"], self.live_server_url + "/")
+        self.assertIn("/app.js", recursos["rutas"])
+        self.assertIn("/icon-512-maskable.png", recursos["rutas"])
+        self.assertTrue(all(ruta == "/" or ruta.removeprefix("/") in RECURSOS for ruta in recursos["rutas"]))
+        for ruta, titulo in (("como-funciona", "Cómo funciona"), ("terminos", "Términos y condiciones"),
+                             ("privacidad", "Política de Privacidad")):
+            self.abrir(ruta)
+            self.pantalla(titulo)
+        self.abrir("ayuda")
+        self.pantalla("Acceso requerido")
+        usuario = get_user_model().objects.create_user("ayuda_talento", email="ayuda.talento@unsa.edu.pe")
+        self.iniciar_google(usuario)
+        self.pantalla("Completa tu perfil")
+        self.driver.execute_script("location.hash = '/ayuda'")
+        self.pantalla("Ayuda")
+        self.texto("¿Qué significa el % de compatibilidad?")
+        self.api_usada(("GET", "/api/v1/inicio/"), ("POST", "/api/v1/auth/institucional/"))
+
+    @override_settings(DEBUG=True, DEMO_MODE=True, FRONTEND_DEMO_LOGIN=True)
+    def test_acceso_demo_con_credenciales_sinteticas(self):
+        usuario = get_user_model().objects.create_user("demo_admin", email="demo.admin@unsa.edu.pe",
+                                                      password=self.clave)
+        AdminAllowlist.objects.create(email=usuario.email)
+        self.abrir("login")
+        self.pantalla("Iniciar sesión")
+        self.driver.find_element(By.CSS_SELECTOR, "details summary").click()
+        self.llenar({"rol": "admin", "password": self.clave})
+        self.boton("Entrar a la demostración")
+        self.pantalla("Bandeja de revisión")
+        self.api_usada(("POST", "/api/v1/auth/demo/"), ("GET", "/api/v1/admin/convocatorias/"))
+
     def test_shell_independiente_consume_api_y_canjea_sesion_en_otro_puerto(self):
         usuario = get_user_model().objects.create_user("talento_origen", email="origen.navegador@unsa.edu.pe")
         sesion, _ = sesion_social(usuario)
@@ -382,7 +481,7 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
                 try:
                     with override_settings(CORS_ALLOWED_ORIGINS=[origen], CSRF_TRUSTED_ORIGINS=[origen],
                                            FRONTEND_URL=origen + "/"):
-                        self.driver.get(self.live_server_url + "/app/")
+                        self.driver.get(self.live_server_url + "/")
                         self.pantalla("Encuentra tu oportunidad ideal")
                         for nombre, valor in sesion.cookies.items():
                             self.driver.add_cookie({"name": nombre, "value": valor.value, "path": "/"})
@@ -399,7 +498,7 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
                         self.wait.until(lambda d: "%" in d.find_element(By.CSS_SELECTOR, "[data-puntaje]").text)
                         self.api_usada(("GET", f"/api/v1/convocatorias/{convocatoria.pk}/edicion/"),
                                        ("POST", "/api/v1/convocatorias/transparencia/"))
-                        self.driver.get(self.live_server_url + "/static/img/pwa/icon-192.png")
+                        self.driver.get(self.live_server_url + "/icon-192.png")
                         for nombre, valor in sesion_admin.cookies.items():
                             self.driver.add_cookie({"name": nombre, "value": valor.value, "path": "/"})
                         self.driver.get(origen + "/#/google")

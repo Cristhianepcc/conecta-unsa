@@ -73,10 +73,10 @@ class EdicionConvocatoria(VistaAPI):
 
     def get(self, request, id):
         try:
-            contexto = editor.contexto_editor(request.actor, id)
+            ficha = editor.ficha_editor(request.actor, id)
         except consultas.NoEncontrada as error:
             raise Http404 from error
-        return datos(convocatoria_gestion(contexto["conv"]))
+        return datos(convocatoria_gestion(ficha))
 
 
 class TransparenciaBorrador(VistaAPI):

@@ -11,6 +11,7 @@ urlpatterns = [
     path("auth/institucional/", autenticacion.Institucional.as_view(), name="auth-institucional"),
     path("auth/refresh/", autenticacion.Renovar.as_view(), name="auth-refresh"),
     path("auth/logout/", autenticacion.Cerrar.as_view(), name="auth-logout"),
+    path("auth/demo/", autenticacion.Demo.as_view(), name="auth-demo"),
     path("usuarios/me/", autenticacion.Identidad.as_view(), name="usuarios-me"),
     path("usuarios/me/perfil/", usuarios.Perfil.as_view(), name="perfil"),
     path("usuarios/me/preferencias/", usuarios.PreferenciasPropias.as_view(), name="preferencias"),

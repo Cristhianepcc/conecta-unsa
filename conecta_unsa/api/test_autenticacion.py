@@ -13,11 +13,12 @@ from django.contrib.messages.storage.fallback import FallbackStorage
 from django.contrib.sessions.backends.db import SessionStore
 from django.db import close_old_connections, connections
 from django.middleware.csrf import get_token
-from django.test import Client, RequestFactory, TestCase, TransactionTestCase
+from django.test import Client, RequestFactory, TestCase, TransactionTestCase, override_settings
 from django.urls import reverse
 
 from apps.core.models import AdminAllowlist
 from apps.empresas.models import Empresa, Reclutador
+from apps.usuarios.aplicacion.demo import CUENTAS_DEMO
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
 
@@ -122,6 +123,46 @@ class AutenticacionTests(TestCase):
         jwt.set_exp(lifetime=timedelta(seconds=-1))
         resp = self.client.get(reverse("api_v1:usuarios-me"), HTTP_AUTHORIZATION=f"Bearer {jwt}")
         self.assertEqual((resp.status_code, resp.json()["error"]["codigo"]), (401, "no_autenticado"))
+
+
+@override_settings(DEBUG=True, DEMO_MODE=True, FRONTEND_DEMO_LOGIN=True)
+class AutenticacionDemoTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        for rol, (username, correo) in CUENTAS_DEMO.items():
+            USUARIO.objects.create_user(username, email=correo, password=CLAVE)
+            if rol == "admin":
+                AdminAllowlist.objects.create(email=correo)
+
+    def ingresar(self, rol, password=CLAVE):
+        return self.client.post(reverse("api_v1:auth-demo"), {"rol": rol, "password": password},
+                                content_type="application/json")
+
+    def test_usa_cuentas_sinteticas_existentes_por_rol_y_emite_solo_jwt(self):
+        self.assertTrue(self.client.get(reverse("api_v1:inicio")).json()["data"]["demo_habilitada"])
+        for rol in CUENTAS_DEMO:
+            with self.subTest(rol=rol):
+                respuesta = self.ingresar(rol)
+                self.assertEqual(respuesta.status_code, 200)
+                self.assertEqual(respuesta.json()["data"]["cuenta"]["rol"], rol)
+                self.assertNotIn(settings.SESSION_COOKIE_NAME, respuesta.cookies)
+        self.assertEqual(self.ingresar("admin", "incorrecta").status_code, 401)
+        self.assertEqual(self.ingresar("reclutador").status_code, 400)
+        AdminAllowlist.objects.all().delete()
+        self.assertEqual(self.ingresar("admin").status_code, 401)
+
+    def test_cada_bandera_desactiva_emision_uso_y_renovacion(self):
+        tokens = self.ingresar("admin").json()["data"]
+        for bandera in ("DEBUG", "DEMO_MODE", "FRONTEND_DEMO_LOGIN"):
+            with self.subTest(bandera=bandera), override_settings(**{bandera: False}):
+                self.assertFalse(self.client.get(reverse("api_v1:inicio")).json()["data"]["demo_habilitada"])
+                self.assertEqual(self.ingresar("admin").status_code, 404)
+                respuesta = self.client.get(reverse("api_v1:usuarios-me"),
+                                            HTTP_AUTHORIZATION=f"Bearer {tokens['access']}")
+                self.assertEqual(respuesta.status_code, 401)
+                renovar = self.client.post(reverse("api_v1:auth-refresh"), {"refresh": tokens["refresh"]},
+                                           content_type="application/json")
+                self.assertEqual(renovar.status_code, 401)
 
 
 class RotacionConcurrenteTests(TransactionTestCase):

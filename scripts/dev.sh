@@ -113,12 +113,12 @@ test_task() {
 dev() {
     web_task bootstrap
     compose up -d --no-deps --no-build --wait --wait-timeout 90 web
-    compose exec -T web python scripts/smoke_http.py / /app/ /api/v1/inicio/
+    compose exec -T web python scripts/smoke_http.py / /app.js /api/v1/inicio/
     local binding port
     binding=$(compose port web 8000 | tr -d '\r')
     port=${binding##*:}
-    printf '\nDjango       http://127.0.0.1:%s/\nFrontend     http://127.0.0.1:%s/app/\nOpenAPI      http://127.0.0.1:%s/api/v1/openapi/\nSwagger UI   http://127.0.0.1:%s/api/v1/swagger/\n' \
-        "$port" "$port" "$port" "$port"
+    printf '\nFrontend     http://127.0.0.1:%s/\nOpenAPI      http://127.0.0.1:%s/api/v1/openapi/\nSwagger UI   http://127.0.0.1:%s/api/v1/swagger/\n' \
+        "$port" "$port" "$port"
 }
 
 case "$command_name" in

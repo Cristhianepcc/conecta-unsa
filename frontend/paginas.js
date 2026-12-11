@@ -1,4 +1,4 @@
-import { api, actualizarCuenta, iniciarEmpresa, iniciarGoogle } from "./api.js";
+import { api, actualizarCuenta, iniciarDemo, iniciarEmpresa, iniciarGoogle } from "./api.js";
 import { html } from "./marcado.js";
 import { aviso, campo, casillas, convocatoriaVista, CREDENCIALES, ESTADOS, etiqueta, FRECUENCIAS, TIPOS } from "./ui.js";
 import { v_core_home_content, v_usuarios_login_content } from "./publico-vista.js";
@@ -27,16 +27,22 @@ export async function inicio() {
   };
 }
 
-export function login() {
+export async function login() {
+  const portada = await api("inicio/", { sesion: false }).catch(() => null);
   return {
     titulo: "Iniciar sesión", layout: "libre", pintar: v_usuarios_login_content,
-    datos: { form_empresa: [
+    datos: { demo: portada?.demo_habilitada, form_empresa: [
       campo("username", "Usuario", { requerido: true, atributos: { autocomplete: "username", maxlength: 150 } }),
       campo("password", "Contraseña", { tipo: "password", requerido: true, atributos: { autocomplete: "current-password" } }),
     ] },
-    acciones: { async "login-empresa"({ datos }) {
-      location.hash = ubicacion(await iniciarEmpresa(datos.get("username"), datos.get("password")));
-    } },
+    acciones: {
+      async "login-empresa"({ datos }) {
+        location.hash = ubicacion(await iniciarEmpresa(datos.get("username"), datos.get("password")));
+      },
+      async "login-demo"({ datos }) {
+        location.hash = ubicacion(await iniciarDemo(datos.get("rol"), datos.get("password")));
+      },
+    },
   };
 }
 

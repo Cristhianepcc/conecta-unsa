@@ -1,7 +1,6 @@
 """Resumen semanal y deduplicación a partir del historial propio."""
 
 from django.db import transaction
-from django.urls import reverse
 
 from apps.matching.aplicacion.recomendaciones import feed
 from apps.usuarios.aplicacion.contratos import (
@@ -29,7 +28,7 @@ def _registrar_envio(usuario_id: int, convocatorias) -> None:
     ])
     notificar(
         usuario_id, f"Tu resumen semanal tiene {len(convocatorias)} oportunidad(es).",
-        tipo=TIPO_NUEVA_PERTINENTE, url=reverse("usuarios:dashboard"),
+        tipo=TIPO_NUEVA_PERTINENTE, url="/#/feed",
     )
 
 

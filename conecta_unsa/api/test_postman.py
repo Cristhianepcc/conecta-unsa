@@ -12,7 +12,7 @@ from unittest import skipUnless
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
-from django.test import Client, LiveServerTestCase
+from django.test import LiveServerTestCase
 from django.utils import timezone
 
 from apps.convocatorias.models import Convocatoria, InteraccionConvocatoria
@@ -128,8 +128,6 @@ class PostmanTests(LiveServerTestCase):
         not_ajena = Notificacion.objects.create(usuario=otro, tipo="general", mensaje="Comunicado para otro perfil")
 
         institucional, _ = sesion_social(talento)
-        legacy = Client()
-        legacy.force_login(talento)
 
         def access(usuario):
             return emitir(usuario)["access"]
@@ -149,7 +147,7 @@ class PostmanTests(LiveServerTestCase):
             "credencial_revocada_slug": perfil_revocado.cred_slug, "credencial_verificada_id": cred_verificada.pk,
             "django_institucional_session_id": institucional.cookies[settings.SESSION_COOKIE_NAME].value,
             "django_institucional_csrf": institucional.cookies[settings.CSRF_COOKIE_NAME].value,
-            "django_session_id": legacy.cookies[settings.SESSION_COOKIE_NAME].value, "dni_validado": "12345678",
+            "dni_validado": "12345678",
             "empresa_propia_id": propia.pk, "fecha_limite": fecha.isoformat(), "not_ajena_id": not_ajena.pk,
             "not_institucional_id": not_institucional.pk, "not_propia_id": not_propia.pk,
             "password_registro": token_urlsafe(24), "reclutador_nuevo": "nueva_empresa_bdd",
@@ -202,7 +200,6 @@ class PostmanTests(LiveServerTestCase):
         salida = os.getenv("NEWMAN_RESUMEN")
         if salida:
             Path(salida).write_text(json.dumps(casos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        self.assertEqual(len(casos), 78)
-        self.assertEqual(sum(caso["escenario"].startswith("[INT-LEG]") for caso in casos), 5)
+        self.assertEqual(len(casos), 76)
         self.assertEqual(errores, [], [caso for caso in casos if not caso["aprobado"]])
         self.assertTrue(all(caso["aprobado"] for caso in casos), [caso for caso in casos if not caso["aprobado"]])
