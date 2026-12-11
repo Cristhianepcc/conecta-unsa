@@ -1,36 +1,87 @@
-# Entorno local: web (Django) + Postgres. Para producción se usa Railway.
+# Docker Compose local. Railway usa railway.json.
+x-postgres: &postgres
+  image: postgres:16.16-bookworm
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+
+x-aplicacion: &aplicacion
+  image: conecta-unsa-dev:${CONECTA_DEV_TAG:-local}
+  user: "${CONECTA_LOCAL_USER:-0:0}"
+  volumes:
+    - .:/app
+  shm_size: 256m
+
+x-local: &local
+  DEBUG: "True"
+  PYTHON_DOTENV_DISABLED: "1"
+  ALLOWED_HOSTS: localhost,127.0.0.1
+  CSRF_TRUSTED_ORIGINS: http://localhost:${DEV_PORT:-8000},http://127.0.0.1:${DEV_PORT:-8000}
+  DJANGO_SETTINGS_MODULE: conecta_unsa.settings
+  HOME: /tmp
+  XDG_CACHE_HOME: /tmp/conecta-cache
+  RESEND_API_KEY: ""
+
 services:
   db:
-    image: postgres:16
+    <<: *postgres
     environment:
       POSTGRES_DB: conecta_unsa
       POSTGRES_USER: conecta
       POSTGRES_PASSWORD: conecta
-    ports:
-      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U conecta -d conecta_unsa"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
 
   web:
+    <<: *aplicacion
     build: .
-    command: python manage.py runserver 0.0.0.0:8000
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
     environment:
-      DEBUG: "True"
-      SECRET_KEY: "dev-secret-key"
-      DEMO_PASSWORD: "${DEMO_PASSWORD:-demo12345}"
-      DATABASE_URL: "postgres://conecta:conecta@db:5432/conecta_unsa"
-      ALLOWED_HOSTS: "localhost,127.0.0.1"
-    volumes:
-      - .:/app
+      <<: *local
+      SECRET_KEY: ${SECRET_KEY:-django-insecure-compose-local}
+      DATABASE_URL: postgresql://conecta:conecta@db:5432/conecta_unsa
+      EMAIL_BACKEND: django.core.mail.backends.console.EmailBackend
+      DEMO_MODE: ${DEMO_MODE:-True}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${DEV_PORT:-8000}:8000"
     depends_on:
       db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "scripts/smoke_http.py", "/api/v1/inicio/"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  db-test:
+    <<: *postgres
+    profiles: ["pruebas"]
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: conecta_pruebas
+      POSTGRES_PASSWORD: conecta_pruebas
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  tests:
+    <<: *aplicacion
+    profiles: ["pruebas"]
+    pull_policy: never
+    environment:
+      <<: *local
+      SECRET_KEY: django-insecure-compose-testing-isolated
+      DATABASE_URL: postgresql://conecta_pruebas:conecta_pruebas@db-test:5432/postgres
+      EMAIL_BACKEND: django.core.mail.backends.locmem.EmailBackend
+      DEMO_MODE: "False"
+      MEDIA_ROOT: /tmp/conecta-media
+      CONECTA_TEST_DB_POR_CONTENEDOR: "1"
+    depends_on:
+      db-test:
         condition: service_healthy
 
 volumes:

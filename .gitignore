@@ -11,6 +11,8 @@ env/
 
 # Entorno / secretos (NFR-SEC-2)
 .env
+.env.compose
+.env.compose.tmp.*
 *.env
 !.env.example
 .env.sonar.env
