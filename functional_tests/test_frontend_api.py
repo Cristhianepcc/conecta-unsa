@@ -26,6 +26,7 @@ from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.expected_conditions import staleness_of
 from selenium.webdriver.support.select import Select
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -248,8 +249,10 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         self.abrir("feed")
         self.pantalla("Panel del egresado")
         self.texto(ficha.titulo)
+        orden_previo = self.driver.find_element(By.ID, "orden-convocatorias")
         self.driver.find_element(By.CSS_SELECTOR, "a[href*='tipo=empleo']").click()
         self.wait.until(lambda d: "tipo=empleo" in d.current_url)
+        self.wait.until(staleness_of(orden_previo))
         self.wait.until(lambda d: not d.find_elements(By.CSS_SELECTOR, "#aplicacion[aria-busy=true]"))
         orden = self.driver.find_element(By.ID, "orden-convocatorias")
         Select(orden).select_by_value("reciente")
