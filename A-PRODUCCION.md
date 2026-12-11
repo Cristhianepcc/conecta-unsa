@@ -1,5 +1,7 @@
 # Checklist — Subir a producción
 
+Configuración vigente. El frontend responde en `/`. Para producción establece `DEBUG=False`, `DEMO_MODE=False` y `FRONTEND_DEMO_LOGIN=False`. Los pasos de siembra de este documento corresponden al entorno de demostración. [Despliegue](deploy.md)
+
 > Lista accionable de lo que hay que hacer **antes y después** de desplegar en Railway.
 > El **cómo** del despliegue (Railway, dominio, lista completa de env vars) está en
 > [`deploy.md`](deploy.md); este archivo es el **checklist operativo** que lo complementa.

@@ -10,16 +10,16 @@
   <g font-family="system-ui, Segoe UI, Arial, sans-serif">
     <text x="35" y="42" font-size="25" fill="#242e43" font-weight="730" text-anchor="start">Capas de Convocatorias</text>
     <rect x="36" y="66" width="408" height="81" rx="11" fill="#fcf1f3" stroke="#d9acb4"/>
-    <text x="52" y="95" font-size="18" fill="#761e3a" font-weight="700" text-anchor="start">Presentación REST</text>
-    <text x="52" y="118" font-size="15" fill="#354761" font-weight="400" text-anchor="start">api/convocatorias.py · NuevaConvocatoria</text>
+    <text x="52" y="95" font-size="18" fill="#761e3a" font-weight="700" text-anchor="start">Adaptador REST de publicación</text>
+    <text x="52" y="118" font-size="15" fill="#354761" font-weight="400" text-anchor="start">NuevaConvocatoria · POST /convocatorias/</text>
     <rect x="476" y="66" width="408" height="81" rx="11" fill="#fff" stroke="#c7d1de"/>
-    <text x="492" y="95" font-size="18" fill="#1b2f49" font-weight="700" text-anchor="start">Presentación HTML</text>
-    <text x="492" y="118" font-size="15" fill="#354761" font-weight="400" text-anchor="start">composicion/empresa.py · formulario y envío</text>
+    <text x="492" y="95" font-size="18" fill="#1b2f49" font-weight="700" text-anchor="start">Adaptador REST de corrección</text>
+    <text x="492" y="118" font-size="15" fill="#354761" font-weight="400" text-anchor="start">Convocatoria · PATCH /convocatorias/{id}/</text>
     <path d="M240 147 V192" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>
     <path d="M680 147 V192" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>
     <rect x="36" y="192" width="848" height="84" rx="11" fill="#edf4fc" stroke="#a9bed8"/>
     <text x="52" y="221" font-size="18" fill="#1b2f49" font-weight="700" text-anchor="start">Aplicación y coordinación del flujo</text>
-    <text x="52" y="244" font-size="15" fill="#354761" font-weight="400" text-anchor="start">editor.publicar_rest valida edición, aplica cambios y ejecuta flujo.procesar_envio.</text>
+    <text x="52" y="244" font-size="15" fill="#354761" font-weight="400" text-anchor="start">publicar_rest y corregir_rest validan la escritura y ejecutan flujo.procesar_envio.</text>
     <text x="253" y="303" font-size="14" fill="#41536b" font-weight="550" text-anchor="start">Aplica políticas</text>
     <text x="693" y="303" font-size="14" fill="#41536b" font-weight="550" text-anchor="start">Usa el ORM propio</text>
     <path d="M240 276 V324" fill="none" stroke="#54647a" stroke-width="1.6" marker-end="url(#flecha)"/>

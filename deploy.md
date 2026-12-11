@@ -1,5 +1,7 @@
 # Despliegue — CONECTA UNSA
 
+Railway sirve el shell de negocio en `/`. `/api/v1/` mantiene los contratos de negocio. Conserva `/accounts/` y `/frontend/` para autenticación, `/admin/` para operación y el volumen de `MEDIA_ROOT` para las cargas. En producción, configura `DEBUG=False`, `DEMO_MODE=False` y `FRONTEND_DEMO_LOGIN=False`. El callback de Google permanece en `/accounts/google/login/callback/`. [Inicio rápido y rutas](README.md#inicio-rápido)
+
 > **Trabajamos en local primero.** El despliegue lo hace el usuario **manualmente**:
 > se crea el repo, se conecta a Railway, se configuran las variables de entorno.
 > El asistente prepara todo lo necesario y **entrega la lista de variables**; no despliega.

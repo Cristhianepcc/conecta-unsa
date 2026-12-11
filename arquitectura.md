@@ -7,8 +7,9 @@
 ## Estado y diseño de la Práctica 08
 
 CONECTA UNSA opera con un backend monolítico modular Django y PostgreSQL. La
-aplicación estática de `frontend/` se sirve en `/app/` y consume las operaciones
-REST versionadas. Django conserva sus vistas HTML de transición y Django Admin. El [diagnóstico del Bloque 2](docs/architecture/diagnostico.md)
+aplicación estática de `frontend/` se sirve en `/` y consume las 36 operaciones
+REST versionadas. Django conserva allauth, el puente de sesión, la recuperación de contraseña y Django Admin.
+Las vistas HTML de negocio se retiraron después de verificar la paridad. El [diagnóstico del Bloque 2](docs/architecture/diagnostico.md)
 registra el estado anterior a la modularización.
 
 Los bloques 3 a 5 implementan las fronteras de los [siete contextos y la capa de padrón](docs/architecture/context-map.md)

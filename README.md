@@ -31,28 +31,28 @@ El arranque crea `.env.compose` al primer uso, construye la imagen de Django si 
 
 | Interfaz | Acceso local predeterminado |
 | --- | --- |
-| Interfaz original de Django | <http://127.0.0.1:8000/> |
-| Aplicación estática sobre REST | <http://127.0.0.1:8000/app/> |
+| Frontend principal | <http://127.0.0.1:8000/> |
+| Django Admin | <http://127.0.0.1:8000/admin/> |
 | Contrato OpenAPI | <http://127.0.0.1:8000/api/v1/openapi/> |
 | Swagger UI | <http://127.0.0.1:8000/api/v1/swagger/> |
 
-`make seed` o `.\dev.ps1 seed` carga la demostración local. La contraseña de las cuentas de demo se genera en `.env.compose`. Para habilitar el flujo real de Google, configura `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` en ese archivo y registra en el proveedor el callback de Django `/accounts/google/login/callback/` con el origen que uses. Reinicia el entorno para aplicar cambios. El correo local se registra en consola.
+`make seed` o `.\dev.ps1 seed` carga la demostración local. El arranque genera `DEMO_PASSWORD` en `.env.compose`. Tras sembrar los datos, usa esa contraseña para ingresar al acceso de demostración de egresado o moderación. La empresa de ejemplo entra por el acceso empresarial. El acceso de demostración requiere `DEBUG`, `DEMO_MODE` y `FRONTEND_DEMO_LOGIN`. Para habilitar el flujo real de Google, configura `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` en ese archivo y registra en el proveedor el callback de Django `/accounts/google/login/callback/` con el origen que uses. Reinicia el entorno para aplicar cambios. El correo local se registra en consola.
 
 Si el puerto está ocupado, cambia `DEV_PORT` en `.env.compose`. Si un servicio falla al iniciar, revisa `make logs` o `.\dev.ps1 logs db web` y comprueba que Docker esté iniciado.
 
 ## Arquitectura
 
-![Arquitectura de Conecta UNSA con dos interfaces, un backend Django y PostgreSQL](docs/diagrams/arquitectura.svg)
+![Arquitectura de Conecta UNSA con un frontend REST, un backend Django y PostgreSQL](docs/diagrams/arquitectura.svg)
 
 El **monolito modular** usa Python 3.13, Django 6.0 y PostgreSQL 16. Las apps de negocio se instalan en un único proyecto Django, se despliegan juntas y comparten una base. Los contextos se comunican mediante funciones Python, IDs y proyecciones publicadas. La API, implementada con Django REST Framework, establece una frontera HTTP con el navegador. Servir el frontend en otro origen cambia la distribución de la presentación. Los contextos conservan el mismo proceso de backend, el mismo ciclo de despliegue y transacciones locales.
 
 | Entrada | Responsabilidad |
 | --- | --- |
-| Interfaz original | Django renderiza plantillas, procesa formularios y mantiene sesiones de servidor. Las vistas y URLs existentes siguen operativas, incluido Django Admin. |
-| Frontend desacoplado | `frontend/` reúne recursos estáticos y consume `/api/v1/` para datos y operaciones de negocio. Django lo monta en `/app/` o puede servirse por separado. |
+| Frontend desacoplado | `frontend/` reúne recursos estáticos y consume `/api/v1/` para todas las operaciones de negocio. Django entrega el mismo shell en `/` que puede servirse en un origen separado. |
+| Infraestructura Django | `/accounts/` aloja Google/allauth y recuperación de contraseña. `/frontend/` mantiene el puente institucional y `/admin/` la administración técnica. |
 | API y composición | `conecta_unsa/api/` valida y traduce HTTP. `conecta_unsa/composicion/` combina contextos para portada, detalle, paneles y moderación sin desplazar sus reglas de negocio. |
 
-El despliegue conjunto facilita reutilizar el modelo, aplicar cambios coordinados y mantener escrituras atómicas entre contextos. A cambio, los módulos comparten recursos, esquema y ciclo de publicación. Escalar Django escala el backend en conjunto. La separación de interfaces reduce acoplamiento de presentación y conserva la operación de un único backend.
+El despliegue conjunto facilita reutilizar el modelo, aplicar cambios coordinados y mantener escrituras atómicas entre contextos. A cambio, los módulos comparten recursos, esquema y ciclo de publicación. Escalar Django escala el backend en conjunto. La frontera HTTP permite evolucionar la presentación de forma independiente y conserva la operación de un único backend.
 
 Las integraciones actuales son Google Workspace mediante django-allauth, correo mediante el backend de Django configurable con SMTP de Resend y un adaptador de padrón con datos de demostración. El resumen de oportunidades se ejecuta por comando de gestión. Un padrón institucional real requiere sustituir el proveedor de demostración por un servicio autorizado.
 
@@ -64,7 +64,7 @@ La publicación y selección de oportunidades forman el núcleo del producto. Co
 
 | Contexto y app | Responsabilidad y relación |
 | --- | --- |
-| Configuración operativa · `core` | Publica parámetros legales, pesos, elegibilidad y allowlist administrativa. Usuarios, Convocatorias y Matching interpretan esos valores en sus propias reglas. Las entradas web de Core delegan portada y moderación a composición. |
+| Configuración operativa · `core` | Publica parámetros legales, pesos, elegibilidad y allowlist administrativa. Usuarios, Convocatorias y Matching interpretan esos valores en sus propias reglas. La API compone portada y moderación por encima de los contextos. |
 | Taxonomía académica · `taxonomia` | Posee áreas, facultades, carreras y grupos afines. Publica IDs y selecciones activas para Usuarios, Convocatorias e Integraciones. |
 | Identidad y Talento · `usuarios` | Posee roles, consentimiento, perfiles, preferencias y credenciales. Consulta configuración, catálogo y padrón. Publica la identidad del actor y las proyecciones de talento que consume Matching. |
 | Empresas · `empresas` | Posee RUC, activación, perfil y vínculo del reclutador. Aprovisiona su cuenta mediante Usuarios y expone a Convocatorias los datos de la empresa. |
@@ -88,7 +88,7 @@ La publicación y selección de oportunidades forman el núcleo del producto. Co
 | --- | --- |
 | **S · Responsabilidad única** | `conecta_unsa/api/convocatorias.py` adapta HTTP, `aplicacion/editor.py` coordina el caso de uso y `dominio/transparencia.py` calcula el puntaje. Algunos modelos aún reúnen persistencia y comportamiento propio. |
 | **O · Abierto a extensión** | `CHECKS_TRANSPARENCIA` concentra los criterios y Core publica sus pesos desde PostgreSQL. Cambiar pesos es configuración. Un criterio nuevo también requiere su regla y pruebas. |
-| **L · Sustitución de Liskov** | `AdaptadorSocial` y `CuentaAdapter` extienden los contratos de allauth y conservan el comportamiento base donde les corresponde. La evidencia se limita a estas extensiones del framework. |
+| **L · Sustitución de Liskov** | `AdaptadorSocial` conserva el contrato de alta de allauth y agrega la creación de `Perfil`. `AutenticacionJWT` conserva la verificación de Simple JWT y agrega la restricción de las identidades sintéticas a su entorno. |
 | **I · Segregación de interfaces** | `perfil_matching` entrega preferencias y logros pertinentes para el ranking. `actor_rest` resuelve identidad, rol y destino. Los consumidores dependen de contratos distintos según su tarea. |
 | **D · Inversión de dependencias** | `compatibilidad(perfil, conv)` recibe datos ya resueltos. La aplicación prepara esas entradas y el dominio queda aislado de Django. La aplicación sigue importando modelos y adaptadores concretos en varios flujos. |
 
@@ -104,7 +104,7 @@ DRY se aplica al reutilizar el cálculo de transparencia para envío, edición y
 | **Adapter y capa anticorrupción** | DRF adapta HTTP, allauth adapta el login de Google, `infraestructura/correo.py` adapta el correo y `padron.consultar_dni` traduce el registro académico al vocabulario local. La lógica de negocio recibe entradas acotadas. |
 | **DTO** | `EmpresaFicha`, `FichaConvocatoria` y `Recomendacion` publican formas de lectura. Los contextos consumidores reutilizan esos datos sin navegar las relaciones ORM del proveedor. |
 | **Estrategias mediante funciones** | `CHECKS_TRANSPARENCIA` despacha verificadores por criterio. `REGLAS_POR_TIPO` selecciona requisitos de publicación por tipo. Las variaciones se definen en un lugar y comparten el mecanismo de evaluación. |
-| **Inyección explícita de colaboradores** | `_guardar_perfil_completado(..., consultar_dni)` recibe la función de consulta en el flujo HTML. Matching aplica políticas sobre proyecciones recibidas. La sustitución se realiza con argumentos y pruebas, con un alcance concreto. |
+| **Inyección explícita de colaboradores** | El dominio de transparencia recibe pesos tipados. Matching aplica políticas sobre proyecciones recibidas de aplicación. Las pruebas sustituyen estas entradas directamente mediante argumentos. |
 | **Consulta encapsulada sobre ORM** | `candidatas_vigentes`, `fichas_empresa` y `buscar_duplicados` concentran consultas del propietario. Django ORM aporta la abstracción de persistencia. Los contextos exponen consultas específicas siguiendo la [decisión de Empresas](apps/empresas/ARCHITECTURE.md). |
 
 ## API REST
@@ -115,7 +115,7 @@ Las entradas se validan con serializadores DRF. `Entrada` rechaza campos descono
 
 El éxito devuelve `{"data": ...}` con `200` o `201`. `204` carece de cuerpo. Los errores controlados devuelven `{"error":{"codigo":"validacion","mensaje":"…","campos":{}}}`, con `campos` en los errores `400`. `401` indica autenticación ausente o inválida, `403` permiso insuficiente, `404` recurso ausente o fuera del ámbito, `405` método incompatible y `409` conflicto de estado.
 
-El acceso empresarial recibe `username` y `password` y entrega `access`, `refresh` y `cuenta` en `data`. Renovación y cierre reciben `{"refresh":"<refresh>"}`. El guardado de convocatorias establece `{"guardada":true}` o `{"guardada":false}` mediante `PUT` y puede repetirse con el mismo estado de destino.
+El acceso de demostración recibe `rol` y `password`. Fuera del entorno habilitado responde `404`. El acceso empresarial recibe `username` y `password` y entrega `access`, `refresh` y `cuenta` en `data`. Renovación y cierre reciben `{"refresh":"<refresh>"}`. El guardado de convocatorias establece `{"guardada":true}` o `{"guardada":false}` mediante `PUT` y puede repetirse con el mismo estado de destino.
 
 ![Flujo REST de una observación administrativa y persistencia transaccional del aviso](docs/diagrams/flujo-rest.svg)
 
@@ -133,6 +133,7 @@ Las rutas de la tabla son relativas al prefijo **`/api/v1/`**. El acceso protegi
 | AUTH-02 | POST | `auth/institucional/` | Canjear una sesión Google Workspace verificada |
 | AUTH-03 | POST | `auth/refresh/` | Rotar el refresh token |
 | AUTH-04 | POST | `auth/logout/` | Revocar el refresh token |
+| AUTH-05 | POST | `auth/demo/` | Autenticar una cuenta sintética en desarrollo |
 | USR-01 | GET | `usuarios/me/` | Leer la identidad autenticada |
 | USR-02 | GET | `usuarios/me/perfil/` | Leer el perfil de talento |
 | USR-03 | PUT | `usuarios/me/perfil/` | Completar el perfil y otorgar consentimiento |
@@ -187,11 +188,11 @@ El contrato existente se amplió con proyecciones y operaciones específicas par
 
 La aplicación estática utiliza HTML, CSS y módulos JavaScript, con Tailwind 3.4.17 local para estilos responsive, Alpine para interacciones, Lucide para iconos, Inter para tipografía y qrcode-generator para las credenciales. Los módulos `*-vista.js` portan la presentación original. `app.js` resuelve rutas hash, layouts y acciones. `marcado.js` escapa texto y atributos y `api.js` centraliza `fetch`, errores y autenticación. Los recursos de Alpine, Lucide, Inter y QR requieren acceso a sus CDN.
 
-La paridad se recuperó reutilizando layouts, componentes y estilos de las plantillas, y ampliando las proyecciones REST. Las tarjetas de guardadas e historial reciben afinidad aunque la convocatoria quede fuera del feed. El editor empresarial recupera datos privados de la ficha y consulta el cálculo de transparencia. La revisión comparó 19 pantallas en móvil y escritorio. El buzón REST conserva el marcado explícito de lectura y el enlace de credencial pública apunta al frontend que lo emite.
+La paridad se recuperó portando los layouts, componentes y estilos a módulos de presentación y ampliando las proyecciones REST. El shell se sirve en `/` y usa rutas hash para navegar, incluidas ayuda, privacidad y términos. Los enlaces anteriores bajo `/app/` y las URLs públicas antiguas redirigen al shell o a sus pantallas actuales. Las tarjetas de guardadas e historial reciben afinidad aunque la convocatoria quede fuera del feed. El editor empresarial recupera datos privados de la ficha y consulta el cálculo de transparencia. La revisión comparó 19 pantallas en móvil y escritorio. El buzón REST conserva el marcado explícito de lectura y el enlace de credencial pública apunta al frontend que lo emite.
 
-El cliente mantiene los tokens en memoria de la pestaña, comparte una renovación cuando coinciden varias solicitudes y limpia la sesión de cliente al cerrar. Al recargar desaparecen los tokens. El usuario institucional puede canjear una sesión Django vigente y la empresa vuelve a autenticarse. El service worker conserva el shell y recursos públicos locales. Los datos de negocio se solicitan al servidor.
+El cliente mantiene los tokens en memoria de la pestaña, comparte una renovación cuando coinciden varias solicitudes y limpia la sesión de cliente al cerrar. Al recargar desaparecen los tokens. El usuario institucional puede canjear una sesión Django vigente y la empresa vuelve a autenticarse. El manifest y el service worker usan el directorio del shell como alcance. El worker conserva solo el shell y su lista explícita de recursos públicos. La activación limpia cachés anteriores y el frontend retira el registro de `/app/`. Las solicitudes REST, autenticación, medios y administración pasan al servidor.
 
-**Origen independiente.** Sirve una copia de `frontend/` con un servidor estático y cambia `API_BASE` en `config.js` a la URL del backend, por ejemplo `http://127.0.0.1:8000/api/v1/`. En el proceso Django define `FRONTEND_ORIGINS=http://127.0.0.1:5173` y `FRONTEND_URL=http://127.0.0.1:5173/` si el shell se publica en el puerto 5173. Usa el mismo host y esquema en desarrollo, y HTTPS dentro del mismo sitio en producción para el puente de sesión. El callback OAuth, Django Admin y la recuperación de contraseña pertenecen al backend. [Montaje y sesión del frontend](frontend/README.md)
+**Origen independiente.** Sirve una copia de `frontend/` con un servidor estático y cambia `API_BASE` en `config.js` a la URL del backend, por ejemplo `http://127.0.0.1:8000/api/v1/`. En el proceso Django define `FRONTEND_ORIGINS=http://127.0.0.1:5173` y `FRONTEND_URL=http://127.0.0.1:5173/` si el shell se publica en el puerto 5173. Usa el mismo host y esquema en desarrollo, y HTTPS dentro del mismo sitio en producción para el puente de sesión. El callback OAuth, Django Admin y la recuperación de contraseña pertenecen al backend. La recuperación usa enlaces de un solo uso de allauth y vuelve a la pantalla de acceso de la SPA. [Montaje y sesión del frontend](frontend/README.md)
 
 ## Persistencia
 
@@ -216,7 +217,7 @@ Compose mantiene los datos de desarrollo en `pgdata` y la carga de imágenes en 
 - **Autorización.** `ActorPermitido` resuelve el actor desde la cuenta. El rol administrativo depende de la allowlist. Las operaciones comprueban además propiedad, vínculo, estado y visibilidad en el caso de uso. Por ejemplo, conocer el ID de una convocatoria ajena no da acceso al editor privado.
 - **Orígenes y entradas.** CORS permite los orígenes configurados para v1 y el endpoint de seguridad del puente. La sesión y el canje institucional aplican CSRF. Los serializadores y casos de uso validan entradas, incluidas referencias y transiciones. El frontend escapa el marcado y la API establece cabeceras contra caché.
 - **Privacidad.** El perfil distingue consentimiento de datos, matching y publicación de la credencial. La credencial pública exige opt-in, cuenta activa y slug vigente. Devuelve solo los logros autorizados, omite DNI y correo privado y usa `X-Robots-Tag: noindex, nofollow`. El sello institucional y su fecha se publican según la evidencia registrada.
-- **Entornos.** `.env.compose` y `.env` están ignorados por Git. Usa variables de entorno para `SECRET_KEY`, `JWT_SIGNING_KEY`, `DATABASE_URL` y los secretos de proveedores. Producción requiere `DEBUG=False`, `DEMO_MODE=False`, HTTPS y orígenes explícitos. Desarrollo confina la publicación a loopback y dirige el correo a consola. Las pruebas usan un backend de correo en memoria.
+- **Entornos.** `.env.compose` y `.env` están ignorados por Git. Usa variables de entorno para `SECRET_KEY`, `JWT_SIGNING_KEY`, `DATABASE_URL` y los secretos de proveedores. Producción requiere `DEBUG=False`, `DEMO_MODE=False`, `FRONTEND_DEMO_LOGIN=False`, HTTPS y orígenes explícitos. Desarrollo confina la publicación a loopback y dirige el correo a consola. Las pruebas usan un backend de correo en memoria.
 
 ## Pruebas y calidad
 
@@ -227,10 +228,12 @@ Compose mantiene los datos de desarrollo en `pgdata` y la carga de imágenes en 
 | Arquitectura | Imports, ciclos, uso de fronteras públicas y aislamiento de los paquetes de dominio. |
 | API REST | Serialización, errores, permisos, JWT, vistas montadas y consistencia de OpenAPI. |
 | BDD y Newman | Gherkin expresa precondiciones, acciones y resultados. El validador alinea escenarios con Postman. Newman ejecuta las colecciones y sus aserciones contra Django con datos de prueba preparados. |
-| Selenium y regresión | Recorre los roles con navegador, verifica ambas interfaces y el origen independiente, y comprueba paridad de presentación, acciones y persistencia. |
+| Selenium y regresión | Recorre los roles en la SPA, verifica el origen independiente y comprueba paridad de presentación, acciones y persistencia. |
 | Cobertura y análisis estático | Coverage mide ejecución de líneas y ramas y genera XML y HTML. SonarScanner entrega a SonarQube el análisis estático, JUnit y cobertura XML para su evaluación. |
 
-**Última verificación aportada por el propietario.** Ejecutó `.\dev.ps1 validate` con Docker real en Windows. Django reportó una configuración válida y ninguna migración por generar. OpenAPI se validó. Se aprobaron **238 pruebas y 43 subpruebas en 185,20 s**, con **13 features Gherkin, 8 colecciones Postman y 78 escenarios concordantes**. Hubo 113 advertencias no bloqueantes asociadas a `staticfiles/` ausente y una interfaz obsoleta de Selenium. Una ejecución separada de Newman desde el lockfile registró 78 solicitudes y 156 aserciones aprobadas. [Registro de ejecución y alcance](docs/evidencias/practica-08/bloque-11/resultados.json)
+**Validación del frontend único.** En PostgreSQL 16.16 local pasaron **203 pruebas y 81 subpruebas** en 271,48 s. Se incluyeron Selenium desde la raíz y desde otro origen, 38 comparaciones visuales y la comprobación del worker de la PWA. Newman aprobó **76 solicitudes y 152 aserciones**. La comprobación BDD cubrió 12 features y ocho colecciones. Queda pendiente ejecutar esta revisión con Docker, el pipeline remoto Jenkins y el login de Google con una cuenta institucional real. [Resultados y comparación visual](docs/evidencias/practica-08/bloque-13/validaciones.md)
+
+**Referencia anterior al retiro de las vistas Django.** Ejecutó `.\dev.ps1 validate` con Docker real en Windows. Django reportó una configuración válida y ninguna migración por generar. OpenAPI se validó. Se aprobaron **238 pruebas y 43 subpruebas en 185,20 s**, con **13 features Gherkin, 8 colecciones Postman y 78 escenarios concordantes**. Hubo 113 advertencias no bloqueantes asociadas a `staticfiles/` ausente y una interfaz obsoleta de Selenium. Una ejecución separada de Newman desde el lockfile registró 78 solicitudes y 156 aserciones aprobadas. [Registro de ejecución y alcance](docs/evidencias/practica-08/bloque-11/resultados.json)
 
 ## Automatización
 
@@ -240,7 +243,7 @@ Compose mantiene los datos de desarrollo en `pgdata` y la carga de imágenes en 
 | --- | --- | --- |
 | `make help` | `.\dev.ps1 help` | Mostrar todos los comandos. |
 | `make setup` | `.\dev.ps1 setup` | Validar Compose y preparar configuración e imagen. |
-| `make dev` | `.\dev.ps1` | Preparar, migrar y arrancar el entorno. |
+| `make dev` | `.\dev.ps1` | Preparar, migrar y comprobar el shell en `/`, su módulo y la API. |
 | `make up` | `.\dev.ps1 up` | Alias de `dev`. |
 | `make build` | `.\dev.ps1 build` | Construir la imagen de aplicación y herramientas. |
 | `make stop` | `.\dev.ps1 stop` | Detener servicios y conservar el volumen. |
@@ -293,7 +296,7 @@ conecta_unsa/
   composicion/                               # flujos que combinan contextos
   settings.py  urls.py  frontend.py          # arranque, rutas y montaje estático
 frontend/                                    # shell, módulos de presentación y cliente REST
-templates/  static/                          # plantillas comunes y recursos estáticos
+templates/account/  static/                  # plantillas de autenticación y activos del backend
 functional_tests/                            # recorridos Selenium
 docs/                                        # arquitectura, API, diagramas y evidencias
 specs/                                       # requisitos, diseño y escenarios de referencia
@@ -309,7 +312,8 @@ railway.json                                 # despliegue
 2. **Fronteras de negocio.** La refactorización separó configuración, permisos, selección y flujos de Convocatorias. Matching, Notificaciones y los paneles empezaron a consumir proyecciones y contratos públicos. Las migraciones preservaron datos y restricciones.
 3. **Contrato HTTP.** Se introdujeron REST v1, JWT y una especificación OpenAPI versionada. Los escenarios Gherkin y Newman trazan el contrato desde su definición hasta la ejecución.
 4. **Presentación portable.** La aplicación estática pasó a consumir REST. La recuperación de paridad restauró los layouts, amplió las proyecciones y verificó las dos interfaces y la vista móvil.
-5. **Entorno reproducible.** Compose consolidó el arranque, aisló PostgreSQL de pruebas y compartió las tareas con Jenkins. El contrato, las pruebas y las evidencias quedan cerca del código que los produce.
+5. **Entorno reproducible.** Compose consolidó el arranque, aisló PostgreSQL de pruebas y compartió las tareas con Jenkins.
+6. **Interfaz de negocio única.** El shell se trasladó a `/`. Los adaptadores HTML de negocio dieron paso a REST, con la recuperación de contraseña y Django Admin como infraestructura.
 
 ## Documentación complementaria
 
@@ -320,5 +324,6 @@ railway.json                                 # despliegue
 | Flujos de negocio | [Selección y afinidad](matching.md) · [Moderación](flujo-admin.md) · [Acceso y roles](auth-roles.md) · [Perfil y preferencias](perfil-preferencias.md) · [Notificaciones](notificaciones.md) |
 | Presentación | [Sistema de diseño](SISTEMA-DISENO.md) · [Identidad visual](branding.md) · [Diseño de pantallas](paginas.md) · [Auditoría de portada](landing-audit.md) |
 | API y frontend | [Inventario funcional](docs/api/inventario.md) · [Contratos REST](docs/api/contratos-v1.md) · [OpenAPI](docs/openapi.yaml) · [Frontend](frontend/README.md) |
-| Pruebas y verificación | [Gherkin](docs/bdd/) · [Postman](docs/postman/README.md) · [Comparación de interfaces](docs/evidencias/practica-08/bloque-10/comparacion-visual.md) · [Validación del entorno](docs/evidencias/practica-08/bloque-11/README.md) |
+| Pruebas y verificación | [Gherkin](docs/bdd/) · [Postman](docs/postman/README.md) · [Comparación histórica de interfaces](docs/evidencias/practica-08/bloque-10/comparacion-visual.md) · [Validación del entorno](docs/evidencias/practica-08/bloque-11/README.md) |
+| Frontend único | [Retiro de vistas Django](docs/evidencias/practica-08/bloque-13/README.md) · [Inventario REST](docs/evidencias/practica-08/bloque-13/operaciones.md) |
 | Operación y evolución | [Datos de demostración](SEED.md) · [Despliegue](deploy.md) · [Configuración de producción](A-PRODUCCION.md) · [Propuesta histórica de stack](stack-conecta-unsa.md) · [Auditoría documental y mejoras pendientes](docs/evidencias/practica-08/bloque-12/auditoria.md) |
