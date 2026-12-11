@@ -105,6 +105,10 @@ class DashboardEmpresa(VistaAPI):
         return datos({
             "empresa": perfil_rest.perfil_empresa(identificador), "completitud": ficha.completitud,
             "metricas": contexto.get("metricas"), "conteos": contexto.get("conteos", {}),
-            "convocatorias": [resumen_convocatoria(fila.ficha) for fila in contexto.get("convocatorias", ())],
+            "convocatorias": [
+                {**resumen_convocatoria(fila.ficha), "comentario_revision": fila.comentario_revision,
+                 "desglose_transparencia": fila.desglose_transparencia}
+                for fila in contexto.get("convocatorias", ())
+            ],
             "atencion": atencion, "transparencia_resumen": contexto.get("transparencia_resumen"),
         })

@@ -187,7 +187,7 @@ paths:
                     type: object
                     properties:
                       convocatoria:
-                        $ref: '#/components/schemas/ConvGestion'
+                        $ref: '#/components/schemas/ConvRevision'
                       faltantes:
                         type: array
                         items:
@@ -211,9 +211,12 @@ paths:
                               minimum: 1
                             similitud:
                               type: number
+                            convocatoria:
+                              $ref: '#/components/schemas/ConvResumen'
                           required:
                           - convocatoria_id
                           - similitud
+                          - convocatoria
                     required:
                     - convocatoria
                     - faltantes
@@ -700,6 +703,51 @@ paths:
           description: Estado incompatible con la operación
       summary: Corregir y reenviar una convocatoria propia
       description: Requiere rol reclutador derivado en el servidor.
+  /api/v1/convocatorias/{id}/edicion/:
+    get:
+      operationId: CON-08
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - CON
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ConvGestion'
+                required:
+                - data
+          description: Operación completada
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+      summary: Leer la convocatoria propia para edición
+      description: Requiere rol reclutador derivado en el servidor.
   /api/v1/convocatorias/{id}/guardado/:
     put:
       operationId: CON-05
@@ -835,7 +883,7 @@ paths:
                   data:
                     type: array
                     items:
-                      $ref: '#/components/schemas/ConvResumen'
+                      $ref: '#/components/schemas/ConvAfinidad'
                 required:
                 - data
           description: Operación completada
@@ -870,7 +918,7 @@ paths:
                   data:
                     type: array
                     items:
-                      $ref: '#/components/schemas/ConvResumen'
+                      $ref: '#/components/schemas/ConvAfinidad'
                 required:
                 - data
           description: Operación completada
@@ -888,6 +936,62 @@ paths:
           description: Permiso insuficiente o CSRF inválido
       summary: Listar convocatorias visitadas
       description: Requiere rol egresado derivado en el servidor.
+  /api/v1/convocatorias/transparencia/:
+    post:
+      operationId: CON-09
+      tags:
+      - CON
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BorradorTransparencia'
+      security:
+      - jwtBearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/TransparenciaBorrador'
+                required:
+                - data
+          description: Operación completada
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Entrada inválida
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Autenticación ausente o inválida
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Permiso insuficiente o CSRF inválido
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Recurso ausente o fuera del ámbito
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Estado incompatible con la operación
+      summary: Evaluar transparencia sin guardar el borrador
+      description: Requiere rol reclutador derivado en el servidor.
   /api/v1/empresas/:
     post:
       operationId: EMP-01
@@ -1942,6 +2046,92 @@ components:
       required:
       - consentimiento_datos
       - consentimiento_matching
+    BorradorTransparencia:
+      type: object
+      description: Valida campos explícitos, incluidos los que intentan escribir datos
+        calculados.
+      properties:
+        convocatoria_id:
+          type: integer
+          minimum: 1
+        tipo:
+          enum:
+          - practica_preprofesional
+          - practica_profesional
+          - trainee
+          - empleo
+          - cas
+          - voluntariado
+          - beca
+          - consultoria
+          - ''
+          type: string
+          description: |-
+            * `practica_preprofesional` - Práctica preprofesional
+            * `practica_profesional` - Práctica profesional
+            * `trainee` - Trainee / Jóvenes Profesionales
+            * `empleo` - Empleo / Convocatoria laboral
+            * `cas` - Empleo público / CAS
+            * `voluntariado` - Voluntariado
+            * `beca` - Beca / Formación
+            * `consultoria` - Consultoría / Locación de servicios
+          x-spec-enum-id: e9fe4c958de48bbf
+        titulo:
+          type: string
+          maxLength: 255
+        descripcion:
+          type: string
+        duracion_estimada:
+          type: string
+          maxLength: 120
+        modalidad:
+          enum:
+          - presencial
+          - remoto
+          - hibrido
+          - ''
+          type: string
+          description: |-
+            * `presencial` - Presencial
+            * `remoto` - Remoto
+            * `hibrido` - Híbrido
+          x-spec-enum-id: d2a42f6341883e08
+        ubicacion:
+          type: string
+          maxLength: 160
+        fecha_limite:
+          type: string
+          format: date
+          nullable: true
+        no_discriminacion:
+          type: boolean
+        vacantes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        banda_salarial_min:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        salario_confidencial:
+          type: boolean
+        beneficios:
+          type: string
+        medio_postulacion:
+          type: string
+          maxLength: 255
+        email_contacto:
+          type: string
+          maxLength: 254
+        discapacidad:
+          type: boolean
     CredencialesEmpresa:
       type: object
       description: Valida campos explícitos, incluidos los que intentan escribir datos
@@ -2385,6 +2575,8 @@ components:
         id:
           type: integer
           minimum: 1
+        nombre_visible:
+          type: string
         rol:
           type: string
           enum:
@@ -2402,6 +2594,7 @@ components:
           - panel-admin
       required:
       - id
+      - nombre_visible
       - rol
       - perfil_completo
       - destino
@@ -2524,6 +2717,18 @@ components:
         actualizado_en:
           type: string
           format: date-time
+        codigo:
+          type: string
+        emitida_en:
+          type: string
+          format: date
+        identidad_verificada:
+          type: boolean
+        verificada_en:
+          type: string
+          format: date
+          nullable: true
+          description: Fecha del cotejo con el padrón, si quedó registrada.
         credenciales:
           type: array
           items:
@@ -2535,16 +2740,23 @@ components:
                 type: string
               fuente:
                 type: string
+              anio:
+                type: integer
             required:
             - tipo
             - detalle
             - fuente
+            - anio
       required:
       - slug
       - nombre
       - carrera
       - estado_academico
       - actualizado_en
+      - codigo
+      - emitida_en
+      - identidad_verificada
+      - verificada_en
       - credenciales
     Empresa:
       type: object
@@ -2622,10 +2834,19 @@ components:
               type: string
             verificada:
               type: boolean
+            logo_src:
+              type: string
+            banner_src:
+              type: string
+            es_referencial:
+              type: boolean
           required:
           - id
           - nombre
           - verificada
+          - logo_src
+          - banner_src
+          - es_referencial
         estado:
           type: string
         modalidad:
@@ -2640,6 +2861,28 @@ components:
           type: integer
         etiqueta_transparencia:
           type: string
+        creada_en:
+          type: string
+          format: date-time
+        fecha_publicacion:
+          type: string
+          format: date-time
+          nullable: true
+        dias_para_cierre:
+          type: integer
+          nullable: true
+        cierra_pronto:
+          type: boolean
+        salario_confidencial:
+          type: boolean
+        banda_salarial_min:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
       required:
       - id
       - titulo
@@ -2651,6 +2894,219 @@ components:
       - fecha_limite
       - transparencia_pct
       - etiqueta_transparencia
+      - creada_en
+      - fecha_publicacion
+      - dias_para_cierre
+      - cierra_pronto
+      - salario_confidencial
+    ConvAfinidad:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        titulo:
+          type: string
+        tipo:
+          type: string
+        empresa:
+          type: object
+          properties:
+            id:
+              type: integer
+              minimum: 1
+            nombre:
+              type: string
+            verificada:
+              type: boolean
+            logo_src:
+              type: string
+            banner_src:
+              type: string
+            es_referencial:
+              type: boolean
+          required:
+          - id
+          - nombre
+          - verificada
+          - logo_src
+          - banner_src
+          - es_referencial
+        estado:
+          type: string
+        modalidad:
+          type: string
+        ubicacion:
+          type: string
+        fecha_limite:
+          type: string
+          format: date
+          nullable: true
+        transparencia_pct:
+          type: integer
+        etiqueta_transparencia:
+          type: string
+        creada_en:
+          type: string
+          format: date-time
+        fecha_publicacion:
+          type: string
+          format: date-time
+          nullable: true
+        dias_para_cierre:
+          type: integer
+          nullable: true
+        cierra_pronto:
+          type: boolean
+        salario_confidencial:
+          type: boolean
+        banda_salarial_min:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        guardada:
+          type: boolean
+        match:
+          type: integer
+        motivos:
+          type: array
+          items:
+            type: string
+        chips:
+          type: array
+          items:
+            type: string
+      required:
+      - id
+      - titulo
+      - tipo
+      - empresa
+      - estado
+      - modalidad
+      - ubicacion
+      - fecha_limite
+      - transparencia_pct
+      - etiqueta_transparencia
+      - creada_en
+      - fecha_publicacion
+      - dias_para_cierre
+      - cierra_pronto
+      - salario_confidencial
+      - guardada
+      - match
+      - motivos
+      - chips
+    ConvPanel:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        titulo:
+          type: string
+        tipo:
+          type: string
+        empresa:
+          type: object
+          properties:
+            id:
+              type: integer
+              minimum: 1
+            nombre:
+              type: string
+            verificada:
+              type: boolean
+            logo_src:
+              type: string
+            banner_src:
+              type: string
+            es_referencial:
+              type: boolean
+          required:
+          - id
+          - nombre
+          - verificada
+          - logo_src
+          - banner_src
+          - es_referencial
+        estado:
+          type: string
+        modalidad:
+          type: string
+        ubicacion:
+          type: string
+        fecha_limite:
+          type: string
+          format: date
+          nullable: true
+        transparencia_pct:
+          type: integer
+        etiqueta_transparencia:
+          type: string
+        creada_en:
+          type: string
+          format: date-time
+        fecha_publicacion:
+          type: string
+          format: date-time
+          nullable: true
+        dias_para_cierre:
+          type: integer
+          nullable: true
+        cierra_pronto:
+          type: boolean
+        salario_confidencial:
+          type: boolean
+        banda_salarial_min:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        comentario_revision:
+          type: string
+        desglose_transparencia:
+          type: array
+          items:
+            type: object
+            properties:
+              criterio:
+                type: string
+              etiqueta:
+                type: string
+              puntos:
+                type: integer
+              presente:
+                type: boolean
+            required:
+            - criterio
+            - etiqueta
+            - puntos
+            - presente
+      required:
+      - id
+      - titulo
+      - tipo
+      - empresa
+      - estado
+      - modalidad
+      - ubicacion
+      - fecha_limite
+      - transparencia_pct
+      - etiqueta_transparencia
+      - creada_en
+      - fecha_publicacion
+      - dias_para_cierre
+      - cierra_pronto
+      - salario_confidencial
+      - comentario_revision
+      - desglose_transparencia
     ConvGestion:
       type: object
       properties:
@@ -2671,10 +3127,19 @@ components:
               type: string
             verificada:
               type: boolean
+            logo_src:
+              type: string
+            banner_src:
+              type: string
+            es_referencial:
+              type: boolean
           required:
           - id
           - nombre
           - verificada
+          - logo_src
+          - banner_src
+          - es_referencial
         estado:
           type: string
         modalidad:
@@ -2689,6 +3154,28 @@ components:
           type: integer
         etiqueta_transparencia:
           type: string
+        creada_en:
+          type: string
+          format: date-time
+        fecha_publicacion:
+          type: string
+          format: date-time
+          nullable: true
+        dias_para_cierre:
+          type: integer
+          nullable: true
+        cierra_pronto:
+          type: boolean
+        salario_confidencial:
+          type: boolean
+        banda_salarial_min:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
         descripcion:
           type: string
         duracion_estimada:
@@ -2724,16 +3211,6 @@ components:
         incluye_seguro:
           type: boolean
           nullable: true
-        banda_salarial_min:
-          type: string
-          pattern: ^-?[0-9]+(\.[0-9]{2})?$
-          nullable: true
-        banda_salarial_max:
-          type: string
-          pattern: ^-?[0-9]+(\.[0-9]{2})?$
-          nullable: true
-        salario_confidencial:
-          type: boolean
         vacantes:
           type: integer
           nullable: true
@@ -2750,10 +3227,6 @@ components:
           type: string
         comentario_revision:
           type: string
-        fecha_publicacion:
-          type: string
-          format: date-time
-          nullable: true
         medio_postulacion:
           type: string
         email_contacto:
@@ -2769,6 +3242,13 @@ components:
       - fecha_limite
       - transparencia_pct
       - etiqueta_transparencia
+      - creada_en
+      - fecha_publicacion
+      - dias_para_cierre
+      - cierra_pronto
+      - salario_confidencial
+      - banda_salarial_min
+      - banda_salarial_max
       - descripcion
       - duracion_estimada
       - no_discriminacion
@@ -2783,16 +3263,194 @@ components:
       - entidad_otorgante
       - no_vinculo
       - incluye_seguro
-      - banda_salarial_min
-      - banda_salarial_max
-      - salario_confidencial
       - vacantes
       - beneficios
       - discapacidad
       - carreras_objetivo
       - creada_por
       - comentario_revision
+      - medio_postulacion
+      - email_contacto
+    ConvRevision:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        titulo:
+          type: string
+        tipo:
+          type: string
+        empresa:
+          type: object
+          properties:
+            id:
+              type: integer
+              minimum: 1
+            nombre:
+              type: string
+            verificada:
+              type: boolean
+            logo_src:
+              type: string
+            banner_src:
+              type: string
+            es_referencial:
+              type: boolean
+            ruc:
+              type: string
+            razon_social:
+              type: string
+            estado:
+              type: string
+            estado_nombre:
+              type: string
+            web:
+              type: string
+            linkedin:
+              type: string
+          required:
+          - id
+          - nombre
+          - verificada
+          - logo_src
+          - banner_src
+          - es_referencial
+          - ruc
+          - razon_social
+          - estado
+          - estado_nombre
+          - web
+          - linkedin
+        estado:
+          type: string
+        modalidad:
+          type: string
+        ubicacion:
+          type: string
+        fecha_limite:
+          type: string
+          format: date
+          nullable: true
+        transparencia_pct:
+          type: integer
+        etiqueta_transparencia:
+          type: string
+        creada_en:
+          type: string
+          format: date-time
+        fecha_publicacion:
+          type: string
+          format: date-time
+          nullable: true
+        dias_para_cierre:
+          type: integer
+          nullable: true
+        cierra_pronto:
+          type: boolean
+        salario_confidencial:
+          type: boolean
+        banda_salarial_min:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        descripcion:
+          type: string
+        duracion_estimada:
+          type: string
+        no_discriminacion:
+          type: boolean
+        subvencion_remuneracion:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        jornada_horas:
+          type: integer
+          nullable: true
+        requiere_convenio:
+          type: boolean
+          nullable: true
+        ciclo_minimo:
+          type: integer
+          nullable: true
+        tiempo_egreso_meses:
+          type: integer
+          nullable: true
+        regimen:
+          type: string
+        bases_url:
+          type: string
+        cronograma:
+          type: string
+        entidad_otorgante:
+          type: string
+        no_vinculo:
+          type: boolean
+        incluye_seguro:
+          type: boolean
+          nullable: true
+        vacantes:
+          type: integer
+          nullable: true
+        beneficios:
+          type: string
+        discapacidad:
+          type: boolean
+        carreras_objetivo:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        creada_por:
+          type: string
+        comentario_revision:
+          type: string
+        medio_postulacion:
+          type: string
+        email_contacto:
+          type: string
+      required:
+      - id
+      - titulo
+      - tipo
+      - empresa
+      - estado
+      - modalidad
+      - ubicacion
+      - fecha_limite
+      - transparencia_pct
+      - etiqueta_transparencia
+      - creada_en
       - fecha_publicacion
+      - dias_para_cierre
+      - cierra_pronto
+      - salario_confidencial
+      - banda_salarial_min
+      - banda_salarial_max
+      - descripcion
+      - duracion_estimada
+      - no_discriminacion
+      - subvencion_remuneracion
+      - jornada_horas
+      - requiere_convenio
+      - ciclo_minimo
+      - tiempo_egreso_meses
+      - regimen
+      - bases_url
+      - cronograma
+      - entidad_otorgante
+      - no_vinculo
+      - incluye_seguro
+      - vacantes
+      - beneficios
+      - discapacidad
+      - carreras_objetivo
+      - creada_por
+      - comentario_revision
       - medio_postulacion
       - email_contacto
     ConvDetalle:
@@ -2815,10 +3473,19 @@ components:
               type: string
             verificada:
               type: boolean
+            logo_src:
+              type: string
+            banner_src:
+              type: string
+            es_referencial:
+              type: boolean
           required:
           - id
           - nombre
           - verificada
+          - logo_src
+          - banner_src
+          - es_referencial
         estado:
           type: string
         modalidad:
@@ -2833,6 +3500,28 @@ components:
           type: integer
         etiqueta_transparencia:
           type: string
+        creada_en:
+          type: string
+          format: date-time
+        fecha_publicacion:
+          type: string
+          format: date-time
+          nullable: true
+        dias_para_cierre:
+          type: integer
+          nullable: true
+        cierra_pronto:
+          type: boolean
+        salario_confidencial:
+          type: boolean
+        banda_salarial_min:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
+        banda_salarial_max:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]{2})?$
+          nullable: true
         descripcion:
           type: string
         duracion_estimada:
@@ -2868,16 +3557,6 @@ components:
         incluye_seguro:
           type: boolean
           nullable: true
-        banda_salarial_min:
-          type: string
-          pattern: ^-?[0-9]+(\.[0-9]{2})?$
-          nullable: true
-        banda_salarial_max:
-          type: string
-          pattern: ^-?[0-9]+(\.[0-9]{2})?$
-          nullable: true
-        salario_confidencial:
-          type: boolean
         vacantes:
           type: integer
           nullable: true
@@ -2891,6 +3570,10 @@ components:
             type: integer
             minimum: 1
         activa:
+          type: boolean
+        medio_disponible:
+          type: boolean
+        medio_es_correo:
           type: boolean
         guardada:
           type: boolean
@@ -2915,6 +3598,11 @@ components:
       - fecha_limite
       - transparencia_pct
       - etiqueta_transparencia
+      - creada_en
+      - fecha_publicacion
+      - dias_para_cierre
+      - cierra_pronto
+      - salario_confidencial
       - descripcion
       - duracion_estimada
       - no_discriminacion
@@ -2929,16 +3617,52 @@ components:
       - entidad_otorgante
       - no_vinculo
       - incluye_seguro
-      - salario_confidencial
       - vacantes
       - beneficios
       - discapacidad
       - carreras_objetivo
       - activa
+      - medio_disponible
+      - medio_es_correo
       - guardada
       - match
       - motivos
       - chips
+    TransparenciaBorrador:
+      type: object
+      properties:
+        transparencia_pct:
+          type: integer
+        etiqueta_transparencia:
+          type: string
+        desglose_transparencia:
+          type: array
+          items:
+            type: object
+            properties:
+              criterio:
+                type: string
+              etiqueta:
+                type: string
+              puntos:
+                type: integer
+              presente:
+                type: boolean
+            required:
+            - criterio
+            - etiqueta
+            - puntos
+            - presente
+        faltantes:
+          type: array
+          items:
+            type: string
+          description: Campos de Nivel 1 y decisión salarial pendientes en el editor.
+      required:
+      - transparencia_pct
+      - etiqueta_transparencia
+      - desglose_transparencia
+      - faltantes
     Aviso:
       type: object
       properties:
@@ -3115,7 +3839,7 @@ components:
         convocatorias:
           type: array
           items:
-            $ref: '#/components/schemas/ConvResumen'
+            $ref: '#/components/schemas/ConvPanel'
         conteos:
           type: object
           additionalProperties:

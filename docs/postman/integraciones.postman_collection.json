@@ -7,7 +7,7 @@
   "item": [
     {
       "name": "Validación de identidad académica v1",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[INT-01] Confirmar una identidad académica con JWT",
@@ -96,7 +96,7 @@
                 }
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Confirmar una identidad académica con JWT\n\nGIVEN: un egresado autenticado con JWT y un DNI sintético con coincidencia y carrera activa en el padrón de prueba.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_validado}}.\n\nTHEN: HTTP 200. el resultado indica identidad validada, una carrera y fuente UNSA."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Confirmar una identidad académica con JWT\n\nGIVEN: un egresado autenticado con JWT y un DNI sintético con coincidencia y carrera activa en el padrón de prueba.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_validado}}.\n\nTHEN: HTTP 200. el resultado indica identidad validada, una carrera y fuente UNSA."
           }
         },
         {
@@ -183,7 +183,7 @@
                 }
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Validar el formato del DNI en v1\n\nGIVEN: un egresado autenticado con JWT y un valor de DNI no numérico.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_invalido}}.\n\nTHEN: HTTP 400. la validación identifica el parámetro dni."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Validar el formato del DNI en v1\n\nGIVEN: un egresado autenticado con JWT y un valor de DNI no numérico.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_invalido}}.\n\nTHEN: HTTP 400. la validación identifica el parámetro dni."
           }
         },
         {
@@ -269,7 +269,7 @@
                 }
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Denegar el padrón v1 a un reclutador\n\nGIVEN: un reclutador autenticado con JWT y un DNI sintético de prueba.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_no_encontrado}}.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/integraciones/dni-v1.feature · [INT-01] Denegar el padrón v1 a un reclutador\n\nGIVEN: un reclutador autenticado con JWT y un DNI sintético de prueba.\n\nWHEN: GET /api/v1/integraciones/validar-dni/?dni={{dni_no_encontrado}}.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
           }
         }
       ]

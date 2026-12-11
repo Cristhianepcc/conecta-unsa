@@ -69,7 +69,8 @@ class AutenticacionTests(TestCase):
         data = respuesta.json()["data"]
         self.assertEqual(
             data["cuenta"], {"id": self.usuario.pk, "rol": "reclutador",
-                             "perfil_completo": False, "destino": "dashboard-empresa"},
+                             "perfil_completo": False, "destino": "dashboard-empresa",
+                             "nombre_visible": self.usuario.username},
         )
         me = self.client.get(reverse("api_v1:usuarios-me"), HTTP_AUTHORIZATION=f"Bearer {data['access']}")
         self.assertEqual(me.json()["data"], data["cuenta"])

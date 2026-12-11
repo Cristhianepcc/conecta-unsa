@@ -103,6 +103,11 @@ def detalle_visible(actor, convocatoria_id):
         return ficha
     if actor.rol == "reclutador" and empresa_de_reclutador(actor.usuario_id) == ficha.empresa_id:
         return ficha
+    if ficha.estado == ESTADO_CADUCADA and actor.rol == "egresado" and InteraccionConvocatoria.objects.filter(
+        convocatoria_id=convocatoria_id, usuario_id=actor.usuario_id,
+        tipo__in=(INTERACCION_VISTA, INTERACCION_GUARDADA),
+    ).exists():
+        return ficha
     raise NoEncontrada(convocatoria_id)
 
 
@@ -114,7 +119,9 @@ def fijar_guardado(actor, convocatoria_id, guardada):
         eliminadas, _ = guardadas_propias.delete()
         if eliminadas:
             return False
-    detalle_visible(actor, convocatoria_id)
+    ficha = detalle_visible(actor, convocatoria_id)
+    if guardada and ficha.estado != ESTADO_PUBLICADA:
+        raise NoEncontrada(convocatoria_id)
     if guardada:
         InteraccionConvocatoria.objects.get_or_create(
             usuario_id=actor.usuario_id, convocatoria_id=convocatoria_id, tipo=INTERACCION_GUARDADA,

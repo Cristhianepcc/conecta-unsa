@@ -162,7 +162,6 @@ def _guardar_perfil_completado(request, form, perfil, talento, consultar_dni):
         talento.carrera_id = resultado.carrera_id
         talento.estado_academico = resultado.estado_academico
         talento.dni = dni
-        talento.identidad_verificada = True
     else:
         carrera = form.cleaned_data.get("carrera")
         estado = form.cleaned_data.get("estado_academico")
@@ -179,10 +178,10 @@ def _guardar_perfil_completado(request, form, perfil, talento, consultar_dni):
         talento.carrera_id = carrera
         talento.estado_academico = estado
         talento.dni = dni or ""
-        talento.identidad_verificada = False
-
+    talento.registrar_identidad(resultado is not None)
     talento.save(
-        update_fields=["carrera_id", "estado_academico", "dni", "identidad_verificada"]
+        update_fields=["carrera_id", "estado_academico", "dni", "identidad_verificada",
+                       "identidad_verificada_en"]
     )
     registrar_consentimiento(
         perfil,
@@ -389,7 +388,7 @@ def credencial_publica(request, slug):
     from django.urls import reverse
     from django.utils.safestring import mark_safe
 
-    talento = get_object_or_404(PerfilTalento, cred_slug=slug, cred_activa=True)
+    talento = get_object_or_404(PerfilTalento, cred_slug=slug, cred_activa=True, usuario__is_active=True)
     credenciales = [
         {"obj": c, "icono": ICONOS_CREDENCIAL.get(c.tipo, "badge-check")}
         for c in talento.credenciales.filter(visible_para_empresas=True)
@@ -414,7 +413,7 @@ def credencial_publica(request, slug):
             "qr_svg": qr_svg,
             "codigo": slug.upper(),
             "url_publica": url_abs,
-            "verificada_en": talento.actualizado_en,
+            "verificada_en": talento.identidad_verificada_en if talento.identidad_verificada else None,
         },
     )
     response["X-Robots-Tag"] = "noindex, nofollow"

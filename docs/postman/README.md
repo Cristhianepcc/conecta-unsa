@@ -83,5 +83,6 @@ Oculta el editor del entorno y las cabeceras con cookies o tokens antes de captu
 | **Existente** · `/api/validar-dni/` | Newman ejecutó **5 requests, 10 aserciones aprobadas y 0 fallidas** contra Django 6.0.6 local, con SQLite temporal, sesión y padrón sintéticos. Respuestas observadas: `400` por formato, `302` sin sesión, `200` sin coincidencia, `200` con coincidencia y `405` para HEAD autenticado. |
 | **Existente** · Pruebas de Django | **7 pruebas aprobadas** de `apps.integraciones` en el mismo entorno aislado. |
 | **Implementada** · `/api/v1/` | **65 escenarios aprobados** contra Django y PostgreSQL 16. Con los cinco escenarios de compatibilidad se verificaron 70 requests y 140 aserciones. [Resultados por escenario](../evidencias/practica-08/semana-3/newman.json) |
+| **Bloque 10** · Paridad REST | **78 requests y 156 aserciones aprobadas** en PostgreSQL, incluidos los cinco casos de compatibilidad. El parser validó las 13 features. El esquema v2.1 y el SDK validaron las ocho colecciones. [Resultados por escenario](../evidencias/practica-08/bloque-10/newman.json) |
 
 [Esquema Postman v2.1](https://schema.postman.com/json/collection/v2.1.0/docs/index.html) · [Aserciones Postman](https://learning.postman.com/docs/tests-and-scripts/write-scripts/postman-sandbox-reference/pm-test-expect/) · [Referencia Gherkin](https://cucumber.io/docs/gherkin/reference/)

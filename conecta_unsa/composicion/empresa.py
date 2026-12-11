@@ -22,7 +22,7 @@ DASHBOARD_URL = "empresas:dashboard"
 @dataclass
 class FilaPanel:
     ficha: object
-    faltan_transp: list
+    desglose_transparencia: list
 
     def __getattr__(self, nombre):
         return getattr(self.ficha, nombre)
@@ -30,6 +30,10 @@ class FilaPanel:
     @property
     def dias_restantes(self):
         return self.ficha.dias_para_cierre
+
+    @property
+    def faltan_transp(self):
+        return [item for item in self.desglose_transparencia if not item["presente"]]
 
 
 def _metricas(datos):
@@ -58,7 +62,7 @@ def contexto_dashboard(empresa):
         agregado, filas = {}, []
         for ficha in datos["convocatorias"]:
             criterios = datos["desglose_transparencia"][ficha.id]
-            filas.append(FilaPanel(ficha, [criterio for criterio in criterios if not criterio["presente"]]))
+            filas.append(FilaPanel(ficha, criterios))
             suma += ficha.transparencia_pct
             for item in criterios:
                 criterio = agregado.setdefault(item["criterio"], {

@@ -7,7 +7,7 @@
   "item": [
     {
       "name": "Datos de portada",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[COR-01] Exponer portada sin autenticación",
@@ -53,6 +53,11 @@
                   "    pm.expect(data.resumen.nuevas).to.be.a(\"number\");",
                   "    pm.expect(data.destacadas.length).to.be.at.most(6);",
                   "    pm.expect(data.destacadas.every(item => item.estado === \"publicada\")).to.equal(true);",
+                  "    for (const c of pm.response.json().data.destacadas) {",
+                  "        pm.expect(c.empresa.logo_src).to.be.a(\"string\");",
+                  "        pm.expect(c.creada_en).to.be.a(\"string\");",
+                  "        pm.expect(c.empresa).not.to.have.property(\"ruc\");",
+                  "    }",
                   "});"
                 ]
               }
@@ -81,14 +86,14 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/inicio.feature · [COR-01] Exponer portada sin autenticación\n\nGIVEN: un visitante anónimo y datos locales de portada.\n\nWHEN: GET /api/v1/inicio/.\n\nTHEN: HTTP 200. la respuesta contiene métricas, categorías y hasta seis convocatorias destacadas."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/core/inicio.feature · [COR-01] Exponer portada sin autenticación\n\nGIVEN: un visitante anónimo y datos locales de portada.\n\nWHEN: GET /api/v1/inicio/.\n\nTHEN: HTTP 200. la respuesta contiene métricas, categorías y hasta seis convocatorias destacadas."
           }
         }
       ]
     },
     {
       "name": "Moderación de convocatorias",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[COR-02] Listar pendientes de revisión",
@@ -181,7 +186,7 @@
                 }
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-02] Listar pendientes de revisión\n\nGIVEN: un administrador vigente en la allowlist y una convocatoria pendiente con un título conocido.\n\nWHEN: GET /api/v1/admin/convocatorias/?filtro=pendiente&q={{conv_pendiente_busqueda}}.\n\nTHEN: HTTP 200. la bandeja filtrada contiene la convocatoria pendiente y las métricas de moderación."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-02] Listar pendientes de revisión\n\nGIVEN: un administrador vigente en la allowlist y una convocatoria pendiente con un título conocido.\n\nWHEN: GET /api/v1/admin/convocatorias/?filtro=pendiente&q={{conv_pendiente_busqueda}}.\n\nTHEN: HTTP 200. la bandeja filtrada contiene la convocatoria pendiente y las métricas de moderación."
           }
         },
         {
@@ -261,7 +266,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-02] Denegar la bandeja a un reclutador\n\nGIVEN: un reclutador autenticado.\n\nWHEN: GET /api/v1/admin/convocatorias/.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-02] Denegar la bandeja a un reclutador\n\nGIVEN: un reclutador autenticado.\n\nWHEN: GET /api/v1/admin/convocatorias/.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
           }
         },
         {
@@ -310,6 +315,9 @@
                   "    pm.expect(data.alertas).to.be.a(\"array\");",
                   "    pm.expect(data.duplicados).to.be.a(\"array\");",
                   "    pm.expect(data.faltantes).to.be.a(\"array\");",
+                  "    const revision = pm.response.json().data;",
+                  "    pm.expect(revision.convocatoria.empresa.ruc).to.match(/^[0-9]{11}$/);",
+                  "    pm.expect(revision.convocatoria.empresa.razon_social).to.be.a(\"string\");",
                   "});"
                 ]
               }
@@ -347,7 +355,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-03] Abrir el detalle de moderación\n\nGIVEN: un administrador y una convocatoria pendiente.\n\nWHEN: GET /api/v1/admin/convocatorias/{{conv_pendiente_id}}/.\n\nTHEN: HTTP 200. se devuelve la convocatoria seleccionada con alertas, duplicados y faltantes."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-03] Abrir el detalle de moderación\n\nGIVEN: un administrador y una convocatoria pendiente.\n\nWHEN: GET /api/v1/admin/convocatorias/{{conv_pendiente_id}}/.\n\nTHEN: HTTP 200. se devuelve la convocatoria seleccionada con alertas, duplicados y faltantes."
           }
         },
         {
@@ -445,7 +453,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Observar con un comentario\n\nGIVEN: un administrador y una convocatoria pendiente con reclutador vinculado.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_observar_id}}/revision/.\n\nTHEN: HTTP 200. la convocatoria pasa a observada y se devuelve el comentario registrado."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Observar con un comentario\n\nGIVEN: un administrador y una convocatoria pendiente con reclutador vinculado.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_observar_id}}/revision/.\n\nTHEN: HTTP 200. la convocatoria pasa a observada y se devuelve el comentario registrado."
           }
         },
         {
@@ -544,7 +552,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Exigir comentario al observar\n\nGIVEN: un administrador y una convocatoria pendiente.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_pendiente_id}}/revision/.\n\nTHEN: HTTP 400. la validación identifica el comentario obligatorio."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Exigir comentario al observar\n\nGIVEN: un administrador y una convocatoria pendiente.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_pendiente_id}}/revision/.\n\nTHEN: HTTP 400. la validación identifica el comentario obligatorio."
           }
         },
         {
@@ -642,7 +650,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Rechazar una transición desde un estado terminal\n\nGIVEN: un administrador y una convocatoria caducada.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_caducada_id}}/revision/.\n\nTHEN: HTTP 409. el error indica que la transición no está permitida."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-04] Rechazar una transición desde un estado terminal\n\nGIVEN: un administrador y una convocatoria caducada.\n\nWHEN: POST /api/v1/admin/convocatorias/{{conv_caducada_id}}/revision/.\n\nTHEN: HTTP 409. el error indica que la transición no está permitida."
           }
         },
         {
@@ -740,7 +748,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-05] Aprobar en lote solo las pendientes sin alertas\n\nGIVEN: un administrador, una convocatoria pendiente limpia y una pendiente con alertas.\n\nWHEN: POST /api/v1/admin/convocatorias/aprobacion-lote/.\n\nTHEN: HTTP 200. el lote aprueba solo la limpia e informa la otra como omitida por alertas.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"ids\": [\n    {{conv_lote_limpia_id}},\n    {{conv_lote_alerta_id}}\n  ]\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/core/moderacion.feature · [COR-05] Aprobar en lote solo las pendientes sin alertas\n\nGIVEN: un administrador, una convocatoria pendiente limpia y una pendiente con alertas.\n\nWHEN: POST /api/v1/admin/convocatorias/aprobacion-lote/.\n\nTHEN: HTTP 200. el lote aprueba solo la limpia e informa la otra como omitida por alertas.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"ids\": [\n    {{conv_lote_limpia_id}},\n    {{conv_lote_alerta_id}}\n  ]\n}\n```"
           }
         }
       ]

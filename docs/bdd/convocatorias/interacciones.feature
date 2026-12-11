@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @convocatorias
+@implementado @convocatorias
 Feature: Detalle e interacciones con convocatorias
-  Módulo Convocatorias. Contrato REST v1 pendiente de implementación.
+  Módulo Convocatorias. Contrato REST v1 implementado.
 
   Scenario: [CON-01] Leer una convocatoria publicada
     Given un egresado autenticado y una convocatoria publicada y vigente
@@ -47,3 +47,15 @@ Feature: Detalle e interacciones con convocatorias
     When se envía GET /api/v1/convocatorias/historial/
     Then la respuesta tiene estado HTTP 200
     And el historial incluye esa convocatoria una sola vez
+
+  Scenario: [CON-06] Mostrar afinidad de una guardada fuera del feed
+    Given un egresado que guardó una convocatoria luego caducada
+    When se envía GET /api/v1/convocatorias/guardadas/
+    Then la respuesta tiene estado HTTP 200
+    And la convocatoria caducada conserva su afinidad y su estado de guardado
+
+  Scenario: [CON-07] Mostrar afinidad de una visita fuera del feed
+    Given un egresado que visitó una convocatoria luego caducada
+    When se envía GET /api/v1/convocatorias/historial/
+    Then la respuesta tiene estado HTTP 200
+    And la convocatoria caducada aparece una sola vez y conserva su afinidad

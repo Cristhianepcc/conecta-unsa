@@ -7,7 +7,7 @@
   "item": [
     {
       "name": "Acceso a CONECTA UNSA",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[AUTH-01] Autenticar una cuenta de empresa",
@@ -97,7 +97,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-01] Autenticar una cuenta de empresa\n\nGIVEN: un reclutador vinculado a una empresa de prueba con credenciales válidas.\n\nWHEN: POST /api/v1/auth/empresa/.\n\nTHEN: HTTP 200. se emiten access y refresh JWT y se informa el rol de reclutador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"username\": \"{{reclutador_usuario}}\",\n  \"password\": \"{{reclutador_password}}\"\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-01] Autenticar una cuenta de empresa\n\nGIVEN: un reclutador vinculado a una empresa de prueba con credenciales válidas.\n\nWHEN: POST /api/v1/auth/empresa/.\n\nTHEN: HTTP 200. se emiten access y refresh JWT y se informa el rol de reclutador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"username\": \"{{reclutador_usuario}}\",\n  \"password\": \"{{reclutador_password}}\"\n}\n```"
           }
         },
         {
@@ -184,7 +184,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-01] Rechazar una contraseña incorrecta\n\nGIVEN: un reclutador de prueba y una contraseña que no corresponde a la cuenta.\n\nWHEN: POST /api/v1/auth/empresa/.\n\nTHEN: HTTP 401. el error indica credenciales inválidas.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"username\": \"{{reclutador_usuario}}\",\n  \"password\": \"PasswordBDDIncorrecta2026\"\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-01] Rechazar una contraseña incorrecta\n\nGIVEN: un reclutador de prueba y una contraseña que no corresponde a la cuenta.\n\nWHEN: POST /api/v1/auth/empresa/.\n\nTHEN: HTTP 401. el error indica credenciales inválidas.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"username\": \"{{reclutador_usuario}}\",\n  \"password\": \"PasswordBDDIncorrecta2026\"\n}\n```"
           }
         },
         {
@@ -266,7 +266,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-02] Canjear una sesión institucional\n\nGIVEN: un egresado de prueba autenticado mediante Google/allauth con sesión y CSRF vigentes.\n\nWHEN: POST /api/v1/auth/institucional/.\n\nTHEN: HTTP 200. se emiten tokens para la identidad institucional con rol egresado."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-02] Canjear una sesión institucional\n\nGIVEN: un egresado de prueba autenticado mediante Google/allauth con sesión y CSRF vigentes.\n\nWHEN: POST /api/v1/auth/institucional/.\n\nTHEN: HTTP 200. se emiten tokens para la identidad institucional con rol egresado."
           }
         },
         {
@@ -339,7 +339,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-02] Rechazar el canje sin sesión\n\nGIVEN: un cliente sin sesión de Django.\n\nWHEN: POST /api/v1/auth/institucional/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-02] Rechazar el canje sin sesión\n\nGIVEN: un cliente sin sesión de Django.\n\nWHEN: POST /api/v1/auth/institucional/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
           }
         },
         {
@@ -416,7 +416,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-02] Rechazar el canje sin CSRF\n\nGIVEN: un egresado de prueba con sesión institucional y sin token CSRF.\n\nWHEN: POST /api/v1/auth/institucional/.\n\nTHEN: HTTP 403. el error indica que se denegó el canje."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-02] Rechazar el canje sin CSRF\n\nGIVEN: un egresado de prueba con sesión institucional y sin token CSRF.\n\nWHEN: POST /api/v1/auth/institucional/.\n\nTHEN: HTTP 403. el error indica que se denegó el canje."
           }
         },
         {
@@ -504,7 +504,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-03] Renovar y rotar los tokens\n\nGIVEN: un refresh vigente que todavía no se ha utilizado.\n\nWHEN: POST /api/v1/auth/refresh/.\n\nTHEN: HTTP 200. se devuelven un access y un refresh distinto del enviado.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"refresh\": \"{{refresh_renovacion}}\"\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-03] Renovar y rotar los tokens\n\nGIVEN: un refresh vigente que todavía no se ha utilizado.\n\nWHEN: POST /api/v1/auth/refresh/.\n\nTHEN: HTTP 200. se devuelven un access y un refresh distinto del enviado.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"refresh\": \"{{refresh_renovacion}}\"\n}\n```"
           }
         },
         {
@@ -591,7 +591,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-03] Rechazar un refresh rotado\n\nGIVEN: un refresh de prueba que ya fue usado para renovar los tokens.\n\nWHEN: POST /api/v1/auth/refresh/.\n\nTHEN: HTTP 401. el error indica que el refresh es inválido.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"refresh\": \"{{refresh_rotado}}\"\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-03] Rechazar un refresh rotado\n\nGIVEN: un refresh de prueba que ya fue usado para renovar los tokens.\n\nWHEN: POST /api/v1/auth/refresh/.\n\nTHEN: HTTP 401. el error indica que el refresh es inválido.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"refresh\": \"{{refresh_rotado}}\"\n}\n```"
           }
         },
         {
@@ -675,7 +675,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-04] Cerrar la sesión API\n\nGIVEN: un refresh válido emitido para la sesión que se desea finalizar.\n\nWHEN: POST /api/v1/auth/logout/.\n\nTHEN: HTTP 204. la revocación se confirma con un cuerpo vacío.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"refresh\": \"{{refresh_cierre}}\"\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [AUTH-04] Cerrar la sesión API\n\nGIVEN: un refresh válido emitido para la sesión que se desea finalizar.\n\nWHEN: POST /api/v1/auth/logout/.\n\nTHEN: HTTP 204. la revocación se confirma con un cuerpo vacío.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"refresh\": \"{{refresh_cierre}}\"\n}\n```"
           }
         },
         {
@@ -721,6 +721,7 @@
                   "    pm.expect(data.rol).to.eql(\"egresado\");",
                   "    pm.expect(data.perfil_completo).to.eql(true);",
                   "    pm.expect(data.destino).to.eql(\"dashboard-egresado\");",
+                  "    pm.expect(pm.response.json().data.nombre_visible).to.equal(\"Talento BDD\");",
                   "});"
                 ]
               }
@@ -757,7 +758,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [USR-01] Identificar a un egresado autenticado\n\nGIVEN: un JWT de un egresado con perfil completo.\n\nWHEN: GET /api/v1/usuarios/me/.\n\nTHEN: HTTP 200. se informa su identidad, su rol y el destino del dashboard."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [USR-01] Identificar a un egresado autenticado\n\nGIVEN: un JWT de un egresado con perfil completo.\n\nWHEN: GET /api/v1/usuarios/me/.\n\nTHEN: HTTP 200. se informa su identidad, su rol y el destino del dashboard."
           }
         },
         {
@@ -830,14 +831,14 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [USR-01] Requerir autenticación para leer la cuenta\n\nGIVEN: un cliente sin JWT.\n\nWHEN: GET /api/v1/usuarios/me/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/acceso.feature · [USR-01] Requerir autenticación para leer la cuenta\n\nGIVEN: un cliente sin JWT.\n\nWHEN: GET /api/v1/usuarios/me/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
           }
         }
       ]
     },
     {
       "name": "Perfil y credenciales de talento",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[USR-02] Consultar el perfil de talento",
@@ -918,7 +919,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-02] Consultar el perfil de talento\n\nGIVEN: un egresado autenticado con un perfil de talento.\n\nWHEN: GET /api/v1/usuarios/me/perfil/.\n\nTHEN: HTTP 200. se devuelven la completitud y las credenciales del propio perfil sin el campo DNI."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-02] Consultar el perfil de talento\n\nGIVEN: un egresado autenticado con un perfil de talento.\n\nWHEN: GET /api/v1/usuarios/me/perfil/.\n\nTHEN: HTTP 200. se devuelven la completitud y las credenciales del propio perfil sin el campo DNI."
           }
         },
         {
@@ -1017,7 +1018,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-03] Completar el perfil con datos autodeclarados\n\nGIVEN: un egresado en primer ingreso, una carrera activa y los dos consentimientos otorgados.\n\nWHEN: PUT /api/v1/usuarios/me/perfil/.\n\nTHEN: HTTP 200. el perfil guarda la carrera declarada y queda con identidad sin verificar.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"carrera_id\": {{carrera_activa_id}},\n  \"estado_academico\": \"egresado\",\n  \"consentimiento_datos\": true,\n  \"consentimiento_matching\": true\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-03] Completar el perfil con datos autodeclarados\n\nGIVEN: un egresado en primer ingreso, una carrera activa y los dos consentimientos otorgados.\n\nWHEN: PUT /api/v1/usuarios/me/perfil/.\n\nTHEN: HTTP 200. el perfil guarda la carrera declarada y queda con identidad sin verificar.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"carrera_id\": {{carrera_activa_id}},\n  \"estado_academico\": \"egresado\",\n  \"consentimiento_datos\": true,\n  \"consentimiento_matching\": true\n}\n```"
           }
         },
         {
@@ -1116,7 +1117,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-03] Exigir consentimiento para matching\n\nGIVEN: un egresado en primer ingreso que no ha autorizado el matching.\n\nWHEN: PUT /api/v1/usuarios/me/perfil/.\n\nTHEN: HTTP 400. la validación identifica el consentimiento para matching.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"carrera_id\": {{carrera_activa_id}},\n  \"estado_academico\": \"egresado\",\n  \"consentimiento_datos\": true,\n  \"consentimiento_matching\": false\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-03] Exigir consentimiento para matching\n\nGIVEN: un egresado en primer ingreso que no ha autorizado el matching.\n\nWHEN: PUT /api/v1/usuarios/me/perfil/.\n\nTHEN: HTTP 400. la validación identifica el consentimiento para matching.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"carrera_id\": {{carrera_activa_id}},\n  \"estado_academico\": \"egresado\",\n  \"consentimiento_datos\": true,\n  \"consentimiento_matching\": false\n}\n```"
           }
         },
         {
@@ -1211,7 +1212,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-04] Guardar preferencias de convocatorias\n\nGIVEN: un egresado autenticado que prefiere empleo y silencia becas.\n\nWHEN: PATCH /api/v1/usuarios/me/preferencias/.\n\nTHEN: HTTP 200. el perfil devuelve los tipos y la frecuencia elegidos."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-04] Guardar preferencias de convocatorias\n\nGIVEN: un egresado autenticado que prefiere empleo y silencia becas.\n\nWHEN: PATCH /api/v1/usuarios/me/preferencias/.\n\nTHEN: HTTP 200. el perfil devuelve los tipos y la frecuencia elegidos."
           }
         },
         {
@@ -1306,7 +1307,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-04] Rechazar preferencias contradictorias\n\nGIVEN: un egresado que intenta preferir y silenciar empleo a la vez.\n\nWHEN: PATCH /api/v1/usuarios/me/preferencias/.\n\nTHEN: HTTP 400. la validación identifica la lista de categorías silenciadas."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-04] Rechazar preferencias contradictorias\n\nGIVEN: un egresado que intenta preferir y silenciar empleo a la vez.\n\nWHEN: PATCH /api/v1/usuarios/me/preferencias/.\n\nTHEN: HTTP 400. la validación identifica la lista de categorías silenciadas."
           }
         },
         {
@@ -1402,7 +1403,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-05] Registrar una credencial autodeclarada\n\nGIVEN: un egresado autenticado que declara un taller sin hacerlo público.\n\nWHEN: POST /api/v1/usuarios/me/credenciales/.\n\nTHEN: HTTP 201. la credencial devuelve un ID y su fuente es autodeclarado."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-05] Registrar una credencial autodeclarada\n\nGIVEN: un egresado autenticado que declara un taller sin hacerlo público.\n\nWHEN: POST /api/v1/usuarios/me/credenciales/.\n\nTHEN: HTTP 201. la credencial devuelve un ID y su fuente es autodeclarado."
           }
         },
         {
@@ -1484,7 +1485,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-06] Eliminar una credencial propia autodeclarada\n\nGIVEN: un egresado autenticado propietario de una credencial autodeclarada.\n\nWHEN: DELETE /api/v1/usuarios/me/credenciales/{{credencial_propia_id}}/.\n\nTHEN: HTTP 204. la eliminación se confirma con un cuerpo vacío."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-06] Eliminar una credencial propia autodeclarada\n\nGIVEN: un egresado autenticado propietario de una credencial autodeclarada.\n\nWHEN: DELETE /api/v1/usuarios/me/credenciales/{{credencial_propia_id}}/.\n\nTHEN: HTTP 204. la eliminación se confirma con un cuerpo vacío."
           }
         },
         {
@@ -1569,7 +1570,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-06] Proteger una credencial verificada\n\nGIVEN: un egresado autenticado cuya credencial fue verificada institucionalmente.\n\nWHEN: DELETE /api/v1/usuarios/me/credenciales/{{credencial_verificada_id}}/.\n\nTHEN: HTTP 403. el error indica que no puede eliminar la credencial."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-06] Proteger una credencial verificada\n\nGIVEN: un egresado autenticado cuya credencial fue verificada institucionalmente.\n\nWHEN: DELETE /api/v1/usuarios/me/credenciales/{{credencial_verificada_id}}/.\n\nTHEN: HTTP 403. el error indica que no puede eliminar la credencial."
           }
         },
         {
@@ -1654,7 +1655,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-06] Ocultar una credencial ajena\n\nGIVEN: un egresado autenticado y una credencial de otro perfil.\n\nWHEN: DELETE /api/v1/usuarios/me/credenciales/{{credencial_ajena_id}}/.\n\nTHEN: HTTP 404. el error informa que la credencial no se encontró."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-06] Ocultar una credencial ajena\n\nGIVEN: un egresado autenticado y una credencial de otro perfil.\n\nWHEN: DELETE /api/v1/usuarios/me/credenciales/{{credencial_ajena_id}}/.\n\nTHEN: HTTP 404. el error informa que la credencial no se encontró."
           }
         },
         {
@@ -1749,7 +1750,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-07] Activar la credencial pública\n\nGIVEN: un egresado autenticado cuya credencial pública está inactiva.\n\nWHEN: PUT /api/v1/usuarios/me/credencial-publica/.\n\nTHEN: HTTP 200. la credencial queda activa con un slug público."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-07] Activar la credencial pública\n\nGIVEN: un egresado autenticado cuya credencial pública está inactiva.\n\nWHEN: PUT /api/v1/usuarios/me/credencial-publica/.\n\nTHEN: HTTP 200. la credencial queda activa con un slug público."
           }
         },
         {
@@ -1843,7 +1844,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-07] Revocar la credencial pública\n\nGIVEN: un egresado autenticado cuya credencial pública está activa y tiene un slug conocido.\n\nWHEN: PUT /api/v1/usuarios/me/credencial-publica/.\n\nTHEN: HTTP 200. la credencial queda inactiva y conserva su slug."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-07] Revocar la credencial pública\n\nGIVEN: un egresado autenticado cuya credencial pública está activa y tiene un slug conocido.\n\nWHEN: PUT /api/v1/usuarios/me/credencial-publica/.\n\nTHEN: HTTP 200. la credencial queda inactiva y conserva su slug."
           }
         },
         {
@@ -1889,6 +1890,12 @@
                   "    pm.expect(data).not.to.have.property(\"dni\");",
                   "    pm.expect(data.credenciales.map(cred => cred.detalle)).to.eql([\"Taller público de prueba\"]);",
                   "    pm.expect(pm.response.headers.get(\"X-Robots-Tag\")).to.equal(\"noindex, nofollow\");",
+                  "    const constancia = pm.response.json().data;",
+                  "    pm.expect(constancia.codigo).to.equal(constancia.slug.toUpperCase());",
+                  "    pm.expect(constancia.emitida_en).to.match(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);",
+                  "    pm.expect(constancia.identidad_verificada).to.be.false;",
+                  "    pm.expect(constancia.verificada_en).to.be.null;",
+                  "    pm.expect(constancia.credenciales[0].anio).to.be.a(\"number\");",
                   "});"
                 ]
               }
@@ -1919,7 +1926,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-08] Leer una credencial pública activa\n\nGIVEN: un slug compartido correspondiente a un perfil activo con una credencial visible y una oculta.\n\nWHEN: GET /api/v1/usuarios/credenciales-publicas/{{credencial_publica_slug}}/.\n\nTHEN: HTTP 200. la respuesta contiene solo la credencial visible, omite el DNI y solicita a los buscadores que no la indexen."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-08] Leer una credencial pública activa\n\nGIVEN: un slug compartido correspondiente a un perfil activo con una credencial visible y una oculta.\n\nWHEN: GET /api/v1/usuarios/credenciales-publicas/{{credencial_publica_slug}}/.\n\nTHEN: HTTP 200. la respuesta contiene solo la credencial visible, omite el DNI y solicita a los buscadores que no la indexen."
           }
         },
         {
@@ -1993,7 +2000,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-08] Ocultar una credencial pública revocada\n\nGIVEN: un slug que pertenece a un perfil cuya publicación fue revocada.\n\nWHEN: GET /api/v1/usuarios/credenciales-publicas/{{credencial_revocada_slug}}/.\n\nTHEN: HTTP 404. el error indica que la credencial pública no se encontró."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/usuarios/perfil.feature · [USR-08] Ocultar una credencial pública revocada\n\nGIVEN: un slug que pertenece a un perfil cuya publicación fue revocada.\n\nWHEN: GET /api/v1/usuarios/credenciales-publicas/{{credencial_revocada_slug}}/.\n\nTHEN: HTTP 404. el error indica que la credencial pública no se encontró."
           }
         }
       ]

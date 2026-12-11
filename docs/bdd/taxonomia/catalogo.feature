@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @taxonomia
+@implementado @taxonomia
 Feature: Catálogo académico
-  Módulo Taxonomía. Contrato REST v1 pendiente de implementación.
+  Módulo Taxonomía. Contrato REST v1 implementado.
 
   Scenario: [TAX-01] Listar la taxonomía vigente
     Given una sesión API válida y un catálogo con una carrera activa y otra inactiva que pertenece a un grupo afín

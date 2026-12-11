@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @empresas
+@implementado @empresas
 Feature: Registro de empresa
-  Módulo Empresas. Contrato REST v1 pendiente de implementación.
+  Módulo Empresas. Contrato REST v1 implementado.
 
   Scenario: [EMP-01] Registrar una empresa y su reclutador
     Given un RUC sintético de once dígitos y un nombre de usuario de prueba disponibles

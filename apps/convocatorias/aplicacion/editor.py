@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
+from apps.core.aplicacion.configuracion import pesos_transparencia
 from apps.empresas.aplicacion.contratos import empresa_de_reclutador, empresa_para_publicacion
 from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
 
@@ -11,6 +12,7 @@ from apps.convocatorias import flujo
 from apps.convocatorias.aplicacion.consultas import NoEncontrada, proyectar
 from apps.convocatorias.aplicacion.destino import tipo_destino
 from apps.convocatorias.dominio.estados import ESTADO_CADUCADA, ESTADO_RECHAZADA, MODALIDADES
+from apps.convocatorias.dominio.transparencia import calcular_transparencia, desglose_transparencia
 from apps.convocatorias.models import CREADA_POR_EMPRESA, Convocatoria
 from apps.convocatorias.services import errores_legales, faltantes_nivel_1, puntos_por_criterio, validar_legal
 
@@ -58,6 +60,33 @@ def contexto_editor(actor, convocatoria_id=None):
     else:
         ficha, = proyectar([_convocatoria(empresa_id, convocatoria_id)])
     return {"empresa": empresa, "conv": ficha, "puntos_transp": puntos_por_criterio()}
+
+
+def evaluar_borrador(actor, campos, convocatoria_id=None):
+    empresa_id = _empresa(actor)
+    conv = (
+        Convocatoria(empresa_id=empresa_id, creada_por=CREADA_POR_EMPRESA)
+        if convocatoria_id is None else _convocatoria(empresa_id, convocatoria_id)
+    )
+    empresa = empresa_para_publicacion(empresa_id)
+    if not empresa or not empresa.activa:
+        raise PermissionError("La empresa todavía no puede publicar")
+    if conv.estado in (ESTADO_CADUCADA, ESTADO_RECHAZADA):
+        raise EstadoTerminal
+    for campo, valor in campos.items():
+        setattr(conv, campo, valor)
+    pesos = pesos_transparencia()
+    conv.transparencia_pct = calcular_transparencia(conv, pesos)
+    faltantes = faltantes_nivel_1(conv)
+    if not (conv.es_voluntariado or conv.salario_confidencial or
+            (conv.banda_salarial_min and conv.banda_salarial_max)):
+        faltantes.append("banda_salarial")
+    return {
+        "transparencia_pct": conv.transparencia_pct,
+        "etiqueta_transparencia": conv.etiqueta_transparencia,
+        "desglose_transparencia": desglose_transparencia(conv, pesos),
+        "faltantes": faltantes,
+    }
 
 
 def _aplicar(conv, campos, carreras_objetivo, *, validar_antes=False):

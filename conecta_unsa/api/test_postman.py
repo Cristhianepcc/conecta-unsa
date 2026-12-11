@@ -45,7 +45,8 @@ class PostmanTests(LiveServerTestCase):
         grupo.carreras.add(activa, inactiva)
 
         clave = token_urlsafe(24)
-        talento = USUARIO.objects.create_user("talento_bdd", email="talento.bdd@unsa.edu.pe")
+        talento = USUARIO.objects.create_user("talento_bdd", email="talento.bdd@unsa.edu.pe",
+                                             first_name="Talento", last_name="BDD")
         talento.perfil.perfil_completo = True
         talento.perfil.save(update_fields=["perfil_completo"])
         perfil = PerfilTalento.objects.create(
@@ -101,7 +102,8 @@ class PostmanTests(LiveServerTestCase):
         guardada_ajena = convocatoria(ajena, "Segunda oportunidad elegible", transparencia_pct=66)
         vencida = convocatoria(ajena, "Oportunidad vencida", fecha_limite=hoy - timedelta(days=1))
         no_elegible = convocatoria(ajena, "Prácticas para estudiantes", tipo="practica_preprofesional")
-        observada = convocatoria(propia, "Corrección del puesto de apoyo", estado="observada", transparencia_pct=44)
+        observada = convocatoria(propia, "Corrección del puesto de apoyo", estado="observada", transparencia_pct=44,
+                                  comentario_revision="Agrega información sobre el puesto.")
         conv_pendiente = convocatoria(ajena, "Pendiente en bandeja BDD", estado="pendiente")
         observar = convocatoria(empresa_observar, "Observar por documentación", estado="pendiente")
         caducada = convocatoria(ajena, "Histórica caducada", estado="caducada")
@@ -111,6 +113,8 @@ class PostmanTests(LiveServerTestCase):
             InteraccionConvocatoria(usuario=talento, convocatoria=publicada, tipo="guardada"),
             InteraccionConvocatoria(usuario=talento, convocatoria=publicada, tipo="vista"),
             InteraccionConvocatoria(usuario=otro, convocatoria=guardada_ajena, tipo="guardada"),
+            InteraccionConvocatoria(usuario=talento, convocatoria=caducada, tipo="guardada"),
+            InteraccionConvocatoria(usuario=talento, convocatoria=caducada, tipo="vista"),
         ])
 
         cred_propia = Credencial.objects.create(perfil=perfil, tipo="taller", detalle="Taller autodeclarado inicial")
@@ -198,7 +202,7 @@ class PostmanTests(LiveServerTestCase):
         salida = os.getenv("NEWMAN_RESUMEN")
         if salida:
             Path(salida).write_text(json.dumps(casos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        self.assertEqual(len(casos), 70)
+        self.assertEqual(len(casos), 78)
         self.assertEqual(sum(caso["escenario"].startswith("[INT-LEG]") for caso in casos), 5)
         self.assertEqual(errores, [], [caso for caso in casos if not caso["aprobado"]])
         self.assertTrue(all(caso["aprobado"] for caso in casos), [caso for caso in casos if not caso["aprobado"]])

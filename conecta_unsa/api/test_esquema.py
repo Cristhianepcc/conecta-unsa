@@ -27,7 +27,7 @@ class OpenAPITests(SimpleTestCase):
                 r"\| ([A-Z]+-\d+) · \`(GET|POST|PUT|PATCH|DELETE) (/api/v1/[^\x60]+)\`", contratos,
             )
         }
-        self.assertEqual(len(rutas), 33)
+        self.assertEqual(len(rutas), 35)
         self.assertEqual(rutas, esperadas)
 
         adaptadores = set()

@@ -49,3 +49,21 @@ class CoreRESTTests(TestCase):
                 {"id": conv.pk, "motivo": "estado_invalido"}, {"id": 90001, "motivo": "no_encontrada"},
             ],
         })
+
+    def test_revision_devuelve_empresa_legal_y_candidata_real_solo_al_admin(self):
+        campos = {"empresa_id": self.empresa.pk, "tipo": "empleo",
+                  "titulo": "Especialista en análisis territorial",
+                  "descripcion": "Comparación de informes territoriales y análisis de indicadores."}
+        duplicada = Convocatoria.objects.create(estado="publicada", **campos)
+        conv = Convocatoria.objects.create(estado="pendiente", **campos)
+        url = reverse("api_v1:revision", args=[conv.pk])
+        respuesta = self.cliente(self.admin).get(url)
+        self.assertEqual(respuesta.status_code, 200)
+        datos = respuesta.json()["data"]
+        self.assertEqual(datos["convocatoria"]["empresa"]["ruc"], self.empresa.ruc)
+        comparacion, = datos["duplicados"]
+        self.assertEqual(comparacion["convocatoria_id"], duplicada.pk)
+        self.assertEqual(comparacion["convocatoria"]["titulo"], duplicada.titulo)
+        self.assertEqual(comparacion["convocatoria"]["estado"], "publicada")
+        self.assertTrue(comparacion["convocatoria"]["creada_en"])
+        self.assertEqual(self.cliente(self.reclutador).get(url).status_code, 403)

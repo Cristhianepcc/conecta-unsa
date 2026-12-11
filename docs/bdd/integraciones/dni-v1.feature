@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @integraciones
+@implementado @integraciones
 Feature: Validación de identidad académica v1
-  Módulo Integraciones. Contrato REST v1 pendiente de implementación.
+  Módulo Integraciones. Contrato REST v1 implementado.
 
   Scenario: [INT-01] Confirmar una identidad académica con JWT
     Given un egresado autenticado con JWT y un DNI sintético con coincidencia y carrera activa en el padrón de prueba

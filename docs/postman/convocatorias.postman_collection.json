@@ -7,7 +7,7 @@
   "item": [
     {
       "name": "Envío y corrección de convocatorias",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[CON-02] Enviar una convocatoria a revisión",
@@ -103,7 +103,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-02] Enviar una convocatoria a revisión\n\nGIVEN: una empresa activa y un empleo válido cuya transparencia queda por debajo del umbral de publicación automática.\n\nWHEN: POST /api/v1/convocatorias/.\n\nTHEN: HTTP 201. la convocatoria queda pendiente y vinculada a la empresa del reclutador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"tipo\": \"empleo\",\n  \"titulo\": \"Puesto de prueba BDD\",\n  \"descripcion\": \"Convocatoria sintética para el equipo de pruebas. Describe las funciones, requisitos de ejemplo y proceso de postulación.\",\n  \"modalidad\": \"hibrido\",\n  \"ubicacion\": \"Arequipa\",\n  \"duracion_estimada\": \"6 meses\",\n  \"fecha_limite\": \"{{fecha_limite}}\",\n  \"medio_postulacion\": \"https://example.invalid/postular\",\n  \"email_contacto\": \"empleos@example.invalid\",\n  \"no_discriminacion\": true,\n  \"regimen\": \"Régimen de prueba\",\n  \"carreras_objetivo\": [\n    {{carrera_activa_id}}\n  ]\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-02] Enviar una convocatoria a revisión\n\nGIVEN: una empresa activa y un empleo válido cuya transparencia queda por debajo del umbral de publicación automática.\n\nWHEN: POST /api/v1/convocatorias/.\n\nTHEN: HTTP 201. la convocatoria queda pendiente y vinculada a la empresa del reclutador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"tipo\": \"empleo\",\n  \"titulo\": \"Puesto de prueba BDD\",\n  \"descripcion\": \"Convocatoria sintética para el equipo de pruebas. Describe las funciones, requisitos de ejemplo y proceso de postulación.\",\n  \"modalidad\": \"hibrido\",\n  \"ubicacion\": \"Arequipa\",\n  \"duracion_estimada\": \"6 meses\",\n  \"fecha_limite\": \"{{fecha_limite}}\",\n  \"medio_postulacion\": \"https://example.invalid/postular\",\n  \"email_contacto\": \"empleos@example.invalid\",\n  \"no_discriminacion\": true,\n  \"regimen\": \"Régimen de prueba\",\n  \"carreras_objetivo\": [\n    {{carrera_activa_id}}\n  ]\n}\n```"
           }
         },
         {
@@ -200,7 +200,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-02] Publicar por semáforo de confianza\n\nGIVEN: una empresa activa verificada, sin alertas ni publicaciones similares y con los pesos predeterminados.\n\nWHEN: POST /api/v1/convocatorias/.\n\nTHEN: HTTP 201. la convocatoria queda publicada automáticamente y tiene una fecha de publicación.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"tipo\": \"empleo\",\n  \"titulo\": \"Convocatoria de publicación automática BDD\",\n  \"descripcion\": \"Convocatoria sintética para el equipo de pruebas. Describe las funciones, requisitos de ejemplo y proceso de postulación.\",\n  \"modalidad\": \"hibrido\",\n  \"ubicacion\": \"Arequipa\",\n  \"duracion_estimada\": \"6 meses\",\n  \"fecha_limite\": \"{{fecha_limite}}\",\n  \"medio_postulacion\": \"https://example.invalid/postular\",\n  \"email_contacto\": \"empleos@example.invalid\",\n  \"no_discriminacion\": true,\n  \"regimen\": \"Régimen de prueba\",\n  \"carreras_objetivo\": [\n    {{carrera_activa_id}}\n  ],\n  \"banda_salarial_min\": \"1900.00\",\n  \"banda_salarial_max\": \"2400.00\",\n  \"vacantes\": 2,\n  \"beneficios\": \"Beneficios de prueba\",\n  \"discapacidad\": true\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-02] Publicar por semáforo de confianza\n\nGIVEN: una empresa activa verificada, sin alertas ni publicaciones similares y con los pesos predeterminados.\n\nWHEN: POST /api/v1/convocatorias/.\n\nTHEN: HTTP 201. la convocatoria queda publicada automáticamente y tiene una fecha de publicación.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"tipo\": \"empleo\",\n  \"titulo\": \"Convocatoria de publicación automática BDD\",\n  \"descripcion\": \"Convocatoria sintética para el equipo de pruebas. Describe las funciones, requisitos de ejemplo y proceso de postulación.\",\n  \"modalidad\": \"hibrido\",\n  \"ubicacion\": \"Arequipa\",\n  \"duracion_estimada\": \"6 meses\",\n  \"fecha_limite\": \"{{fecha_limite}}\",\n  \"medio_postulacion\": \"https://example.invalid/postular\",\n  \"email_contacto\": \"empleos@example.invalid\",\n  \"no_discriminacion\": true,\n  \"regimen\": \"Régimen de prueba\",\n  \"carreras_objetivo\": [\n    {{carrera_activa_id}}\n  ],\n  \"banda_salarial_min\": \"1900.00\",\n  \"banda_salarial_max\": \"2400.00\",\n  \"vacantes\": 2,\n  \"beneficios\": \"Beneficios de prueba\",\n  \"discapacidad\": true\n}\n```"
           }
         },
         {
@@ -297,7 +297,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-02] Rechazar remuneración en voluntariado\n\nGIVEN: un reclutador de una empresa activa que ofrece un monto positivo para voluntariado.\n\nWHEN: POST /api/v1/convocatorias/.\n\nTHEN: HTTP 400. la validación identifica subvencion_remuneracion.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"tipo\": \"voluntariado\",\n  \"titulo\": \"Puesto de prueba BDD\",\n  \"descripcion\": \"Convocatoria sintética para el equipo de pruebas. Describe las funciones, requisitos de ejemplo y proceso de postulación.\",\n  \"modalidad\": \"hibrido\",\n  \"ubicacion\": \"Arequipa\",\n  \"duracion_estimada\": \"6 meses\",\n  \"fecha_limite\": \"{{fecha_limite}}\",\n  \"medio_postulacion\": \"https://example.invalid/postular\",\n  \"email_contacto\": \"empleos@example.invalid\",\n  \"no_discriminacion\": true,\n  \"regimen\": \"Régimen de prueba\",\n  \"carreras_objetivo\": [\n    {{carrera_activa_id}}\n  ],\n  \"subvencion_remuneracion\": \"400.00\"\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-02] Rechazar remuneración en voluntariado\n\nGIVEN: un reclutador de una empresa activa que ofrece un monto positivo para voluntariado.\n\nWHEN: POST /api/v1/convocatorias/.\n\nTHEN: HTTP 400. la validación identifica subvencion_remuneracion.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"tipo\": \"voluntariado\",\n  \"titulo\": \"Puesto de prueba BDD\",\n  \"descripcion\": \"Convocatoria sintética para el equipo de pruebas. Describe las funciones, requisitos de ejemplo y proceso de postulación.\",\n  \"modalidad\": \"hibrido\",\n  \"ubicacion\": \"Arequipa\",\n  \"duracion_estimada\": \"6 meses\",\n  \"fecha_limite\": \"{{fecha_limite}}\",\n  \"medio_postulacion\": \"https://example.invalid/postular\",\n  \"email_contacto\": \"empleos@example.invalid\",\n  \"no_discriminacion\": true,\n  \"regimen\": \"Régimen de prueba\",\n  \"carreras_objetivo\": [\n    {{carrera_activa_id}}\n  ],\n  \"subvencion_remuneracion\": \"400.00\"\n}\n```"
           }
         },
         {
@@ -393,7 +393,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-02] Impedir publicación por una empresa pendiente\n\nGIVEN: un reclutador autenticado cuya empresa está pendiente.\n\nWHEN: POST /api/v1/convocatorias/.\n\nTHEN: HTTP 403. el error indica que la empresa no puede publicar.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"tipo\": \"empleo\",\n  \"titulo\": \"Puesto de prueba BDD\",\n  \"descripcion\": \"Convocatoria sintética para el equipo de pruebas. Describe las funciones, requisitos de ejemplo y proceso de postulación.\",\n  \"modalidad\": \"hibrido\",\n  \"ubicacion\": \"Arequipa\",\n  \"duracion_estimada\": \"6 meses\",\n  \"fecha_limite\": \"{{fecha_limite}}\",\n  \"medio_postulacion\": \"https://example.invalid/postular\",\n  \"email_contacto\": \"empleos@example.invalid\",\n  \"no_discriminacion\": true,\n  \"regimen\": \"Régimen de prueba\",\n  \"carreras_objetivo\": [\n    {{carrera_activa_id}}\n  ]\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-02] Impedir publicación por una empresa pendiente\n\nGIVEN: un reclutador autenticado cuya empresa está pendiente.\n\nWHEN: POST /api/v1/convocatorias/.\n\nTHEN: HTTP 403. el error indica que la empresa no puede publicar.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"tipo\": \"empleo\",\n  \"titulo\": \"Puesto de prueba BDD\",\n  \"descripcion\": \"Convocatoria sintética para el equipo de pruebas. Describe las funciones, requisitos de ejemplo y proceso de postulación.\",\n  \"modalidad\": \"hibrido\",\n  \"ubicacion\": \"Arequipa\",\n  \"duracion_estimada\": \"6 meses\",\n  \"fecha_limite\": \"{{fecha_limite}}\",\n  \"medio_postulacion\": \"https://example.invalid/postular\",\n  \"email_contacto\": \"empleos@example.invalid\",\n  \"no_discriminacion\": true,\n  \"regimen\": \"Régimen de prueba\",\n  \"carreras_objetivo\": [\n    {{carrera_activa_id}}\n  ]\n}\n```"
           }
         },
         {
@@ -489,7 +489,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-03] Corregir y reenviar una convocatoria observada\n\nGIVEN: un reclutador de empresa activa con una convocatoria propia observada, válida al corregirla y con transparencia inferior a 80.\n\nWHEN: PATCH /api/v1/convocatorias/{{conv_observada_id}}/.\n\nTHEN: HTTP 200. se devuelve el título corregido y la convocatoria vuelve a pendiente."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-03] Corregir y reenviar una convocatoria observada\n\nGIVEN: un reclutador de empresa activa con una convocatoria propia observada, válida al corregirla y con transparencia inferior a 80.\n\nWHEN: PATCH /api/v1/convocatorias/{{conv_observada_id}}/.\n\nTHEN: HTTP 200. se devuelve el título corregido y la convocatoria vuelve a pendiente."
           }
         },
         {
@@ -585,14 +585,510 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-03] Ocultar una convocatoria de otra empresa al editar\n\nGIVEN: un reclutador autenticado y una convocatoria perteneciente a otra empresa.\n\nWHEN: PATCH /api/v1/convocatorias/{{conv_ajena_id}}/.\n\nTHEN: HTTP 404. el error informa que la convocatoria no se encontró."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-03] Ocultar una convocatoria de otra empresa al editar\n\nGIVEN: un reclutador autenticado y una convocatoria perteneciente a otra empresa.\n\nWHEN: PATCH /api/v1/convocatorias/{{conv_ajena_id}}/.\n\nTHEN: HTTP 404. el error informa que la convocatoria no se encontró."
+          }
+        },
+        {
+          "name": "[CON-08] Leer los datos de la convocatoria propia para editar",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador con una convocatoria propia observada.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\",\"conv_destino\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_observada_id\"];",
+                  "faltantes.push(...ids.filter(key => !/^[0-9]+$/.test(String(pm.variables.get(key))) || Number(pm.variables.get(key)) <= 0));",
+                  "if (faltantes.length) {",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", () => pm.expect(faltantes).to.be.empty);",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador con una convocatoria propia observada.",
+                  "// WHEN: GET /api/v1/convocatorias/{{conv_observada_id}}/edicion/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"THEN el editor recibe el correo de contacto y el destino de postulación de la empresa\", function () {",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.email_contacto).to.equal(\"empleo@example.invalid\");",
+                  "    pm.expect(data.medio_postulacion).to.equal(pm.variables.get(\"conv_destino\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/convocatorias/{{conv_observada_id}}/edicion/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "{{conv_observada_id}}",
+                "edicion",
+                ""
+              ]
+            },
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-08] Leer los datos de la convocatoria propia para editar\n\nGIVEN: un reclutador con una convocatoria propia observada.\n\nWHEN: GET /api/v1/convocatorias/{{conv_observada_id}}/edicion/.\n\nTHEN: HTTP 200. el editor recibe el correo de contacto y el destino de postulación de la empresa."
+          }
+        },
+        {
+          "name": "[CON-08] Proteger la lectura del editor de otra empresa",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado y una convocatoria de otra empresa.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_ajena_id\"];",
+                  "faltantes.push(...ids.filter(key => !/^[0-9]+$/.test(String(pm.variables.get(key))) || Number(pm.variables.get(key)) <= 0));",
+                  "if (faltantes.length) {",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", () => pm.expect(faltantes).to.be.empty);",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador autenticado y una convocatoria de otra empresa.",
+                  "// WHEN: GET /api/v1/convocatorias/{{conv_ajena_id}}/edicion/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 404\", () => pm.expect(pm.response.code).to.equal(404));",
+                  "pm.test(\"THEN el recurso es indistinguible de un ID inexistente\", function () {",
+                  "    pm.expect(pm.response.json().error.codigo).to.equal(\"no_encontrado\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/convocatorias/{{conv_ajena_id}}/edicion/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "{{conv_ajena_id}}",
+                "edicion",
+                ""
+              ]
+            },
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-08] Proteger la lectura del editor de otra empresa\n\nGIVEN: un reclutador autenticado y una convocatoria de otra empresa.\n\nWHEN: GET /api/v1/convocatorias/{{conv_ajena_id}}/edicion/.\n\nTHEN: HTTP 404. el recurso es indistinguible de un ID inexistente."
+          }
+        },
+        {
+          "name": "[CON-08] Restringir el editor al rol empresarial",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_observada_id\"];",
+                  "faltantes.push(...ids.filter(key => !/^[0-9]+$/.test(String(pm.variables.get(key))) || Number(pm.variables.get(key)) <= 0));",
+                  "if (faltantes.length) {",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", () => pm.expect(faltantes).to.be.empty);",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado autenticado.",
+                  "// WHEN: GET /api/v1/convocatorias/{{conv_observada_id}}/edicion/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 403\", () => pm.expect(pm.response.code).to.equal(403));",
+                  "pm.test(\"THEN el error indica permiso insuficiente\", function () {",
+                  "    pm.expect(pm.response.json().error.codigo).to.equal(\"prohibido\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/convocatorias/{{conv_observada_id}}/edicion/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "{{conv_observada_id}}",
+                "edicion",
+                ""
+              ]
+            },
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-08] Restringir el editor al rol empresarial\n\nGIVEN: un egresado autenticado.\n\nWHEN: GET /api/v1/convocatorias/{{conv_observada_id}}/edicion/.\n\nTHEN: HTTP 403. el error indica permiso insuficiente."
+          }
+        },
+        {
+          "name": "[CON-09] Evaluar la transparencia de un borrador sin publicar",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador de empresa activa y un borrador parcial con vacantes.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [];",
+                  "faltantes.push(...ids.filter(key => !/^[0-9]+$/.test(String(pm.variables.get(key))) || Number(pm.variables.get(key)) <= 0));",
+                  "if (faltantes.length) {",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", () => pm.expect(faltantes).to.be.empty);",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "pm.variables.set(\"cuerpo_bdd\", JSON.stringify({\"vacantes\":3}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador de empresa activa y un borrador parcial con vacantes.",
+                  "// WHEN: POST /api/v1/convocatorias/transparencia/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"THEN el servidor puntúa las vacantes y marca los campos fundamentales ausentes\", function () {",
+                  "    const data = pm.response.json().data;",
+                  "    const vacantes = data.desglose_transparencia.find(item => item.criterio === \"vacantes\");",
+                  "    pm.expect(vacantes.presente).to.be.true;",
+                  "    pm.expect(data.transparencia_pct).to.equal(vacantes.puntos);",
+                  "    pm.expect(data.faltantes).to.include(\"titulo\");",
+                  "    pm.expect(data).not.to.have.property(\"id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_bdd}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/convocatorias/transparencia/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "transparencia",
+                ""
+              ]
+            },
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-09] Evaluar la transparencia de un borrador sin publicar\n\nGIVEN: un reclutador de empresa activa y un borrador parcial con vacantes.\n\nWHEN: POST /api/v1/convocatorias/transparencia/.\n\nTHEN: HTTP 200. el servidor puntúa las vacantes y marca los campos fundamentales ausentes.\n\nPlantilla del cuerpo JSON\n\n```\n{\"vacantes\":3}\n```"
+          }
+        },
+        {
+          "name": "[CON-09] Impedir evaluar un borrador de otra empresa",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador de empresa activa y un ID de otra empresa.",
+                  "const requeridas = [\"base_url\",\"token_reclutador\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_ajena_id\"];",
+                  "faltantes.push(...ids.filter(key => !/^[0-9]+$/.test(String(pm.variables.get(key))) || Number(pm.variables.get(key)) <= 0));",
+                  "if (faltantes.length) {",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", () => pm.expect(faltantes).to.be.empty);",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "pm.variables.set(\"cuerpo_bdd\", JSON.stringify({\"convocatoria_id\":Number(pm.variables.get(\"conv_ajena_id\"))}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador de empresa activa y un ID de otra empresa.",
+                  "// WHEN: POST /api/v1/convocatorias/transparencia/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 404\", () => pm.expect(pm.response.code).to.equal(404));",
+                  "pm.test(\"THEN el servidor protege la ficha ajena\", function () {",
+                  "    pm.expect(pm.response.json().error.codigo).to.equal(\"no_encontrado\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_bdd}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/convocatorias/transparencia/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "transparencia",
+                ""
+              ]
+            },
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-09] Impedir evaluar un borrador de otra empresa\n\nGIVEN: un reclutador de empresa activa y un ID de otra empresa.\n\nWHEN: POST /api/v1/convocatorias/transparencia/.\n\nTHEN: HTTP 404. el servidor protege la ficha ajena.\n\nPlantilla del cuerpo JSON\n\n```\n{\"convocatoria_id\":{{conv_ajena_id}}}\n```"
+          }
+        },
+        {
+          "name": "[CON-09] Impedir la evaluación a una empresa pendiente",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador vinculado a una empresa pendiente de activación.",
+                  "const requeridas = [\"base_url\",\"token_reclutador_pendiente\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [];",
+                  "faltantes.push(...ids.filter(key => !/^[0-9]+$/.test(String(pm.variables.get(key))) || Number(pm.variables.get(key)) <= 0));",
+                  "if (faltantes.length) {",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", () => pm.expect(faltantes).to.be.empty);",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "pm.variables.set(\"cuerpo_bdd\", JSON.stringify({}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un reclutador vinculado a una empresa pendiente de activación.",
+                  "// WHEN: POST /api/v1/convocatorias/transparencia/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 403\", () => pm.expect(pm.response.code).to.equal(403));",
+                  "pm.test(\"THEN el servidor indica permiso insuficiente\", function () {",
+                  "    pm.expect(pm.response.json().error.codigo).to.equal(\"prohibido\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_reclutador_pendiente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{cuerpo_bdd}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/convocatorias/transparencia/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "transparencia",
+                ""
+              ]
+            },
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/publicacion.feature · [CON-09] Impedir la evaluación a una empresa pendiente\n\nGIVEN: un reclutador vinculado a una empresa pendiente de activación.\n\nWHEN: POST /api/v1/convocatorias/transparencia/.\n\nTHEN: HTTP 403. el servidor indica permiso insuficiente.\n\nPlantilla del cuerpo JSON\n\n```\n{}\n```"
           }
         }
       ]
     },
     {
       "name": "Detalle e interacciones con convocatorias",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[CON-01] Leer una convocatoria publicada",
@@ -677,7 +1173,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-01] Leer una convocatoria publicada\n\nGIVEN: un egresado autenticado y una convocatoria publicada y vigente.\n\nWHEN: GET /api/v1/convocatorias/{{conv_publicada_id}}/.\n\nTHEN: HTTP 200. se devuelve su detalle, estado y compatibilidad."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-01] Leer una convocatoria publicada\n\nGIVEN: un egresado autenticado y una convocatoria publicada y vigente.\n\nWHEN: GET /api/v1/convocatorias/{{conv_publicada_id}}/.\n\nTHEN: HTTP 200. se devuelve su detalle, estado y compatibilidad."
           }
         },
         {
@@ -760,7 +1256,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-01] Responder por una convocatoria inexistente\n\nGIVEN: un egresado autenticado y un ID de convocatoria inexistente.\n\nWHEN: GET /api/v1/convocatorias/{{id_inexistente}}/.\n\nTHEN: HTTP 404. el error indica que la convocatoria no se encontró."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-01] Responder por una convocatoria inexistente\n\nGIVEN: un egresado autenticado y un ID de convocatoria inexistente.\n\nWHEN: GET /api/v1/convocatorias/{{id_inexistente}}/.\n\nTHEN: HTTP 404. el error indica que la convocatoria no se encontró."
           }
         },
         {
@@ -843,7 +1339,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-04] Obtener el medio externo de postulación\n\nGIVEN: un egresado autenticado y una convocatoria publicada y vigente con URL externa de prueba.\n\nWHEN: POST /api/v1/convocatorias/{{conv_publicada_id}}/postulacion/.\n\nTHEN: HTTP 200. se devuelve el destino configurado por la empresa."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-04] Obtener el medio externo de postulación\n\nGIVEN: un egresado autenticado y una convocatoria publicada y vigente con URL externa de prueba.\n\nWHEN: POST /api/v1/convocatorias/{{conv_publicada_id}}/postulacion/.\n\nTHEN: HTTP 200. se devuelve el destino configurado por la empresa."
           }
         },
         {
@@ -927,7 +1423,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-04] Bloquear la postulación al vencer\n\nGIVEN: un egresado autenticado y una convocatoria publicada con fecha límite anterior a hoy.\n\nWHEN: POST /api/v1/convocatorias/{{conv_vencida_id}}/postulacion/.\n\nTHEN: HTTP 409. el error indica conflicto con el estado de la convocatoria."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-04] Bloquear la postulación al vencer\n\nGIVEN: un egresado autenticado y una convocatoria publicada con fecha límite anterior a hoy.\n\nWHEN: POST /api/v1/convocatorias/{{conv_vencida_id}}/postulacion/.\n\nTHEN: HTTP 409. el error indica conflicto con el estado de la convocatoria."
           }
         },
         {
@@ -1024,7 +1520,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-05] Mantener guardada una convocatoria ya guardada\n\nGIVEN: un egresado que ya guardó una convocatoria visible.\n\nWHEN: PUT /api/v1/convocatorias/{{conv_guardada_id}}/guardado/.\n\nTHEN: HTTP 200. el mismo ID sigue marcado como guardado."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-05] Mantener guardada una convocatoria ya guardada\n\nGIVEN: un egresado que ya guardó una convocatoria visible.\n\nWHEN: PUT /api/v1/convocatorias/{{conv_guardada_id}}/guardado/.\n\nTHEN: HTTP 200. el mismo ID sigue marcado como guardado."
           }
         },
         {
@@ -1108,7 +1604,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-06] Listar las guardadas propias\n\nGIVEN: un egresado con una convocatoria guardada y una segunda guardada únicamente por otro usuario.\n\nWHEN: GET /api/v1/convocatorias/guardadas/.\n\nTHEN: HTTP 200. la lista incluye la guardada propia y excluye la guardada ajena."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-06] Listar las guardadas propias\n\nGIVEN: un egresado con una convocatoria guardada y una segunda guardada únicamente por otro usuario.\n\nWHEN: GET /api/v1/convocatorias/guardadas/.\n\nTHEN: HTTP 200. la lista incluye la guardada propia y excluye la guardada ajena."
           }
         },
         {
@@ -1190,7 +1686,163 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-07] Consultar el historial de visitas\n\nGIVEN: un egresado con una convocatoria publicada visitada previamente.\n\nWHEN: GET /api/v1/convocatorias/historial/.\n\nTHEN: HTTP 200. el historial incluye esa convocatoria una sola vez."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-07] Consultar el historial de visitas\n\nGIVEN: un egresado con una convocatoria publicada visitada previamente.\n\nWHEN: GET /api/v1/convocatorias/historial/.\n\nTHEN: HTTP 200. el historial incluye esa convocatoria una sola vez."
+          }
+        },
+        {
+          "name": "[CON-06] Mostrar afinidad de una guardada fuera del feed",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado que guardó una convocatoria luego caducada.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_caducada_id\"];",
+                  "faltantes.push(...ids.filter(key => !/^[0-9]+$/.test(String(pm.variables.get(key))) || Number(pm.variables.get(key)) <= 0));",
+                  "if (faltantes.length) {",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", () => pm.expect(faltantes).to.be.empty);",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado que guardó una convocatoria luego caducada.",
+                  "// WHEN: GET /api/v1/convocatorias/guardadas/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"THEN la convocatoria caducada conserva su afinidad y su estado de guardado\", function () {",
+                  "    const data = pm.response.json().data.find(item => item.id === Number(pm.variables.get(\"conv_caducada_id\")));",
+                  "    pm.expect(data.estado).to.equal(\"caducada\");",
+                  "    pm.expect(data.match).to.be.a(\"number\");",
+                  "    pm.expect(data.chips).to.be.an(\"array\");",
+                  "    pm.expect(data.guardada).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/convocatorias/guardadas/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "guardadas",
+                ""
+              ]
+            },
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-06] Mostrar afinidad de una guardada fuera del feed\n\nGIVEN: un egresado que guardó una convocatoria luego caducada.\n\nWHEN: GET /api/v1/convocatorias/guardadas/.\n\nTHEN: HTTP 200. la convocatoria caducada conserva su afinidad y su estado de guardado."
+          }
+        },
+        {
+          "name": "[CON-07] Mostrar afinidad de una visita fuera del feed",
+          "protocolProfileBehavior": {
+            "disableCookies": true,
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado que visitó una convocatoria luego caducada.",
+                  "const requeridas = [\"base_url\",\"token_egresado\"];",
+                  "const faltantes = requeridas.filter(key => !String(pm.variables.get(key) ?? \"\").trim());",
+                  "const ids = [\"conv_caducada_id\"];",
+                  "faltantes.push(...ids.filter(key => !/^[0-9]+$/.test(String(pm.variables.get(key))) || Number(pm.variables.get(key)) <= 0));",
+                  "if (faltantes.length) {",
+                  "    pm.test(\"GIVEN variables de prueba configuradas\", () => pm.expect(faltantes).to.be.empty);",
+                  "    pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// GIVEN: un egresado que visitó una convocatoria luego caducada.",
+                  "// WHEN: GET /api/v1/convocatorias/historial/",
+                  "// THEN: verificar el estado HTTP y la respuesta del escenario.",
+                  "pm.test(\"THEN HTTP 200\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"THEN la convocatoria caducada aparece una sola vez y conserva su afinidad\", function () {",
+                  "    const filas = pm.response.json().data.filter(item => item.id === Number(pm.variables.get(\"conv_caducada_id\")));",
+                  "    pm.expect(filas).to.have.lengthOf(1);",
+                  "    pm.expect(filas[0].estado).to.equal(\"caducada\");",
+                  "    pm.expect(filas[0].match).to.be.a(\"number\");",
+                  "    pm.expect(filas[0].motivos).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_egresado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/convocatorias/historial/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "historial",
+                ""
+              ]
+            },
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/convocatorias/interacciones.feature · [CON-07] Mostrar afinidad de una visita fuera del feed\n\nGIVEN: un egresado que visitó una convocatoria luego caducada.\n\nWHEN: GET /api/v1/convocatorias/historial/.\n\nTHEN: HTTP 200. la convocatoria caducada aparece una sola vez y conserva su afinidad."
           }
         }
       ]

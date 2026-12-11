@@ -70,9 +70,20 @@ class Revision(Admin):
             resultado = revision(request.actor, id)
         except NoEncontrada as error:
             raise Http404 from error
+        conv = resultado["conv"]
+        ficha = convocatoria_gestion(conv)
+        empresa = conv.empresa
+        ficha["empresa"].update(
+            ruc=empresa.ruc, razon_social=empresa.razon_social, estado=empresa.estado,
+            estado_nombre=empresa.estado_nombre, web=empresa.web, linkedin=empresa.linkedin,
+        )
         return datos({
-            "convocatoria": convocatoria_gestion(resultado["conv"]), "alertas": sorted(resultado["alertas"]),
-            "duplicados": _duplicados((conv.id, similitud) for conv, similitud in resultado["duplicados"]),
+            "convocatoria": ficha, "alertas": sorted(resultado["alertas"]),
+            "duplicados": [
+                {"convocatoria_id": candidata.id, "similitud": float(similitud),
+                 "convocatoria": resumen_convocatoria(candidata)}
+                for candidata, similitud in resultado["duplicados"]
+            ],
             "faltantes": resultado["faltantes"],
         })
 
