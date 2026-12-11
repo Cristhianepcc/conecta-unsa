@@ -1,4 +1,4 @@
-import { texto, truth, url, contiene, repetir, predeterminado, pluralize, date, urlencode, join, length, add } from "./marcado.js";
+import { decimalLocal, texto, truth, url, contiene, repetir, predeterminado, pluralize, date, urlencode, join, length, add } from "./marcado.js";
 import { v_core_chip_filtro, v_core_alerta_badge, v_empresas_estado_badge, v_core_dato, v_convocatorias_transparencia } from "./componentes-vista.js";
 
 // core/panel_admin.html · topbar_actions
@@ -284,8 +284,8 @@ export function v_core_revisar_dashboard_content(s) {
             <dt class="text-xs uppercase tracking-wide text-slate-500">Remuneración</dt>
             <dd class="mt-0.5 text-sm text-slate-700">
               ${(truth(s.conv?.salario_confidencial)) ? `<span class="text-alerta">Confidencial</span>
-              ` : ((truth(s.conv?.banda_salarial_min)) || (truth(s.conv?.banda_salarial_max))) ? `S/ ${texto(predeterminado(s.conv?.banda_salarial_min, "?"))} – ${texto(predeterminado(s.conv?.banda_salarial_max, "?"))}
-              ` : (truth(s.conv?.subvencion_remuneracion)) ? `S/ ${texto(s.conv?.subvencion_remuneracion)}
+              ` : ((truth(s.conv?.banda_salarial_min)) || (truth(s.conv?.banda_salarial_max))) ? `S/ ${texto(decimalLocal(predeterminado(s.conv?.banda_salarial_min, "?")))} – ${texto(decimalLocal(predeterminado(s.conv?.banda_salarial_max, "?")))}
+              ` : (truth(s.conv?.subvencion_remuneracion)) ? `S/ ${texto(decimalLocal(s.conv?.subvencion_remuneracion))}
               ` : `—`}
             </dd>
           </div>

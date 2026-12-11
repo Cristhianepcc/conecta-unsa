@@ -142,7 +142,11 @@
         <p class="font-mono text-sm font-semibold text-[#0F172A] tracking-wider break-all">{{ codigo }}</p>
         <p class="mt-4 inline-flex items-start gap-2 text-xs text-slate-600 leading-relaxed text-left">
           <i data-lucide="shield-check" class="w-4 h-4 text-exito shrink-0 mt-0.5"></i>
-          <span>Validada oficialmente por la <strong>Universidad Nacional de San Agustín de Arequipa</strong>.</span>
+          {% if talento.identidad_verificada %}
+          <span>Identidad validada por la <strong>Universidad Nacional de San Agustín de Arequipa</strong>.</span>
+          {% else %}
+          <span>Consulta la credencial en <strong>CONECTA UNSA</strong>.</span>
+          {% endif %}
         </p>
       </div>
 

@@ -1,4 +1,4 @@
-import { rutaMenu, texto, marca, truth, url, imagen, contiene, repetir, predeterminado, upper, pluralize, date, urlencode, join, slice, timesince } from "./marcado.js";
+import { decimalLocal, rutaMenu, texto, marca, truth, url, imagen, contiene, repetir, predeterminado, upper, pluralize, date, urlencode, join, slice, timesince } from "./marcado.js";
 
 // partials/_sidebar_por_rol.html
 export function v_partials_sidebar_por_rol(s) {
@@ -273,7 +273,7 @@ export function v_convocatorias_tarjeta(s) {
   <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
     ${((truth(s.conv?.banda_salarial_min)) && (truth(s.conv?.banda_salarial_max)) && (!truth(s.conv?.salario_confidencial))) ? `
       <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-        <i data-lucide="wallet" class="w-4 h-4 text-granate-700"></i> S/ ${texto(s.conv?.banda_salarial_min)} – ${texto(s.conv?.banda_salarial_max)}
+        <i data-lucide="wallet" class="w-4 h-4 text-granate-700"></i> S/ ${texto(decimalLocal(s.conv?.banda_salarial_min))} – ${texto(decimalLocal(s.conv?.banda_salarial_max))}
       </span>
     ` : (truth(s.conv?.salario_confidencial)) ? `
       <span class="text-slate-500 text-xs">Salario confidencial</span>
@@ -365,7 +365,7 @@ export function v_convocatorias_oportunidad(s) {
     ${(truth(local5_conv?.modalidad)) ? `<span class="inline-flex items-center gap-1.5 text-slate-600"><i data-lucide="monitor" class="w-4 h-4 text-slate-400"></i>${texto(local5_conv?.get_modalidad_display)}</span>` : ``}
     ${(truth(local5_conv?.ubicacion)) ? `<span class="inline-flex items-center gap-1.5 text-slate-600"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>${texto(local5_conv?.ubicacion)}</span>` : ``}
     ${((truth(local5_conv?.banda_salarial_min)) && (truth(local5_conv?.banda_salarial_max)) && (!truth(local5_conv?.salario_confidencial))) ? `
-      <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><i data-lucide="wallet" class="w-4 h-4 text-granate-700"></i>S/ ${texto(local5_conv?.banda_salarial_min)}–${texto(local5_conv?.banda_salarial_max)}</span>
+      <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><i data-lucide="wallet" class="w-4 h-4 text-granate-700"></i>S/ ${texto(decimalLocal(local5_conv?.banda_salarial_min))}–${texto(decimalLocal(local5_conv?.banda_salarial_max))}</span>
     ` : (truth(local5_conv?.salario_confidencial)) ? `
       <span class="inline-flex items-center gap-1.5 text-slate-500"><i data-lucide="wallet" class="w-4 h-4 text-slate-400"></i>Confidencial</span>
     ` : ``}
@@ -482,7 +482,7 @@ export function v_empresas_fecha_limite(s) {
 ` : (s.dias <= 3) ? `
 <span class="inline-flex items-center gap-1 text-alerta font-medium"><i data-lucide="alarm-clock" class="w-3.5 h-3.5"></i> Vence en ${texto(s.dias)} día${texto(pluralize(s.dias))}</span>
 ` : `
-<span class="inline-flex items-center gap-1 text-slate-600"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${texto(s.fecha)}</span>
+<span class="inline-flex items-center gap-1 text-slate-600"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${texto(date(s.fecha, "j \\d\\e F \\d\\e Y"))}</span>
 `}`;
 }
 

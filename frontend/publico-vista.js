@@ -1,4 +1,4 @@
-import { texto, marca, truth, url, estatico, imagen, repetir, predeterminado, pluralize, date, slice, timesince } from "./marcado.js";
+import { decimalLocal, texto, marca, truth, url, estatico, imagen, repetir, predeterminado, pluralize, date, slice, timesince } from "./marcado.js";
 import { v_usuarios_valor_login, v_core_valor_granate, v_core_beneficio } from "./componentes-vista.js";
 
 // usuarios/login.html · content
@@ -342,7 +342,7 @@ ${(truth(s.destacadas)) ? `
 
         <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           ${((truth(fila52?.banda_salarial_min)) && (truth(fila52?.banda_salarial_max)) && (!truth(fila52?.salario_confidencial))) ? `
-            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><i data-lucide="wallet" class="w-4 h-4 text-granate-700"></i> S/ ${texto(fila52?.banda_salarial_min)} – ${texto(fila52?.banda_salarial_max)}</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><i data-lucide="wallet" class="w-4 h-4 text-granate-700"></i> S/ ${texto(decimalLocal(fila52?.banda_salarial_min))} – ${texto(decimalLocal(fila52?.banda_salarial_max))}</span>
           ` : (truth(fila52?.salario_confidencial)) ? `
             <span class="text-xs text-slate-400">Salario confidencial</span>
           ` : ``}

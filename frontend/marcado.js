@@ -58,11 +58,16 @@ export function date(entrada, formato) {
     case "Y": return anio;
     case "j": return dia;
     case "j \\d\\e F": return dia + " de " + mes;
+    case "j \\d\\e F \\d\\e Y": return dia + " de " + mes + " de " + anio;
     case "j M Y": return dia + " " + mes.slice(0, 3) + " " + anio;
     default: return new Intl.DateTimeFormat("es-PE", {
       day: "2-digit", month: "2-digit", year: "numeric", timeZone: "America/Lima",
     }).format(fecha);
   }
+}
+
+export function decimalLocal(valor) {
+  return String(valor ?? "").replace(".", ",");
 }
 
 export function timesince(entrada) {

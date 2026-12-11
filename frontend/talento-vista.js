@@ -1,4 +1,4 @@
-import { texto, marca, truth, url, imagen, repetir, predeterminado, first, upper, pluralize, date, urlencode, slice } from "./marcado.js";
+import { decimalLocal, texto, marca, truth, url, imagen, repetir, predeterminado, first, upper, pluralize, date, urlencode, slice } from "./marcado.js";
 import { v_convocatorias_oportunidad, v_convocatorias_transparencia } from "./componentes-vista.js";
 
 // usuarios/completar_perfil.html · content
@@ -596,7 +596,9 @@ export function v_usuarios_credencial_publica_content(s) {
         <p class="font-mono text-sm font-semibold text-[#0F172A] tracking-wider break-all">${texto(s.codigo)}</p>
         <p class="mt-4 inline-flex items-start gap-2 text-xs text-slate-600 leading-relaxed text-left">
           <i data-lucide="shield-check" class="w-4 h-4 text-exito shrink-0 mt-0.5"></i>
-          <span>Consulta la credencial en <strong>CONECTA UNSA</strong>.</span>
+          ${s.talento?.identidad_verificada
+            ? `<span>Identidad validada por la <strong>Universidad Nacional de San Agustín de Arequipa</strong>.</span>`
+            : `<span>Consulta la credencial en <strong>CONECTA UNSA</strong>.</span>`}
         </p>
       </div>
 
@@ -733,7 +735,7 @@ export function v_convocatorias_detalle_dashboard_content(s) {
           <div class="flex items-center gap-3">
             <span class="h-8 w-8 shrink-0 rounded-lg bg-granate-50 text-granate-700 grid place-items-center"><i data-lucide="wallet" class="w-4 h-4"></i></span>
             <div><dt class="text-xs text-slate-400">Sueldo</dt>
-              <dd class="font-semibold text-slate-800">${((truth(s.conv?.banda_salarial_min)) && (truth(s.conv?.banda_salarial_max)) && (!truth(s.conv?.salario_confidencial))) ? `S/ ${texto(s.conv?.banda_salarial_min)}–${texto(s.conv?.banda_salarial_max)}` : (truth(s.conv?.salario_confidencial)) ? `Confidencial` : `No indicado`}</dd></div>
+              <dd class="font-semibold text-slate-800">${((truth(s.conv?.banda_salarial_min)) && (truth(s.conv?.banda_salarial_max)) && (!truth(s.conv?.salario_confidencial))) ? `S/ ${texto(decimalLocal(s.conv?.banda_salarial_min))}–${texto(decimalLocal(s.conv?.banda_salarial_max))}` : (truth(s.conv?.salario_confidencial)) ? `Confidencial` : `No indicado`}</dd></div>
           </div>
           <div class="flex items-center gap-3">
             <span class="h-8 w-8 shrink-0 rounded-lg bg-granate-50 text-granate-700 grid place-items-center"><i data-lucide="clock" class="w-4 h-4"></i></span>

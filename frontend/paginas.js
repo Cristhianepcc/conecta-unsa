@@ -68,7 +68,8 @@ function credencialVista(c) {
 export async function perfil({ cuenta, refrescar }) {
   const [actual, carreras] = await Promise.all([api("usuarios/me/perfil/"), catalogo()]);
   const estado = campo("estado_academico", "Estado académico", {
-    items: opciones(ESTADOS), valor: actual.estado_academico, deshabilitado: actual.identidad_verificada,
+    items: cuenta.perfil_completo ? opciones(ESTADOS) : ESTADOS, valor: actual.estado_academico,
+    deshabilitado: actual.identidad_verificada,
   });
   const carrera = campo("carrera", "Carrera", {
     items: opciones(carreras, cuenta.perfil_completo ? "---------" : "Selecciona tu carrera"),
