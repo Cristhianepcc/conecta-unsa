@@ -125,6 +125,7 @@ pipeline {
                 sh '''
                     mkdir -p tmp
                     docker run --rm \
+                        --user "$(stat -c '%u:%g' "$WORKSPACE")" \
                         --network "$NET" \
                         --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
                         qainsights/jmeter:5.6.3@sha256:966a0af5000480b2d61ce15c50e246098e11f6fb895d56d7b29eb6a72ef51559 \
@@ -132,6 +133,7 @@ pipeline {
                         -Jhost="$APP_CONTAINER" -Jport=8000 \
                         -Jjmeter.save.saveservice.output_format=csv \
                         -Jjmeter.save.saveservice.print_field_names=true \
+                        -j "tmp/jmeter-${BUILD_NUMBER}.log" \
                         -l "tmp/jmeter-${BUILD_NUMBER}.jtl" \
                         -e -o "tmp/jmeter-report-${BUILD_NUMBER}"
                     python scripts/verify_jmeter.py "tmp/jmeter-${BUILD_NUMBER}.jtl"
@@ -188,7 +190,7 @@ pipeline {
             junit allowEmptyResults: true,
                   testResults: 'tmp/unit-tests.xml,tmp/functional-tests.xml'
             archiveArtifacts allowEmptyArchive: true,
-                artifacts: 'tmp/jmeter-*.jtl,tmp/jmeter-report-*/*,tmp/jmeter-report-*/**/*,tmp/zap-*.json,tmp/zap-*.html'
+                artifacts: 'tmp/jmeter-*.log,tmp/jmeter-*.jtl,tmp/jmeter-report-*/*,tmp/jmeter-report-*/**/*,tmp/zap-*.json,tmp/zap-*.html'
         }
     }
 }
