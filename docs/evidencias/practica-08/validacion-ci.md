@@ -4,7 +4,7 @@
 
 El equipo aún debe ejecutar Jenkins y obtener el Quality Gate de SonarQube. En el host de la auditoría faltaban Docker y WSL operativo, y los puertos locales de Jenkins y SonarQube carecían de un servicio escuchando. GitHub tampoco publicó comprobaciones para la revisión del bloque. La alternativa local ejecutó Django, PostgreSQL 16, pytest, Selenium y coverage.
 
-El `Jenkinsfile` define checkout, construcción, PostgreSQL, pruebas unitarias y funcionales, cobertura, SonarQube y Quality Gate. El `Dockerfile` instala Python 3.13, Chromium y su driver. El Compose del repositorio levanta Django y PostgreSQL. La red `christmas_sonarnet` y el contenedor `jenkins_local` son dependencias de la instalación de Jenkins, independientes de ese Compose. [Jenkinsfile](../../../Jenkinsfile) · [Dockerfile](../../../Dockerfile) · [Docker Compose](../../../docker-compose.yml)
+El `Jenkinsfile` define checkout, construcción, PostgreSQL, pruebas unitarias/API/Newman y funcionales, cobertura, un análisis de rendimiento JMeter, un análisis pasivo OWASP ZAP, SonarQube y Quality Gate. JMeter y ZAP apuntan a una instancia temporal de Django conectada a la base aislada del job; el `post` elimina esos contenedores y publica los informes. El `Dockerfile` instala Python 3.13, Chromium y su driver. El Compose del repositorio levanta Django y PostgreSQL. La red `christmas_sonarnet` y el contenedor `jenkins_local` son dependencias de la instalación de Jenkins, independientes de ese Compose. [Jenkinsfile](../../../Jenkinsfile) · [Plan JMeter](../../../tests/performance/api-baseline.jmx) · [Verificador JMeter](../../../scripts/verify_jmeter.py) · [Dockerfile](../../../Dockerfile) · [Docker Compose](../../../docker-compose.yml)
 
 ## Ejecutar y verificar en la instancia del equipo
 

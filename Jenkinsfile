@@ -21,6 +21,7 @@ pipeline {
     environment {
         IMAGE        = "conecta-unsa:${BUILD_NUMBER}"
         DB_CONTAINER = "conecta-ci-db-${BUILD_NUMBER}"
+        APP_CONTAINER = "conecta-ci-app-${BUILD_NUMBER}"
         NET          = "christmas_sonarnet" // Red existente de Jenkins y SonarQube.
         JENKINS_CT   = "jenkins_local"   // container_name de Jenkins (para --volumes-from)
         DATABASE_URL = "postgres://conecta:conecta@conecta-ci-db-${BUILD_NUMBER}:5432/conecta_unsa"
@@ -64,7 +65,7 @@ pipeline {
 
         // Los contenedores de prueba montan el workspace de Jenkins con --volumes-from,
         // porque Jenkins corre dentro de Docker y $WORKSPACE no existe en el host.
-        stage('Pruebas unitarias') {
+        stage('Pruebas unitarias, API y Newman') {
             steps {
                 script { ejecutarTareaDjango('test-bdd') }
                 script { ejecutarTareaDjango('test-apps') }
@@ -80,6 +81,76 @@ pipeline {
         stage('Cobertura') {
             steps {
                 script { ejecutarTareaDjango('coverage') }
+            }
+        }
+
+        stage('Aplicacion para pruebas dinamicas') {
+            steps {
+                sh '''
+                    docker run --rm \
+                        --network "$NET" \
+                        -e DATABASE_URL="$DATABASE_URL" \
+                        -e PYTHON_DOTENV_DISABLED=1 \
+                        "$IMAGE" python manage.py migrate --noinput
+
+                    docker rm -f "$APP_CONTAINER" 2>/dev/null || true
+                    docker run -d \
+                        --name "$APP_CONTAINER" \
+                        --network "$NET" \
+                        -e DATABASE_URL="$DATABASE_URL" \
+                        -e PYTHON_DOTENV_DISABLED=1 \
+                        -e DEBUG=False \
+                        -e ALLOWED_HOSTS="$APP_CONTAINER" \
+                        -e SECRET_KEY=ci-only-not-for-production \
+                        -e EMAIL_BACKEND=django.core.mail.backends.locmem.EmailBackend \
+                        "$IMAGE"
+
+                    for i in $(seq 1 30); do
+                        if docker run --rm --network "$NET" curlimages/curl:8.12.1 \
+                            --silent --show-error --fail --output /dev/null \
+                            "http://$APP_CONTAINER:8000/api/v1/inicio/"; then
+                            exit 0
+                        fi
+                        sleep 2
+                    done
+                    docker logs "$APP_CONTAINER"
+                    echo "La aplicación no estuvo lista a tiempo"
+                    exit 1
+                '''
+            }
+        }
+
+        stage('Rendimiento (JMeter)') {
+            steps {
+                sh '''
+                    mkdir -p tmp
+                    docker run --rm \
+                        --network "$NET" \
+                        --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
+                        justb4/jmeter:5.6.3 \
+                        -n -t tests/performance/api-baseline.jmx \
+                        -Jhost="$APP_CONTAINER" -Jport=8000 \
+                        -Jjmeter.save.saveservice.output_format=csv \
+                        -Jjmeter.save.saveservice.print_field_names=true \
+                        -l "tmp/jmeter-${BUILD_NUMBER}.jtl" \
+                        -e -o "tmp/jmeter-report-${BUILD_NUMBER}"
+                    python scripts/verify_jmeter.py "tmp/jmeter-${BUILD_NUMBER}.jtl"
+                '''
+            }
+        }
+
+        stage('Seguridad dinamica (OWASP ZAP)') {
+            steps {
+                sh '''
+                    docker run --rm \
+                        --network "$NET" \
+                        --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
+                        zaproxy/zap-stable zap-baseline.py \
+                        -t "http://$APP_CONTAINER:8000/" \
+                        -J "tmp/zap-${BUILD_NUMBER}.json" \
+                        -r "tmp/zap-${BUILD_NUMBER}.html" \
+                        -I
+                '''
             }
         }
 
@@ -111,10 +182,13 @@ pipeline {
 
     post {
         always {
+            sh 'docker rm -f "$APP_CONTAINER" 2>/dev/null || true'
             sh 'docker rm -f "$DB_CONTAINER" 2>/dev/null || true'
             sh 'docker rmi -f "$IMAGE" 2>/dev/null || true'
             junit allowEmptyResults: true,
                   testResults: 'tmp/unit-tests.xml,tmp/functional-tests.xml'
+            archiveArtifacts allowEmptyArchive: true,
+                artifacts: 'tmp/jmeter-*.jtl,tmp/jmeter-report-*/*,tmp/jmeter-report-*/**/*,tmp/zap-*.json,tmp/zap-*.html'
         }
     }
 }
