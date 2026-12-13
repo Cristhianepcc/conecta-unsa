@@ -23,6 +23,14 @@ pipeline {
         DB_CONTAINER = "conecta-ci-db-${BUILD_NUMBER}"
         APP_CONTAINER = "conecta-ci-app-${BUILD_NUMBER}"
         ZAP_REPORT_VOLUME = "conecta-ci-zap-reports-${BUILD_NUMBER}"
+        DEPLOY_NET = "conecta-unsa-local"
+        DEPLOY_DB_CONTAINER = "conecta-unsa-local-db"
+        DEPLOY_APP_CONTAINER = "conecta-unsa-local-app"
+        DEPLOY_DB_VOLUME = "conecta-unsa-local-db-data"
+        DEPLOY_MEDIA_VOLUME = "conecta-unsa-local-media"
+        DEPLOY_STATIC_VOLUME = "conecta-unsa-local-static"
+        DEPLOY_IMAGE = "conecta-unsa-local:current"
+        DEPLOY_PORT = "8001"
         NET          = "christmas_sonarnet" // Red existente de Jenkins y SonarQube.
         JENKINS_CT   = "jenkins_local"   // container_name de Jenkins (para --volumes-from)
         DATABASE_URL = "postgres://conecta:conecta@conecta-ci-db-${BUILD_NUMBER}:5432/conecta_unsa"
@@ -212,6 +220,136 @@ pipeline {
             steps {
                 timeout(time: 10, unit: 'MINUTES') {
                     waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+
+        stage('Despliegue local (Docker)') {
+            steps {
+                withCredentials([
+                    string(credentialsId: 'conecta-local-secret-key', variable: 'DEPLOY_SECRET_KEY'),
+                    string(credentialsId: 'conecta-local-db-password', variable: 'DEPLOY_DB_PASSWORD'),
+                    string(credentialsId: 'conecta-local-demo-password', variable: 'DEPLOY_DEMO_PASSWORD')
+                ]) {
+                    sh '''
+                        set +x
+                        export SECRET_KEY="$DEPLOY_SECRET_KEY"
+                        export POSTGRES_DB=conecta_unsa
+                        export POSTGRES_USER=conecta
+                        export POSTGRES_PASSWORD="$DEPLOY_DB_PASSWORD"
+                        export DATABASE_URL="postgresql://conecta:${DEPLOY_DB_PASSWORD}@${DEPLOY_DB_CONTAINER}:5432/conecta_unsa"
+                        export DEBUG=True
+                        export DEMO_MODE=True
+                        export FRONTEND_DEMO_LOGIN=True
+                        export DEMO_PASSWORD="$DEPLOY_DEMO_PASSWORD"
+                        export ALLOWED_HOSTS="localhost,127.0.0.1,$DEPLOY_APP_CONTAINER"
+                        export CSRF_TRUSTED_ORIGINS="http://localhost:$DEPLOY_PORT,http://127.0.0.1:$DEPLOY_PORT"
+                        export MEDIA_ROOT=/app/media
+                        export EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+                        export RESEND_API_KEY=
+                        export HOME=/tmp
+                        export XDG_CACHE_HOME=/tmp/conecta-cache
+
+                        if ! docker network inspect "$DEPLOY_NET" >/dev/null 2>&1; then
+                            docker network create "$DEPLOY_NET" >/dev/null
+                        fi
+                        docker volume create "$DEPLOY_DB_VOLUME" >/dev/null
+                        docker volume create "$DEPLOY_MEDIA_VOLUME" >/dev/null
+                        docker volume create "$DEPLOY_STATIC_VOLUME" >/dev/null
+
+                        if docker container inspect "$DEPLOY_DB_CONTAINER" >/dev/null 2>&1; then
+                            if [ "$(docker inspect --format '{{.State.Running}}' "$DEPLOY_DB_CONTAINER")" != "true" ]; then
+                                docker start "$DEPLOY_DB_CONTAINER" >/dev/null
+                            fi
+                        else
+                            docker run -d \
+                                --name "$DEPLOY_DB_CONTAINER" \
+                                --network "$DEPLOY_NET" \
+                                --restart unless-stopped \
+                                --mount "type=volume,source=$DEPLOY_DB_VOLUME,target=/var/lib/postgresql/data" \
+                                -e POSTGRES_DB \
+                                -e POSTGRES_USER \
+                                -e POSTGRES_PASSWORD \
+                                postgres:16.16-bookworm
+                        fi
+
+                        db_ready=false
+                        for i in $(seq 1 30); do
+                            if docker exec "$DEPLOY_DB_CONTAINER" pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB" >/dev/null; then
+                                db_ready=true
+                                break
+                            fi
+                            sleep 2
+                        done
+                        if [ "$db_ready" != "true" ]; then
+                            docker logs "$DEPLOY_DB_CONTAINER"
+                            echo "La base persistente de despliegue no estuvo lista a tiempo"
+                            exit 1
+                        fi
+
+                        docker run --rm \
+                            --network "$DEPLOY_NET" \
+                            --mount "type=volume,source=$DEPLOY_MEDIA_VOLUME,target=/app/media" \
+                            --mount "type=volume,source=$DEPLOY_STATIC_VOLUME,target=/app/staticfiles" \
+                            -e SECRET_KEY \
+                            -e DATABASE_URL \
+                            -e DEBUG \
+                            -e DEMO_MODE \
+                            -e FRONTEND_DEMO_LOGIN \
+                            -e DEMO_PASSWORD \
+                            -e ALLOWED_HOSTS \
+                            -e CSRF_TRUSTED_ORIGINS \
+                            -e MEDIA_ROOT \
+                            -e EMAIL_BACKEND \
+                            -e RESEND_API_KEY \
+                            -e HOME \
+                            -e XDG_CACHE_HOME \
+                            "$IMAGE" sh -ec \
+                            'python manage.py preparar_desarrollo --demo && python manage.py collectstatic --noinput --clear'
+
+                        docker tag "$IMAGE" "$DEPLOY_IMAGE"
+                        if docker container inspect "$DEPLOY_APP_CONTAINER" >/dev/null 2>&1; then
+                            docker rm -f "$DEPLOY_APP_CONTAINER" >/dev/null
+                        fi
+                        docker run -d \
+                            --name "$DEPLOY_APP_CONTAINER" \
+                            --network "$DEPLOY_NET" \
+                            --restart unless-stopped \
+                            --publish "127.0.0.1:$DEPLOY_PORT:8000" \
+                            --mount "type=volume,source=$DEPLOY_MEDIA_VOLUME,target=/app/media" \
+                            --mount "type=volume,source=$DEPLOY_STATIC_VOLUME,target=/app/staticfiles" \
+                            -e SECRET_KEY \
+                            -e DATABASE_URL \
+                            -e DEBUG \
+                            -e DEMO_MODE \
+                            -e FRONTEND_DEMO_LOGIN \
+                            -e DEMO_PASSWORD \
+                            -e ALLOWED_HOSTS \
+                            -e CSRF_TRUSTED_ORIGINS \
+                            -e MEDIA_ROOT \
+                            -e EMAIL_BACKEND \
+                            -e RESEND_API_KEY \
+                            -e HOME \
+                            -e XDG_CACHE_HOME \
+                            "$DEPLOY_IMAGE" \
+                            gunicorn conecta_unsa.wsgi --bind 0.0.0.0:8000 --log-file -
+
+                        response_code=000
+                        for i in $(seq 1 30); do
+                            response_code=000
+                            response_code=$(docker run --rm --network "$DEPLOY_NET" curlimages/curl:8.12.1 \
+                                --silent --output /dev/null --write-out '%{http_code}' --max-time 5 \
+                                "http://$DEPLOY_APP_CONTAINER:8000/api/v1/inicio/") || response_code=000
+                            if [ "$response_code" = "200" ]; then
+                                echo "Aplicación desplegada en http://localhost:$DEPLOY_PORT/"
+                                exit 0
+                            fi
+                            sleep 2
+                        done
+                        docker logs "$DEPLOY_APP_CONTAINER"
+                        echo "La aplicación desplegada no respondió HTTP 200"
+                        exit 1
+                    '''
                 }
             }
         }
