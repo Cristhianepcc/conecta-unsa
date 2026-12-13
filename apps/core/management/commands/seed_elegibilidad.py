@@ -13,12 +13,17 @@ from apps.core.models import ReglaElegibilidad
 class Command(BaseCommand):
     help = "Siembra la matriz de elegibilidad estado×tipo. Idempotente."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--solo-faltantes", action="store_true")
+
     def handle(self, *args, **options):
+        guardar = (ReglaElegibilidad.objects.get_or_create if options["solo_faltantes"]
+                   else ReglaElegibilidad.objects.update_or_create)
         n = 0
         for estado, _ in constants.ESTADOS_ACADEMICOS:
             permitidos = constants.MATRIZ_ELEGIBILIDAD.get(estado, set())
             for tipo, _ in constants.TIPOS_CONVOCATORIA:
-                ReglaElegibilidad.objects.update_or_create(
+                guardar(
                     estado_academico=estado,
                     tipo_convocatoria=tipo,
                     defaults={"permitido": tipo in permitidos},

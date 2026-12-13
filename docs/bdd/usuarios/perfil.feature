@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @usuarios
+@implementado @usuarios
 Feature: Perfil y credenciales de talento
-  Módulo Autenticación y Usuarios. Contrato REST v1 pendiente de implementación.
+  Módulo Autenticación y Usuarios. Contrato REST v1 implementado.
 
   Scenario: [USR-02] Consultar el perfil de talento
     Given un egresado autenticado con un perfil de talento
@@ -95,6 +95,7 @@ Feature: Perfil y credenciales de talento
     When se envía GET /api/v1/usuarios/credenciales-publicas/{{credencial_publica_slug}}/
     Then la respuesta tiene estado HTTP 200
     And la respuesta contiene solo la credencial visible, omite el DNI y solicita a los buscadores que no la indexen
+    And incluye código, fecha de alta y año del logro e informa que el perfil es autodeclarado
 
   Scenario: [USR-08] Ocultar una credencial pública revocada
     Given un slug que pertenece a un perfil cuya publicación fue revocada

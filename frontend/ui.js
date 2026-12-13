@@ -1,132 +1,112 @@
-export function el(etiqueta, atributos = {}, ...hijos) {
-  const nodo = document.createElement(etiqueta);
-  for (const [clave, valor] of Object.entries(atributos)) {
-    if (valor === undefined || valor === null || valor === false) continue;
-    if (clave.startsWith("on") && typeof valor === "function") nodo.addEventListener(clave.slice(2), valor);
-    else nodo.setAttribute(clave, valor === true ? "" : valor);
+import { destinoSeguro, html, texto } from "./marcado.js";
+
+export const TIPOS = [
+  ["practica_preprofesional", "Práctica preprofesional"], ["practica_profesional", "Práctica profesional"],
+  ["trainee", "Trainee / Jóvenes Profesionales"], ["empleo", "Empleo / Convocatoria laboral"],
+  ["cas", "Empleo público / CAS"], ["voluntariado", "Voluntariado"],
+  ["beca", "Beca / Formación"], ["consultoria", "Consultoría / Locación de servicios"],
+];
+export const ESTADOS = [["estudiante", "Estudiante"], ["egresado", "Egresado"], ["titulado", "Titulado"]];
+export const MODALIDADES = [["presencial", "Presencial"], ["remoto", "Remoto"], ["hibrido", "Híbrido"]];
+export const estadosConv = [
+  ["borrador", "Borrador"], ["pendiente", "Pendiente"], ["observada", "Observada"], ["publicada", "Publicada"],
+  ["rechazada", "Rechazada"], ["caducada", "Caducada"],
+];
+export const FRECUENCIAS = [["diaria", "Diaria"], ["semanal", "Semanal"], ["quincenal", "Quincenal"], ["ninguna", "Ninguna"]];
+export const CREDENCIALES = [
+  ["idioma", "Idioma"], ["taller", "Taller o curso"], ["beca", "Beca"], ["olimpiada", "Olimpiada"],
+  ["voluntariado", "Voluntariado"], ["intercambio", "Intercambio"], ["representacion", "Representación"],
+  ["evento", "Evento"], ["incubadora_jaku", "Incubadora Jaku"], ["practica_convalidada", "Práctica convalidada"],
+  ["articulo", "Artículo"], ["tesis", "Tesis"],
+];
+
+export function etiqueta(opciones, clave) {
+  return opciones.find(([valor]) => valor === clave)?.[1] ?? clave ?? "";
+}
+
+export function campo(nombre, label, opciones = {}) {
+  const { tipo = "text", valor = "", items, atributos = {}, ayuda = "", name = nombre, requerido, deshabilitado } = opciones;
+  const id = "id_" + name.replaceAll(".", "_");
+  const extras = Object.entries(atributos).map(([k, v]) => " " + k + '="' + texto(v) + '"').join("");
+  const base = ' id="' + texto(id) + '" name="' + texto(name) + '"' + extras +
+    (requerido ? " required" : "") + (deshabilitado ? " disabled" : "");
+  let contenido;
+  if (items) {
+    const opciones = items.map(([v, titulo]) => '<option value="' + texto(v) + '"' +
+      (String(v) === String(valor ?? "") ? " selected" : "") + ">" + texto(titulo) + "</option>");
+    contenido = "<select" + base + ">" + opciones.join("") + "</select>";
+  } else if (tipo === "textarea") {
+    contenido = "<textarea" + base + ">" + texto(valor) + "</textarea>";
+  } else {
+    const dato = tipo === "checkbox" ? (valor ? " checked" : "") : tipo === "file" ? "" : ' value="' + texto(valor) + '"';
+    contenido = '<input type="' + texto(tipo) + '"' + base + dato + ">";
   }
-  nodo.append(...hijos.flat(Infinity).filter((hijo) => hijo !== undefined && hijo !== null && hijo !== false));
-  return nodo;
+  return {
+    name: nombre, label, id_for_label: id, html_name: name, help_text: ayuda, value: valor,
+    label_tag: html('<label for="' + texto(id) + '">' + texto(label) + "</label>"),
+    ...(items ? { field: { choices: items } } : {}),
+    marcado: html(contenido),
+  };
 }
 
-export const enlace = (texto, ruta, clase) => el("a", { href: ruta, class: clase }, texto);
-export const bloque = (etiqueta, clase, ...contenido) => el(etiqueta, { class: clase }, contenido);
+export function casillas(nombre, opciones, valores = []) {
+  return opciones.map(([id, label]) => ({
+    choice_label: label,
+    control: html('<input type="checkbox" class="h-4 w-4 accent-granate-700" name="' + texto(nombre) +
+      '" value="' + texto(id) + '"' + (valores.includes(id) ? " checked" : "") + ">"),
+  }));
+}
 
-export function segura(valor, protocolos = ["https:", "http:"]) {
-  try {
-    const url = new URL(valor, window.location.origin);
-    return protocolos.includes(url.protocol) ? url.href : null;
-  } catch {
-    return null;
+export function campos(definiciones, inicial = {}, prefijo = "") {
+  return definiciones.map(([nombre, label, opciones]) =>
+    campo(nombre, label, {
+      ...opciones, valor: inicial[nombre], name: prefijo ? prefijo + "." + nombre : nombre,
+    }));
+}
+
+export function empresaVista(e = {}) {
+  const nombre = e.nombre ?? (e.nombre_comercial || e.razon_social);
+  return {
+    ...e, nombre, nombre_comercial: e.nombre_comercial || e.nombre, logo_src: destinoSeguro(e.logo_src),
+    banner_src: destinoSeguro(e.banner_src),
+    web: destinoSeguro(e.web), linkedin: destinoSeguro(e.linkedin),
+    get_estado_display: e.estado_nombre ??
+      etiqueta([["pendiente", "Pendiente de activación"], ["activa", "Activa"], ["rechazada", "Rechazada"]], e.estado),
+    toString: () => nombre ?? "",
+  };
+}
+
+export function convocatoriaVista(c, e) {
+  return {
+    ...c, empresa: empresaVista(e?.id === c.empresa.id ? { ...e, ...c.empresa } : c.empresa),
+    get_tipo_display: etiqueta(TIPOS, c.tipo), get_modalidad_display: etiqueta(MODALIDADES, c.modalidad),
+    get_estado_display: etiqueta(estadosConv, c.estado),
+    dias_restantes: c.dias_para_cierre,
+  };
+}
+
+export function aviso(mensaje, error = false) {
+  return '<p role="' + (error ? "alert" : "status") + '" class="mb-4 rounded-lg border px-4 py-2.5 text-sm ' +
+    (error ? "border-peligro/30 bg-peligro/5 text-peligro" : "border-granate-100 bg-granate-50 text-granate-700") +
+    '">' + texto(mensaje) + "</p>";
+}
+
+export function registrarError(form, error, salida) {
+  salida.innerHTML = aviso(error.message, true);
+  for (const [nombre, mensajes] of Object.entries(error.campos ?? {})) {
+    const entrada = form.elements?.namedItem(nombre);
+    if (!(entrada instanceof HTMLElement)) continue;
+    entrada.setAttribute("aria-invalid", "true");
+    const detalle = document.createElement("p");
+    detalle.className = "mt-1 text-xs text-peligro";
+    detalle.dataset.errorCampo = "";
+    detalle.id = entrada.id ? entrada.id + "-error" : "";
+    detalle.textContent = Array.isArray(mensajes) ? mensajes.join(" ") : String(mensajes);
+    if (detalle.id) entrada.setAttribute("aria-describedby", detalle.id);
+    entrada.after(detalle);
   }
 }
 
-export function textoEstado(valor) {
-  return (valor ?? "").replaceAll("_", " ");
-}
-
-export function fecha(valor) {
-  if (!valor) return "Sin fecha";
-  return new Intl.DateTimeFormat("es-PE", { dateStyle: "medium", timeZone: "America/Lima" })
-    .format(new Date(valor.length === 10 ? valor + "T12:00:00-05:00" : valor));
-}
-
-export function aviso(texto, error = false) {
-  return el("p", { class: error ? "aviso error" : "aviso", role: error ? "alert" : "status" }, texto);
-}
-
-export function formulario(campos, accion, { boton = "Guardar", inicial = {} } = {}) {
-  const salida = el("div", { role: "status", "aria-live": "polite" });
-  const inicio = {};
-  const form = el("form", { class: "formulario" });
-  for (const campo of campos) {
-    const { nombre, etiqueta, tipo = "text", items = [], requerido, ayuda, omitirVacio } = campo;
-    const valor = inicial[nombre];
-    const id = "campo-" + nombre.replaceAll(".", "-");
-    let input;
-    if (tipo === "select" || tipo === "multiple") {
-      input = el("select", { id, name: nombre, multiple: tipo === "multiple", required: requerido });
-      if (tipo === "select") input.append(el("option", { value: "" }, "Selecciona una opción"));
-      for (const [clave, texto] of items) input.append(el("option", { value: clave }, texto));
-      const seleccion = new Set((Array.isArray(valor) ? valor : [valor]).map(String));
-      for (const opcion of input.options) opcion.selected = seleccion.has(opcion.value);
-    } else if (tipo === "textarea") {
-      input = el("textarea", { id, name: nombre, rows: 4, required: requerido }, valor ?? "");
-    } else {
-      input = el("input", {
-        id, name: nombre, type: tipo, required: requerido, checked: tipo === "checkbox" && valor,
-        value: ["file", "checkbox"].includes(tipo) ? undefined : valor, accept: campo.accept,
-        min: campo.min, step: campo.step, maxlength: campo.maxlength, autocomplete: campo.autocomplete,
-      });
-    }
-    input.disabled = Boolean(campo.soloLectura);
-    if (tipo !== "select" && tipo !== "multiple" && tipo !== "file" && tipo !== "checkbox") input.value = valor ?? "";
-    const descripcion = ayuda ? el("small", { id: id + "-ayuda" }, ayuda) : null;
-    if (descripcion) input.setAttribute("aria-describedby", descripcion.id);
-    const grupo = el("div", { class: tipo === "checkbox" ? "campo verificacion" : "campo" },
-      el("label", { for: id }, etiqueta), input, descripcion);
-    inicio[nombre] = { input, campo, grupo, omitirVacio };
-    form.append(grupo);
-  }
-  const enviar = el("button", { type: "submit", class: "boton" }, boton);
-  form.append(enviar, salida);
-  form.addEventListener("submit", async (evento) => {
-    evento.preventDefault();
-    enviar.disabled = true;
-    form.setAttribute("aria-busy", "true");
-    salida.replaceChildren(aviso("Procesando solicitud…"));
-    const valores = {}, archivos = {};
-    for (const [nombre, info] of Object.entries(inicio)) {
-      const { input, campo, omitirVacio } = info;
-      input.removeAttribute("aria-invalid");
-      info.grupo.querySelector(".error-campo")?.remove();
-      if (input.disabled) continue;
-      if (campo.tipo === "file") {
-        if (input.files[0]) archivos[nombre] = input.files[0];
-        continue;
-      }
-      if (omitirVacio && input.value === "") continue;
-      if (campo.tipo === "multiple") {
-        valores[nombre] = [...input.selectedOptions].map(({ value }) => campo.entero ? Number(value) : value);
-      } else if (campo.tipo === "checkbox") {
-        valores[nombre] = input.checked;
-      } else if (campo.entero && input.value) {
-        valores[nombre] = Number(input.value);
-      } else {
-        valores[nombre] = input.value;
-      }
-    }
-    try {
-      const mensaje = await accion(valores, archivos);
-      salida.replaceChildren(mensaje ? aviso(mensaje) : "");
-    } catch (error) {
-      salida.replaceChildren(aviso(error.message, true));
-      for (const [campo, mensajes] of Object.entries(error.campos ?? {})) {
-        const info = inicio[campo] ?? inicio[campo.split(".").at(-1)];
-        if (info) {
-          info.input.setAttribute("aria-invalid", "true");
-          info.grupo.append(el("small", { class: "error-campo" }, mensajes.join(" ")));
-        }
-      }
-    } finally {
-      enviar.disabled = false;
-      form.removeAttribute("aria-busy");
-    }
-  });
-  return form;
-}
-
-export function tarjetaConvocatoria(conv, acciones = []) {
-  return bloque("article", "tarjeta oportunidad",
-    el("p", { class: "etiqueta" }, textoEstado(conv.tipo)),
-    el("h3", {}, conv.titulo),
-    el("p", {}, conv.empresa.nombre, conv.empresa.verificada ? " · Verificada" : ""),
-    el("p", { class: "atenuado" }, [conv.ubicacion, textoEstado(conv.modalidad), fecha(conv.fecha_limite)].filter(Boolean).join(" · ")),
-    el("p", { class: "metrica-inline" }, "Transparencia " + conv.transparencia_pct + "%"),
-    bloque("div", "acciones", [enlace("Ver convocatoria", "#/convocatorias/" + conv.id, "boton secundario"), ...acciones]));
-}
-
-export function metricas(datos, titulos) {
-  return bloque("div", "metricas", Object.entries(titulos).map(([clave, titulo]) =>
-    bloque("div", "tarjeta", el("span", {}, titulo), el("strong", {}, datos[clave] ?? 0))));
+export function mapaCampos(lista) {
+  return Object.fromEntries(lista.map((f) => [f.name, f]));
 }

@@ -1,0 +1,23 @@
+{
+  "postgreSQL": "16.16",
+  "pytest": {
+    "aprobadas": 233,
+    "subpruebas_aprobadas": 43,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0
+  },
+  "selenium": {
+    "recorridos_frontend": 7,
+    "regresion_html": 3,
+    "pares_visual": 38
+  },
+  "newman": {
+    "escenarios": 70,
+    "aserciones": 140
+  },
+  "capturas_originales": 38,
+  "capturas_rest": 38,
+  "openapi_33_operaciones": "regenerado sin diferencias",
+  "comprobaciones_django": "aprobadas"
+}

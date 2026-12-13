@@ -8,6 +8,7 @@
 
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 from apps.core import constants
 
@@ -119,6 +120,7 @@ class PerfilTalento(models.Model):
     identidad_verificada = models.BooleanField(
         "identidad verificada (padrón UNSA)", default=False
     )
+    identidad_verificada_en = models.DateTimeField("verificación de identidad", null=True, blank=True)
     dni = models.CharField("DNI", max_length=8, blank=True, default="")
 
     # Preferencias (afinan el feed; todo funciona sin configurarlas)
@@ -145,6 +147,10 @@ class PerfilTalento(models.Model):
     @property
     def completo(self) -> bool:
         return bool(self.carrera_id and self.estado_academico)
+
+    def registrar_identidad(self, verificada):
+        self.identidad_verificada = verificada
+        self.identidad_verificada_en = timezone.now() if verificada else None
 
 
 class CarreraExtra(models.Model):

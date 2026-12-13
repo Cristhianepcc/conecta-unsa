@@ -2,6 +2,7 @@
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.utils.timezone import localdate
 
 from apps.core.constants import ESTADOS_ACADEMICOS, TIPOS_CONVOCATORIA
 from apps.integraciones.padron import consultar_dni, dni_valido
@@ -84,9 +85,10 @@ def completar_perfil(usuario_id, *, consentimiento_datos, consentimiento_matchin
     talento = _talento_bloqueado(usuario_id)
     talento.carrera_id = resultado.carrera_id if resultado else carrera_id
     talento.estado_academico = resultado.estado_academico if resultado else estado_academico
-    talento.identidad_verificada = resultado is not None
+    talento.registrar_identidad(resultado is not None)
     talento.dni = dni
-    talento.save(update_fields=("carrera_id", "estado_academico", "identidad_verificada", "dni", "actualizado_en"))
+    talento.save(update_fields=("carrera_id", "estado_academico", "identidad_verificada",
+                                "identidad_verificada_en", "dni", "actualizado_en"))
     registrar_consentimiento(perfil, matching=True)
     if consentimiento_credencial_publica:
         activar_credencial_publica(talento)
@@ -159,6 +161,14 @@ def credencial_por_slug(slug):
     return {
         "slug": talento.cred_slug, "nombre": talento.usuario.get_full_name() or talento.usuario.username,
         "carrera": carrera.nombre if carrera else None, "estado_academico": talento.estado_academico or None,
-        "actualizado_en": talento.actualizado_en,
-        "credenciales": list(talento.credenciales.filter(visible_para_empresas=True).values("tipo", "detalle", "fuente")),
+        "actualizado_en": talento.actualizado_en, "codigo": talento.cred_slug.upper(),
+        "emitida_en": localdate(talento.usuario.date_joined),
+        "identidad_verificada": talento.identidad_verificada,
+        "verificada_en": localdate(talento.identidad_verificada_en)
+        if talento.identidad_verificada and talento.identidad_verificada_en else None,
+        "credenciales": [
+            {"tipo": logro.tipo, "detalle": logro.detalle, "fuente": logro.fuente,
+             "anio": localdate(logro.creada_en).year}
+            for logro in talento.credenciales.filter(visible_para_empresas=True)
+        ],
     }

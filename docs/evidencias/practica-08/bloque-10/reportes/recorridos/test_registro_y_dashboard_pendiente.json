@@ -1,0 +1,18 @@
+[
+  {
+    "metodo": "POST",
+    "ruta": "/api/v1/empresas/"
+  },
+  {
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/empresa/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/empresas/me/dashboard/"
+  },
+  {
+    "metodo": "GET",
+    "ruta": "/api/v1/notificaciones/"
+  }
+]

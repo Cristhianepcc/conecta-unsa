@@ -1,3 +1,15 @@
+def ejecutarTareaDjango(String tarea) {
+    withEnv(["TAREA_DJANGO=${tarea}"]) {
+        sh '''
+            docker run --rm --shm-size 256m \
+                --network "$NET" \
+                --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
+                -e DATABASE_URL="$DATABASE_URL" \
+                "$IMAGE" sh scripts/tasks.sh "$TAREA_DJANGO"
+        '''
+    }
+}
+
 pipeline {
     agent any
 
@@ -9,7 +21,7 @@ pipeline {
     environment {
         IMAGE        = "conecta-unsa:${BUILD_NUMBER}"
         DB_CONTAINER = "conecta-ci-db-${BUILD_NUMBER}"
-        NET          = "christmas_sonarnet"        // red fija definida en docker-compose.yml (name: sonarnet)
+        NET          = "christmas_sonarnet" // Red existente de Jenkins y SonarQube.
         JENKINS_CT   = "jenkins_local"   // container_name de Jenkins (para --volumes-from)
         DATABASE_URL = "postgres://conecta:conecta@conecta-ci-db-${BUILD_NUMBER}:5432/conecta_unsa"
     }
@@ -37,7 +49,7 @@ pipeline {
                         -e POSTGRES_DB=conecta_unsa \
                         -e POSTGRES_USER=conecta \
                         -e POSTGRES_PASSWORD=conecta \
-                        postgres:16
+                        postgres:16.16-bookworm
                 '''
                 sh '''
                     for i in $(seq 1 30); do
@@ -54,41 +66,20 @@ pipeline {
         // porque Jenkins corre dentro de Docker y $WORKSPACE no existe en el host.
         stage('Pruebas unitarias') {
             steps {
-                sh 'mkdir -p tmp'
-                sh '''
-                    docker run --rm \
-                        --network "$NET" \
-                        --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
-                        -e DATABASE_URL="$DATABASE_URL" \
-                        "$IMAGE" \
-                        pytest apps conecta_unsa --junitxml=tmp/unit-tests.xml
-                '''
+                script { ejecutarTareaDjango('test-bdd') }
+                script { ejecutarTareaDjango('test-apps') }
             }
         }
 
         stage('Pruebas funcionales') {
             steps {
-                sh '''
-                    docker run --rm \
-                        --network "$NET" \
-                        --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
-                        -e DATABASE_URL="$DATABASE_URL" \
-                        "$IMAGE" \
-                        pytest functional_tests --junitxml=tmp/functional-tests.xml
-                '''
+                script { ejecutarTareaDjango('test-functional') }
             }
         }
 
         stage('Cobertura') {
             steps {
-                sh '''
-                    docker run --rm \
-                        --network "$NET" \
-                        --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
-                        -e DATABASE_URL="$DATABASE_URL" \
-                        "$IMAGE" \
-                        sh -c "coverage erase && coverage run -m pytest && coverage xml -o coverage.xml"
-                '''
+                script { ejecutarTareaDjango('coverage') }
             }
         }
 

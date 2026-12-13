@@ -1,0 +1,420 @@
+[
+  {
+    "captura": "portada-escritorio.png",
+    "ruta": "/",
+    "anchoDocumento": 1345,
+    "iconos": 61,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "acceso-escritorio.png",
+    "ruta": "/usuarios/login/",
+    "anchoDocumento": 1360,
+    "iconos": 6,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "registro-escritorio.png",
+    "ruta": "/empresas/registro/",
+    "anchoDocumento": 1345,
+    "iconos": 9,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "alta-perfil-escritorio.png",
+    "ruta": "/usuarios/completar-perfil/",
+    "anchoDocumento": 1345,
+    "iconos": 13,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "feed-escritorio.png",
+    "ruta": "/usuarios/dashboard/",
+    "anchoDocumento": 1360,
+    "iconos": 24,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "preferencias-escritorio.png",
+    "ruta": "/usuarios/perfil/",
+    "anchoDocumento": 1345,
+    "iconos": 22,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "credenciales-escritorio.png",
+    "ruta": "/usuarios/perfil/credencial-publica/",
+    "anchoDocumento": 1360,
+    "iconos": 17,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "credencial-publica-escritorio.png",
+    "ruta": "/usuarios/credencial/talento-visual/",
+    "anchoDocumento": 1345,
+    "iconos": 13,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "detalle-escritorio.png",
+    "ruta": "/convocatorias/1/",
+    "anchoDocumento": 1360,
+    "iconos": 25,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "guardadas-escritorio.png",
+    "ruta": "/usuarios/guardadas/",
+    "anchoDocumento": 1360,
+    "iconos": 20,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "historial-escritorio.png",
+    "ruta": "/usuarios/historial/",
+    "anchoDocumento": 1360,
+    "iconos": 20,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "empresa-escritorio.png",
+    "ruta": "/empresas/dashboard/",
+    "anchoDocumento": 1345,
+    "iconos": 58,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "perfil-empresa-escritorio.png",
+    "ruta": "/empresas/perfil/",
+    "anchoDocumento": 1345,
+    "iconos": 17,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "publicar-escritorio.png",
+    "ruta": "/empresas/publicar/",
+    "anchoDocumento": 1345,
+    "iconos": 20,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "editar-escritorio.png",
+    "ruta": "/empresas/convocatoria/3/editar/",
+    "anchoDocumento": 1345,
+    "iconos": 21,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "notificaciones-escritorio.png",
+    "ruta": "/notificaciones/",
+    "anchoDocumento": 1360,
+    "iconos": 14,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "comunicados-escritorio.png",
+    "ruta": "/notificaciones/institucionales/",
+    "anchoDocumento": 1360,
+    "iconos": 14,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "administracion-escritorio.png",
+    "ruta": "/panel-admin/",
+    "anchoDocumento": 1360,
+    "iconos": 21,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "revision-escritorio.png",
+    "ruta": "/panel-admin/convocatoria/2/",
+    "anchoDocumento": 1360,
+    "iconos": 14,
+    "inter": true,
+    "viewport": [
+      1360,
+      960
+    ]
+  },
+  {
+    "captura": "portada-movil.png",
+    "ruta": "/",
+    "anchoDocumento": 405,
+    "iconos": 61,
+    "inter": true,
+    "viewport": [
+      405,
+      875
+    ]
+  },
+  {
+    "captura": "acceso-movil.png",
+    "ruta": "/usuarios/login/",
+    "anchoDocumento": 390,
+    "iconos": 6,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "registro-movil.png",
+    "ruta": "/empresas/registro/",
+    "anchoDocumento": 390,
+    "iconos": 9,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "alta-perfil-movil.png",
+    "ruta": "/usuarios/completar-perfil/",
+    "anchoDocumento": 390,
+    "iconos": 13,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "feed-movil.png",
+    "ruta": "/usuarios/dashboard/",
+    "anchoDocumento": 390,
+    "iconos": 24,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "preferencias-movil.png",
+    "ruta": "/usuarios/perfil/",
+    "anchoDocumento": 390,
+    "iconos": 22,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "credenciales-movil.png",
+    "ruta": "/usuarios/perfil/credencial-publica/",
+    "anchoDocumento": 390,
+    "iconos": 17,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "credencial-publica-movil.png",
+    "ruta": "/usuarios/credencial/talento-visual/",
+    "anchoDocumento": 390,
+    "iconos": 13,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "detalle-movil.png",
+    "ruta": "/convocatorias/1/",
+    "anchoDocumento": 390,
+    "iconos": 25,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "guardadas-movil.png",
+    "ruta": "/usuarios/guardadas/",
+    "anchoDocumento": 390,
+    "iconos": 20,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "historial-movil.png",
+    "ruta": "/usuarios/historial/",
+    "anchoDocumento": 390,
+    "iconos": 20,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "empresa-movil.png",
+    "ruta": "/empresas/dashboard/",
+    "anchoDocumento": 390,
+    "iconos": 58,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "perfil-empresa-movil.png",
+    "ruta": "/empresas/perfil/",
+    "anchoDocumento": 414,
+    "iconos": 17,
+    "inter": true,
+    "viewport": [
+      414,
+      896
+    ]
+  },
+  {
+    "captura": "publicar-movil.png",
+    "ruta": "/empresas/publicar/",
+    "anchoDocumento": 390,
+    "iconos": 20,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "editar-movil.png",
+    "ruta": "/empresas/convocatoria/3/editar/",
+    "anchoDocumento": 390,
+    "iconos": 21,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "notificaciones-movil.png",
+    "ruta": "/notificaciones/",
+    "anchoDocumento": 390,
+    "iconos": 14,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "comunicados-movil.png",
+    "ruta": "/notificaciones/institucionales/",
+    "anchoDocumento": 390,
+    "iconos": 14,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "administracion-movil.png",
+    "ruta": "/panel-admin/",
+    "anchoDocumento": 390,
+    "iconos": 21,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "revision-movil.png",
+    "ruta": "/panel-admin/convocatoria/2/",
+    "anchoDocumento": 390,
+    "iconos": 14,
+    "inter": true,
+    "viewport": [
+      390,
+      844
+    ]
+  }
+]

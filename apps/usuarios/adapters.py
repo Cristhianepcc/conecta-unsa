@@ -1,21 +1,8 @@
-"""Adapters de allauth: enrutan según rol tras autenticar (auth-roles.md §2)."""
+"""Adaptador de alta institucional de allauth."""
 
-from django.urls import reverse
-
-from allauth.account.adapter import DefaultAccountAdapter
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 
-from .services import asegurar_perfil, resolver_rol_y_destino
-
-
-class CuentaAdapter(DefaultAccountAdapter):
-    """El destino post-login lo decide la identidad, no la pestaña elegida."""
-
-    def get_login_redirect_url(self, request):
-        user = request.user
-        if user.is_authenticated:
-            return reverse(resolver_rol_y_destino(user))
-        return super().get_login_redirect_url(request)
+from .services import asegurar_perfil
 
 
 class AdaptadorSocial(DefaultSocialAccountAdapter):

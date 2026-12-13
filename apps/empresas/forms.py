@@ -4,7 +4,6 @@ from django.contrib.auth import get_user_model
 from .models import Empresa, Reclutador
 
 User = get_user_model()
-IMAGE_ACCEPT = "image/*"
 
 
 class EmpresaForm(forms.ModelForm):
@@ -17,10 +16,6 @@ class EmpresaForm(forms.ModelForm):
             "telefono", "direccion", "web", "linkedin",
             "logo_img", "banner_img", "video_url", "descripcion",
         ]
-        widgets = {
-            "logo_img": forms.ClearableFileInput(attrs={"accept": IMAGE_ACCEPT}),
-            "banner_img": forms.ClearableFileInput(attrs={"accept": IMAGE_ACCEPT}),
-        }
 
 
 class EditarEmpresaForm(forms.ModelForm):
@@ -33,10 +28,6 @@ class EditarEmpresaForm(forms.ModelForm):
             "telefono", "direccion", "web", "linkedin",
             "logo_img", "banner_img", "video_url", "descripcion",
         ]
-        widgets = {
-            "logo_img": forms.ClearableFileInput(attrs={"accept": IMAGE_ACCEPT}),
-            "banner_img": forms.ClearableFileInput(attrs={"accept": IMAGE_ACCEPT}),
-        }
 
 
 class ReclutadorForm(forms.ModelForm):

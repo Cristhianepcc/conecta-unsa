@@ -64,13 +64,6 @@ def registrar_cuenta_reclutador(username: str, correo: str, clave: str) -> int:
     return usuario.pk
 
 
-def actor_autenticado(usuario_id: int) -> Actor | None:
-    fila = Perfil.objects.filter(user_id=usuario_id, user__is_active=True).values_list(
-        "user_id", "rol", "perfil_completo"
-    ).first()
-    return Actor(*fila) if fila else None
-
-
 def perfil_matching(usuario_id: int) -> PerfilMatching | None:
     perfil = (PerfilTalento.objects.filter(usuario_id=usuario_id)
               .prefetch_related("credenciales", "carreras_extra").first())
@@ -124,6 +117,7 @@ def destinatario_con_talento(usuario_id: int) -> Destinatario | None:
 @dataclass(frozen=True)
 class ActorREST(Actor):
     destino: str
+    nombre_visible: str
 
 
 def actor_rest(usuario_id: int) -> ActorREST | None:
@@ -139,4 +133,5 @@ def actor_rest(usuario_id: int) -> ActorREST | None:
         destino = "dashboard-empresa"
     else:
         destino = "dashboard-egresado" if completo else "completar-perfil"
-    return ActorREST(usuario_id, rol, completo, destino)
+    nombre = usuario.get_full_name() or usuario.email or usuario.username
+    return ActorREST(usuario_id, rol, completo, destino, nombre)

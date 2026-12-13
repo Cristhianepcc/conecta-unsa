@@ -1,0 +1,54 @@
+{
+  "entorno_ejecutado": "Windows nativo con PostgreSQL 16.16",
+  "pytest": {
+    "pruebas": 238,
+    "subpruebas": 43,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 324.74
+  },
+  "newman_lockfile": {
+    "version": "6.2.3",
+    "colecciones": 8,
+    "solicitudes": 78,
+    "aserciones": 156,
+    "fallos": 0
+  },
+  "openapi": {
+    "operaciones": 35,
+    "coincide_con_repositorio": true
+  },
+  "compose_config": {
+    "version": "5.6.0",
+    "valido": true
+  },
+  "ejecucion_propietario": {
+    "fuente": "Resultado aportado por el propietario del repositorio",
+    "entorno": "Windows con Docker real",
+    "comando": ".\\dev.ps1 validate",
+    "django": {
+      "problemas_configuracion": 0,
+      "migraciones_pendientes_de_generar": 0
+    },
+    "openapi_validado": true,
+    "bdd": {
+      "features": 13,
+      "colecciones": 8,
+      "escenarios_concordantes": 78
+    },
+    "pytest": {
+      "pruebas_aprobadas": 238,
+      "subpruebas_aprobadas": 43,
+      "segundos": 185.20,
+      "advertencias_no_bloqueantes": 113,
+      "origen_advertencias": [
+        "Directorio staticfiles/ ausente",
+        "Interfaz obsoleta de Selenium"
+      ]
+    }
+  },
+  "contenedores_windows": "validate verificado por el propietario con Docker real",
+  "contenedores_linux": "pendiente: entorno Linux ausente",
+  "jenkins": "pendiente de ejecución en el servidor"
+}

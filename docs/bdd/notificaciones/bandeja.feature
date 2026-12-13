@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @notificaciones
+@implementado @notificaciones
 Feature: Buzón y confirmación de lectura
-  Módulo Notificaciones. Contrato REST v1 pendiente de implementación.
+  Módulo Notificaciones. Contrato REST v1 implementado.
 
   Scenario: [NOT-01] Consultar el buzón propio
     Given un usuario con una notificación propia no leída y otra notificación que pertenece a una cuenta distinta

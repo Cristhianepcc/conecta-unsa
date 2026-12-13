@@ -1,11 +1,15 @@
 from django import forms
 from django.contrib import admin
 
-from apps.taxonomia.aplicacion.catalogo import carreras_por_ids
-
-from .forms import opciones_carreras
+from apps.taxonomia.aplicacion.catalogo import carreras_activas, carreras_por_ids
 
 from .models import Credencial, Perfil, PerfilTalento
+
+
+def _opciones_carreras(ids_historicos):
+    fichas = {carrera.id: carrera.nombre for carrera in carreras_activas()}
+    fichas.update({carrera.id: carrera.nombre for carrera in carreras_por_ids(ids_historicos).values()})
+    return list(fichas.items())
 
 
 @admin.register(Perfil)
@@ -33,8 +37,8 @@ class PerfilTalentoAdminForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         extras = list(self.instance.carreras_extra.values_list("carrera_id", flat=True)) if self.instance.pk else []
-        self.fields["carrera_id"].choices = opciones_carreras([self.instance.carrera_id], leyenda="---------")
-        self.fields["carreras_extra"].choices = opciones_carreras(extras)
+        self.fields["carrera_id"].choices = [("", "---------"), *_opciones_carreras([self.instance.carrera_id])]
+        self.fields["carreras_extra"].choices = _opciones_carreras(extras)
         self.initial["carreras_extra"] = extras
 
 

@@ -1,5 +1,7 @@
 # 🚀 EMPEZAR AQUÍ — CONECTA UNSA
 
+Para ejecutar el estado vigente usa el [inicio rápido del README](README.md#inicio-rápido). Este documento conserva la guía inicial de implementación.
+
 > Nota de arranque para implementar el proyecto en un chat nuevo (sin contexto previo).
 > **Todo** está documentado: planificación en los `.md` de la raíz, especificación en `specs/`.
 

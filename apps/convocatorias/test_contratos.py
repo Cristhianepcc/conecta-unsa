@@ -3,10 +3,10 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
-from django.urls import reverse
+from django.core.exceptions import ValidationError
 
-from apps.convocatorias.aplicacion.consultas import candidata_por_id, datos_panel_empresa, ids_guardados
-from apps.convocatorias.aplicacion.editor import enviar
+from apps.convocatorias.aplicacion.consultas import datos_panel_empresa
+from apps.convocatorias.aplicacion.editor import publicar_rest
 from apps.convocatorias.models import Convocatoria, ESTADO_OBSERVADA, ESTADO_PENDIENTE, ESTADO_PUBLICADA
 from apps.empresas.models import Empresa, Reclutador
 from apps.notificaciones.models import Notificacion
@@ -37,13 +37,12 @@ class ContratosConvocatoriaTests(TestCase):
         self.assertEqual(self.convocatoria.estado, ESTADO_PENDIENTE)
         self.assertEqual(self.convocatoria.comentario_revision, "")
 
-    def test_envio_preserva_borrador_si_faltan_reglas_de_negocio(self):
+    def test_envio_invalido_no_persiste_borrador(self):
         cuenta = get_user_model().objects.create_user("reclutador_editor")
         Reclutador.objects.create(usuario=cuenta, empresa=self.empresa)
-        resultado = enviar(Actor(cuenta.pk, "reclutador", True), {"tipo": "empleo", "titulo": "Oferta"})
-        self.assertTrue(resultado.errores)
-        self.assertEqual(resultado.estado, "borrador")
-        self.assertEqual(candidata_por_id(resultado.id).empresa.id, self.empresa.pk)
+        with self.assertRaises(ValidationError):
+            publicar_rest(Actor(cuenta.pk, "reclutador", True), {"tipo": "empleo", "titulo": "Oferta"})
+        self.assertFalse(Convocatoria.objects.filter(titulo="Oferta").exists())
 
     def test_panel_cuenta_estados_de_la_empresa(self):
         Convocatoria.objects.create(
@@ -57,17 +56,3 @@ class ContratosConvocatoriaTests(TestCase):
             datos_panel_empresa(self.empresa.pk, date.today())["conteos"],
             {ESTADO_PENDIENTE: 1, ESTADO_PUBLICADA: 1},
         )
-
-    def test_guardar_solo_redirige_a_la_misma_aplicacion(self):
-        cuenta = get_user_model().objects.create_user("talento_guardado")
-        self.client.force_login(cuenta)
-        guardar = reverse("convocatorias:guardar", args=[self.convocatoria.pk])
-        detalle = reverse("convocatorias:detalle", args=[self.convocatoria.pk])
-        guardadas = reverse("usuarios:guardadas")
-        externo = self.client.post(guardar, {"next": "https://example.invalid/"})
-        self.assertRedirects(externo, detalle, fetch_redirect_response=False)
-        self.assertEqual(ids_guardados(cuenta.pk), {self.convocatoria.pk})
-
-        interno = self.client.post(guardar, {"next": guardadas})
-        self.assertRedirects(interno, guardadas, fetch_redirect_response=False)
-        self.assertEqual(ids_guardados(cuenta.pk), set())

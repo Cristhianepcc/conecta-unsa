@@ -27,7 +27,7 @@ class OpenAPITests(SimpleTestCase):
                 r"\| ([A-Z]+-\d+) · \`(GET|POST|PUT|PATCH|DELETE) (/api/v1/[^\x60]+)\`", contratos,
             )
         }
-        self.assertEqual(len(rutas), 33)
+        self.assertEqual(len(rutas), 36)
         self.assertEqual(rutas, esperadas)
 
         adaptadores = set()
@@ -52,8 +52,6 @@ class OpenAPITests(SimpleTestCase):
                 for escenario in grupo["item"]:
                     solicitud = escenario["request"]
                     url = solicitud["url"]["raw"].split("?", 1)[0].removeprefix("{{base_url}}")
-                    if not url.startswith("/api/v1/"):
-                        continue
                     encontrados = [
                         par for par, patron in patrones.items()
                         if solicitud["method"] == par[0] and re.fullmatch(patron, url)

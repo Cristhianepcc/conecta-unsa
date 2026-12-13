@@ -2,21 +2,35 @@ from django import forms
 from django.contrib import admin
 
 from apps.empresas.aplicacion.contratos import buscar_empresa_ids, opciones_empresa
-
-from .forms import ConvocatoriaForm
+from apps.taxonomia.aplicacion.catalogo import carreras_catalogadas
 
 from .models import Convocatoria
 
 
-class ConvocatoriaAdminForm(ConvocatoriaForm):
+class ConvocatoriaAdminForm(forms.ModelForm):
     empresa_id = forms.TypedChoiceField(coerce=int, label="Empresa")
+    carreras_objetivo = forms.TypedMultipleChoiceField(
+        coerce=int, required=False, label="Carreras objetivo", widget=forms.CheckboxSelectMultiple,
+    )
 
-    class Meta(ConvocatoriaForm.Meta):
+    class Meta:
+        model = Convocatoria
         fields = "__all__"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["empresa_id"].choices = opciones_empresa()
+        self.fields["carreras_objetivo"].choices = [
+            (carrera.id, carrera.nombre) for carrera in carreras_catalogadas()
+        ]
+        if self.instance.pk:
+            self.initial["carreras_objetivo"] = list(
+                self.instance.vinculos_carrera.values_list("carrera_id", flat=True)
+            )
+
+    def _save_m2m(self):
+        super()._save_m2m()
+        self.instance.reemplazar_carreras_objetivo(self.cleaned_data["carreras_objetivo"])
 
 
 @admin.register(Convocatoria)

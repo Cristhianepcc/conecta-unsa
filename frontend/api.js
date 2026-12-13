@@ -109,6 +109,10 @@ export async function iniciarEmpresa(username, password) {
   return registrar(await api("auth/empresa/", { metodo: "POST", cuerpo: { username, password }, sesion: false }));
 }
 
+export async function iniciarDemo(rol, password) {
+  return registrar(await api("auth/demo/", { metodo: "POST", cuerpo: { rol, password }, sesion: false }));
+}
+
 async function csrfDjango() {
   const { csrf } = await enviar(backend("/frontend/seguridad/"), { cookies: true });
   return csrf;

@@ -68,7 +68,28 @@ class UsuariosRESTTests(TestCase):
         resultado = self.client.get(url)
         self.assertEqual(resultado.headers["X-Robots-Tag"], "noindex, nofollow")
         self.assertEqual([c["detalle"] for c in resultado.json()["data"]["credenciales"]], ["Taller público de prueba"])
+        ficha = resultado.json()["data"]
+        self.assertEqual(ficha["codigo"], activo["slug"].upper())
+        self.assertIsInstance(ficha["credenciales"][0]["anio"], int)
+        self.assertFalse(ficha["identidad_verificada"])
+        self.assertIsNone(ficha["verificada_en"])
+        self.assertRegex(ficha["emitida_en"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertFalse({"dni", "email", "usuario_id"} & ficha.keys())
         self.assertEqual(self.enviar("put", "visibilidad", {"activa": False}).json()["data"]["slug"], activo["slug"])
+        self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_credencial_distingue_verificacion_historica_de_fecha_conocida(self):
+        talento = PerfilTalento.objects.create(usuario=self.usuario, cred_slug="fecha-prueba", cred_activa=True,
+                                               identidad_verificada=True)
+        url = reverse("api_v1:credencial-publica", args=[talento.cred_slug])
+        dato = self.client.get(url).json()["data"]
+        self.assertTrue(dato["identidad_verificada"])
+        self.assertIsNone(dato["verificada_en"])
+        talento.registrar_identidad(True)
+        talento.save()
+        self.assertRegex(self.client.get(url).json()["data"]["verificada_en"], r"^\d{4}-\d{2}-\d{2}$")
+        self.usuario.is_active = False
+        self.usuario.save(update_fields=["is_active"])
         self.assertEqual(self.client.get(url).status_code, 404)
 
     def test_solo_permite_borrar_una_credencial_autodeclarada_propia(self):

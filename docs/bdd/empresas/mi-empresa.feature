@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @empresas
+@implementado @empresas
 Feature: Perfil y panel de la empresa
-  Módulo Empresas. Contrato REST v1 pendiente de implementación.
+  Módulo Empresas. Contrato REST v1 implementado.
 
   Scenario: [EMP-02] Consultar la empresa vinculada
     Given un reclutador autenticado con una empresa activa vinculada
@@ -38,6 +38,7 @@ Feature: Perfil y panel de la empresa
     When se envía GET /api/v1/empresas/me/dashboard/
     Then la respuesta tiene estado HTTP 200
     And el panel contiene métricas y solo convocatorias propias
+    And cada convocatoria propia incluye comentario de revisión y criterios de transparencia
 
   Scenario: [EMP-04] Limitar el panel de una empresa pendiente
     Given un reclutador autenticado cuya empresa está pendiente de verificación

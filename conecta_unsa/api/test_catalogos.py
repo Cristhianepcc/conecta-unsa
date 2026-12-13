@@ -33,4 +33,5 @@ class CatalogosRESTTests(TestCase):
         self.usuario.perfil.rol = "reclutador"
         self.usuario.perfil.save()
         self.assertEqual(self.get("validar-dni", {"dni": "12345678"}).status_code, 403)
-        self.assertEqual(self.client.get("/api/validar-dni/", {"dni": "abc"}).status_code, 302)
+        self.client.force_login(self.usuario)
+        self.assertEqual(self.client.get(reverse("api_v1:validar-dni"), {"dni": "abc"}).status_code, 401)

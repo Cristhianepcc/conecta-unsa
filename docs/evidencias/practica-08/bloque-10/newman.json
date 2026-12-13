@@ -1,0 +1,626 @@
+[
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-02] Enviar una convocatoria a revisión",
+    "http": 201,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-02] Publicar por semáforo de confianza",
+    "http": 201,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-02] Rechazar remuneración en voluntariado",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-02] Impedir publicación por una empresa pendiente",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-03] Corregir y reenviar una convocatoria observada",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-03] Ocultar una convocatoria de otra empresa al editar",
+    "http": 404,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-08] Leer los datos de la convocatoria propia para editar",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-08] Proteger la lectura del editor de otra empresa",
+    "http": 404,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-08] Restringir el editor al rol empresarial",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-09] Evaluar la transparencia de un borrador sin publicar",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-09] Impedir evaluar un borrador de otra empresa",
+    "http": 404,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-09] Impedir la evaluación a una empresa pendiente",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-01] Leer una convocatoria publicada",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-01] Responder por una convocatoria inexistente",
+    "http": 404,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-04] Obtener el medio externo de postulación",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-04] Bloquear la postulación al vencer",
+    "http": 409,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-05] Mantener guardada una convocatoria ya guardada",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-06] Listar las guardadas propias",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-07] Consultar el historial de visitas",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-06] Mostrar afinidad de una guardada fuera del feed",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "convocatorias",
+    "escenario": "[CON-07] Mostrar afinidad de una visita fuera del feed",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "core",
+    "escenario": "[COR-01] Exponer portada sin autenticación",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "core",
+    "escenario": "[COR-02] Listar pendientes de revisión",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "core",
+    "escenario": "[COR-02] Denegar la bandeja a un reclutador",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "core",
+    "escenario": "[COR-03] Abrir el detalle de moderación",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "core",
+    "escenario": "[COR-04] Observar con un comentario",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "core",
+    "escenario": "[COR-04] Exigir comentario al observar",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "core",
+    "escenario": "[COR-04] Rechazar una transición desde un estado terminal",
+    "http": 409,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "core",
+    "escenario": "[COR-05] Aprobar en lote solo las pendientes sin alertas",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "empresas",
+    "escenario": "[EMP-01] Registrar una empresa y su reclutador",
+    "http": 201,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "empresas",
+    "escenario": "[EMP-01] Rechazar un RUC con formato inválido",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "empresas",
+    "escenario": "[EMP-02] Consultar la empresa vinculada",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "empresas",
+    "escenario": "[EMP-02] Denegar el perfil de empresa a un egresado",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "empresas",
+    "escenario": "[EMP-03] Actualizar la descripción de la empresa",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "empresas",
+    "escenario": "[EMP-03] Impedir cambios del RUC",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "empresas",
+    "escenario": "[EMP-04] Consultar el panel de una empresa activa",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "empresas",
+    "escenario": "[EMP-04] Limitar el panel de una empresa pendiente",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "integraciones",
+    "escenario": "[INT-01] Confirmar una identidad académica con JWT",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "integraciones",
+    "escenario": "[INT-01] Validar el formato del DNI en v1",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "integraciones",
+    "escenario": "[INT-01] Denegar el padrón v1 a un reclutador",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "integraciones",
+    "escenario": "[INT-LEG] Rechazar un DNI con formato inválido",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "integraciones",
+    "escenario": "[INT-LEG] Redirigir al login sin sesión",
+    "http": 302,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "integraciones",
+    "escenario": "[INT-LEG] Informar un DNI sin coincidencia en el padrón",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "integraciones",
+    "escenario": "[INT-LEG] Reconocer un DNI del padrón de prueba",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "integraciones",
+    "escenario": "[INT-LEG] Rechazar un método distinto de GET",
+    "http": 405,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "matching",
+    "escenario": "[MAT-01] Filtrar por elegibilidad y vigencia",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "matching",
+    "escenario": "[MAT-01] Ordenar por transparencia",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "matching",
+    "escenario": "[MAT-01] Denegar el feed a un reclutador",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "matching",
+    "escenario": "[MAT-01] Validar el parámetro de orden",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "notificaciones",
+    "escenario": "[NOT-01] Consultar el buzón propio",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "notificaciones",
+    "escenario": "[NOT-01] Leer comunicados institucionales",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "notificaciones",
+    "escenario": "[NOT-02] Marcar como leída solo una notificación propia",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "notificaciones",
+    "escenario": "[NOT-02] Requerir autenticación para actualizar el buzón",
+    "http": 401,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "taxonomia",
+    "escenario": "[TAX-01] Listar la taxonomía vigente",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "taxonomia",
+    "escenario": "[TAX-01] Requerir autenticación para consultar el catálogo",
+    "http": 401,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[AUTH-01] Autenticar una cuenta de empresa",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[AUTH-01] Rechazar una contraseña incorrecta",
+    "http": 401,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[AUTH-02] Canjear una sesión institucional",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[AUTH-02] Rechazar el canje sin sesión",
+    "http": 401,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[AUTH-02] Rechazar el canje sin CSRF",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[AUTH-03] Renovar y rotar los tokens",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[AUTH-03] Rechazar un refresh rotado",
+    "http": 401,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[AUTH-04] Cerrar la sesión API",
+    "http": 204,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-01] Identificar a un egresado autenticado",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-01] Requerir autenticación para leer la cuenta",
+    "http": 401,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-02] Consultar el perfil de talento",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-03] Completar el perfil con datos autodeclarados",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-03] Exigir consentimiento para matching",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-04] Guardar preferencias de convocatorias",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-04] Rechazar preferencias contradictorias",
+    "http": 400,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-05] Registrar una credencial autodeclarada",
+    "http": 201,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-06] Eliminar una credencial propia autodeclarada",
+    "http": 204,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-06] Proteger una credencial verificada",
+    "http": 403,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-06] Ocultar una credencial ajena",
+    "http": 404,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-07] Activar la credencial pública",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-07] Revocar la credencial pública",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-08] Leer una credencial pública activa",
+    "http": 200,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  },
+  {
+    "coleccion": "usuarios",
+    "escenario": "[USR-08] Ocultar una credencial pública revocada",
+    "http": 404,
+    "aserciones": 2,
+    "aprobado": true,
+    "fallos": []
+  }
+]

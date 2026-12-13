@@ -7,6 +7,8 @@ from django.core import mail
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
+from rest_framework.test import APIClient
+from apps.usuarios.infraestructura.jwt import emitir
 
 from apps.core import constants
 from apps.convocatorias.models import ESTADO_PUBLICADA, Convocatoria
@@ -120,8 +122,9 @@ class InAppTests(BaseNotif):
 
     def test_lista_rechaza_post(self):
         user = self._egresado()
-        self.client.force_login(user)
-        resp = self.client.post(reverse("notificaciones:lista"))
+        cliente = APIClient()
+        cliente.credentials(HTTP_AUTHORIZATION="Bearer " + emitir(user)["access"])
+        resp = cliente.post(reverse("api_v1:notificaciones"), {}, format="json")
         self.assertEqual(resp.status_code, 405)
 
     def test_ca5__evento_crea_notificacion_inapp(self):
@@ -149,48 +152,6 @@ class InAppTests(BaseNotif):
         self.assertTrue(
             Notificacion.objects.filter(usuario=recl_user, tipo=TIPO_OBSERVADA).exists()
         )
-
-    def test__marca_leidas_al_abrir(self):
-        user = self._egresado()
-        avisos.notificar(user.pk, "Aviso")
-        self.client.force_login(user)
-        self.client.get("/notificaciones/")
-        self.assertEqual(avisos.no_leidas(user.pk), 0)
-
-
-class MensajesInstitucionalesTests(BaseNotif):
-    """Bandeja institucional: canal dedicado a comunicados oficiales (P1)."""
-
-    def _egresado(self, username="eg", estado="egresado"):
-        user = User.objects.create_user(username, email=f"{username}@gmail.com", password="x")
-        talento, _ = PerfilTalento.objects.get_or_create(usuario=user)
-        talento.carrera_id = self.sistemas.pk
-        talento.estado_academico = estado
-        talento.save()
-        return user
-
-    def test__solo_muestra_los_institucionales(self):
-        """La bandeja institucional solo lista mensajes de tipo general; ignora operativos."""
-        user = self._egresado()
-        avisos.notificar(user.pk, "Comunicado oficial UNSA", tipo="general")
-        avisos.notificar(user.pk, "Nueva convocatoria para ti", tipo="nueva_pertinente")
-        self.client.force_login(user)
-        resp = self.client.get("/notificaciones/institucionales/")
-        self.assertEqual(resp.status_code, 200)
-        # La bandeja solo contiene comunicados (tipo general); ignora los operativos.
-        mensajes = resp.context["mensajes"]
-        self.assertEqual([m.mensaje for m in mensajes], ["Comunicado oficial UNSA"])
-
-    def test__abrir_marca_leidos_los_institucionales(self):
-        """Al abrir la bandeja, los comunicados quedan marcados como leídos."""
-        user = self._egresado()
-        avisos.notificar(user.pk, "Comunicado oficial UNSA", tipo="general")
-        self.client.force_login(user)
-        self.client.get("/notificaciones/institucionales/")
-        self.assertEqual(
-            Notificacion.objects.filter(usuario=user, tipo="general", leido=False).count(), 0
-        )
-
 
 class BuzonContratoTests(BaseNotif):
     def test_marcado_se_limita_al_usuario_y_a_los_ids(self):

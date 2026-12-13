@@ -6,6 +6,8 @@ from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
+from rest_framework.test import APIClient
+from apps.usuarios.infraestructura.jwt import emitir
 
 from apps.convocatorias.models import (
     ESTADO_OBSERVADA,
@@ -48,12 +50,14 @@ class BasePanel(TestCase):
         AdminAllowlist.objects.create(email="jefe@unsa.edu.pe")
         user = User.objects.create_user("jefe", email="jefe@unsa.edu.pe", password="x")
         resolver_rol(user)
-        self.client.force_login(user)
+        self.client = APIClient()
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + emitir(user)["access"])
         return user
 
     def _egresado(self):
         user = User.objects.create_user("ana", email="ana@gmail.com", password="x")
-        self.client.force_login(user)
+        self.client = APIClient()
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + emitir(user)["access"])
         return user
 
 
@@ -61,12 +65,12 @@ class AccesoTests(BasePanel):
     def test_ca6__no_admin_denegado(self):
         """CA-6: un usuario sin rol admin no entra al panel (403)."""
         self._egresado()
-        resp = self.client.get(reverse("core:panel_admin"))
+        resp = self.client.get(reverse("api_v1:bandeja"))
         self.assertEqual(resp.status_code, 403)
 
     def test_ca6__admin_entra(self):
         self._admin()
-        self.assertEqual(self.client.get(reverse("core:panel_admin")).status_code, 200)
+        self.assertEqual(self.client.get(reverse("api_v1:bandeja")).status_code, 200)
 
 
 class BandejaTests(BasePanel):
@@ -74,16 +78,17 @@ class BandejaTests(BasePanel):
         """CA-1: la bandeja muestra convocatorias por revisar con su % de transparencia."""
         self._conv(titulo="Por revisar")
         self._admin()
-        resp = self.client.get(reverse("core:panel_admin"))
-        self.assertContains(resp, "Por revisar")
-        self.assertContains(resp, "70%")
+        resp = self.client.get(reverse("api_v1:bandeja"))
+        fila, = resp.json()["data"]["bandeja"]
+        self.assertEqual(fila["convocatoria"]["titulo"], "Por revisar")
+        self.assertEqual(fila["convocatoria"]["transparencia_pct"], 70)
 
     def test_ca3__resalta_duplicado(self):
         """CA-3: la bandeja resalta duplicados (misma empresa + título similar)."""
         self._conv(titulo="Analista de Datos")
         self._conv(titulo="Analista de datos")  # similar
         self._admin()
-        resp = self.client.get(reverse("core:panel_admin"))
+        resp = self.client.get(reverse("api_v1:bandeja"))
         self.assertContains(resp, "duplicado")
 
 
@@ -91,7 +96,7 @@ class AccionesTests(BasePanel):
     def test_ca2__aprobar_publica(self):
         conv = self._conv()
         self._admin()
-        self.client.post(reverse("core:revisar_convocatoria", args=[conv.id]), {"accion": "aprobar"})
+        self.client.post(reverse("api_v1:revisar", args=[conv.id]), {"accion": "aprobar"}, format="json")
         conv.refresh_from_db()
         self.assertEqual(conv.estado, ESTADO_PUBLICADA)
 
@@ -104,8 +109,8 @@ class AccionesTests(BasePanel):
         conv = self._conv()
         self._admin()
         self.client.post(
-            reverse("core:revisar_convocatoria", args=[conv.id]),
-            {"accion": "observar", "comentario": "Agrega banda salarial."},
+            reverse("api_v1:revisar", args=[conv.id]),
+            {"accion": "observar", "comentario": "Agrega banda salarial."}, format="json",
         )
         conv.refresh_from_db()
         self.assertEqual(conv.estado, ESTADO_OBSERVADA)
@@ -115,15 +120,15 @@ class AccionesTests(BasePanel):
     def test_ca2__observar_sin_comentario_no_procede(self):
         conv = self._conv()
         self._admin()
-        self.client.post(reverse("core:revisar_convocatoria", args=[conv.id]), {"accion": "observar"})
+        self.client.post(reverse("api_v1:revisar", args=[conv.id]), {"accion": "observar"}, format="json")
         conv.refresh_from_db()
         self.assertEqual(conv.estado, ESTADO_PENDIENTE)  # no cambió
 
     def test_ca2__rechazar(self):
         conv = self._conv()
         self._admin()
-        self.client.post(reverse("core:revisar_convocatoria", args=[conv.id]),
-                         {"accion": "rechazar", "comentario": "No cumple."})
+        self.client.post(reverse("api_v1:revisar", args=[conv.id]),
+                         {"accion": "rechazar", "comentario": "No cumple."}, format="json")
         conv.refresh_from_db()
         self.assertEqual(conv.estado, "rechazada")
 
@@ -134,6 +139,6 @@ class MetricasTests(BasePanel):
         self._conv(titulo="P1", estado=ESTADO_PENDIENTE)
         self._conv(titulo="Pub1", estado=ESTADO_PUBLICADA)
         self._admin()
-        resp = self.client.get(reverse("core:panel_admin"))
-        self.assertEqual(resp.context["metricas"]["pendientes"], 1)
-        self.assertEqual(resp.context["metricas"]["validadas"], 1)
+        resp = self.client.get(reverse("api_v1:bandeja"))
+        self.assertEqual(resp.json()["data"]["metricas"]["pendientes"], 1)
+        self.assertEqual(resp.json()["data"]["metricas"]["validadas"], 1)

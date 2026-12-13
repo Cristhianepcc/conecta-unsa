@@ -151,15 +151,14 @@ def _motivo_omision(conv):
     return None
 
 
-def _aprobar_lote(actor, ids, *, solo_bandeja=False):
+@transaction.atomic
+def aprobar_lote_rest(actor, ids):
     _exigir_admin(actor)
     solicitadas = sorted(set(ids))
     consulta = Convocatoria.objects.select_for_update().filter(id__in=solicitadas).order_by("id")
-    if solo_bandeja:
-        consulta = consulta.filter(estado__in=(ESTADO_PENDIENTE, ESTADO_OBSERVADA))
     convocatorias = {conv.pk: conv for conv in consulta}
     aprobadas, omitidas = [], []
-    for identificador in convocatorias if solo_bandeja else solicitadas:
+    for identificador in solicitadas:
         conv = convocatorias.get(identificador)
         motivo = _motivo_omision(conv)
         if motivo:
@@ -168,14 +167,3 @@ def _aprobar_lote(actor, ids, *, solo_bandeja=False):
             flujo.aprobar(conv)
             aprobadas.append(identificador)
     return {"aprobadas": aprobadas, "omitidas": omitidas}
-
-
-@transaction.atomic
-def aprobar_lote(actor, ids):
-    resultado = _aprobar_lote(actor, ids, solo_bandeja=True)
-    return {"aprobados": resultado["aprobadas"], "omitidos": [item["id"] for item in resultado["omitidas"]]}
-
-
-@transaction.atomic
-def aprobar_lote_rest(actor, ids):
-    return _aprobar_lote(actor, ids)

@@ -1,0 +1,481 @@
+[
+  {
+    "captura": "acceso-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      40,
+      281,
+      1188,
+      682
+    ]
+  },
+  {
+    "captura": "acceso-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      24,
+      167,
+      366,
+      680
+    ]
+  },
+  {
+    "captura": "administracion-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      12,
+      16,
+      1210,
+      837
+    ]
+  },
+  {
+    "captura": "administracion-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      33,
+      313,
+      313,
+      844
+    ]
+  },
+  {
+    "captura": "alta-perfil-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      430,
+      0,
+      916,
+      455
+    ]
+  },
+  {
+    "captura": "alta-perfil-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      0,
+      0,
+      390,
+      475
+    ]
+  },
+  {
+    "captura": "comunicados-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      20,
+      14,
+      1290,
+      837
+    ]
+  },
+  {
+    "captura": "comunicados-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      14,
+      14,
+      376,
+      301
+    ]
+  },
+  {
+    "captura": "credencial-publica-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      0,
+      65,
+      1345,
+      960
+    ]
+  },
+  {
+    "captura": "credencial-publica-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      0,
+      65,
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "credenciales-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      12,
+      16,
+      1290,
+      837
+    ]
+  },
+  {
+    "captura": "credenciales-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      166,
+      366,
+      238,
+      380
+    ]
+  },
+  {
+    "captura": "detalle-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      20,
+      16,
+      1332,
+      838
+    ]
+  },
+  {
+    "captura": "detalle-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      386,
+      0,
+      390,
+      516
+    ]
+  },
+  {
+    "captura": "editar-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      12,
+      16,
+      1357,
+      960
+    ]
+  },
+  {
+    "captura": "editar-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      41,
+      0,
+      390,
+      635
+    ]
+  },
+  {
+    "captura": "empresa-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      20,
+      16,
+      801,
+      955
+    ]
+  },
+  {
+    "captura": "empresa-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      386,
+      0,
+      390,
+      254
+    ]
+  },
+  {
+    "captura": "feed-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      12,
+      16,
+      589,
+      838
+    ]
+  },
+  {
+    "captura": "feed-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      251,
+      137,
+      313,
+      151
+    ]
+  },
+  {
+    "captura": "guardadas-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      12,
+      16,
+      1290,
+      837
+    ]
+  },
+  {
+    "captura": "guardadas-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": null
+  },
+  {
+    "captura": "historial-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      20,
+      16,
+      1290,
+      837
+    ]
+  },
+  {
+    "captura": "historial-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": null
+  },
+  {
+    "captura": "notificaciones-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      20,
+      11,
+      1332,
+      837
+    ]
+  },
+  {
+    "captura": "notificaciones-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      14,
+      11,
+      376,
+      485
+    ]
+  },
+  {
+    "captura": "perfil-empresa-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      20,
+      16,
+      1357,
+      960
+    ]
+  },
+  {
+    "captura": "perfil-empresa-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      14,
+      644,
+      376,
+      844
+    ]
+  },
+  {
+    "captura": "portada-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      701,
+      54,
+      757,
+      90
+    ]
+  },
+  {
+    "captura": "portada-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": null
+  },
+  {
+    "captura": "preferencias-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      12,
+      16,
+      1357,
+      960
+    ]
+  },
+  {
+    "captura": "preferencias-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      66,
+      0,
+      390,
+      820
+    ]
+  },
+  {
+    "captura": "publicar-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      12,
+      16,
+      1357,
+      960
+    ]
+  },
+  {
+    "captura": "publicar-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      41,
+      0,
+      390,
+      844
+    ]
+  },
+  {
+    "captura": "registro-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      304,
+      400,
+      1357,
+      960
+    ]
+  },
+  {
+    "captura": "registro-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      16,
+      413,
+      374,
+      824
+    ]
+  },
+  {
+    "captura": "revision-escritorio.png",
+    "dimensiones": [
+      1360,
+      960
+    ],
+    "area_con_diferencias_px": [
+      12,
+      16,
+      1303,
+      837
+    ]
+  },
+  {
+    "captura": "revision-movil.png",
+    "dimensiones": [
+      390,
+      844
+    ],
+    "area_con_diferencias_px": [
+      97,
+      215,
+      172,
+      235
+    ]
+  }
+]

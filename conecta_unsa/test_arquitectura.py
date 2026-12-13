@@ -28,13 +28,12 @@ CONTRATOS_PUBLICOS = {
         "admin_autorizado", "estados_habilitados", "estados_habilitados_por_tipo",
         "parametros_convocatoria", "pesos_transparencia", "tipos_habilitados",
     },
-    "apps.core.aplicacion.demo": {"correo_admin_demo"},
     "apps.taxonomia.aplicacion.catalogo": {
         "carrera_activa_por_nombre", "carreras_activas", "carreras_catalogadas",
         "carreras_por_ids", "catalogo", "expandir",
     },
     "apps.usuarios.aplicacion.contratos": {
-        "Actor", "Destinatario", "actor_autenticado", "asignar_rol_reclutador", "bloquear_registro_cuenta", "contar_talentos",
+        "Actor", "Destinatario", "actor_rest", "asignar_rol_reclutador", "bloquear_registro_cuenta", "contar_talentos",
         "destinatario_con_talento", "destinatarios_con_talento", "perfil_matching",
         "registrar_cuenta_reclutador", "talentos_por_carrera_y_estado",
     },
@@ -43,13 +42,13 @@ CONTRATOS_PUBLICOS = {
         "fichas_empresa", "opciones_empresa", "reclutador_de_empresa",
     },
     "apps.convocatorias.aplicacion.consultas": {
-        "FichaConvocatoria", "NoEncontrada", "alternar_guardado", "candidata_por_id",
+        "FichaConvocatoria", "NoEncontrada", "candidata_por_id",
         "candidatas_vigentes", "carreras_de_ficha", "datos_panel_empresa", "datos_portada", "detalle",
         "guardadas", "historial", "ids_guardados", "medio_postulacion", "registrar_vista",
     },
-    "apps.convocatorias.aplicacion.editor": {"contexto_editor", "corregir_y_reenviar", "enviar"},
+    "apps.convocatorias.aplicacion.editor": {"ficha_editor", "publicar_rest", "corregir_rest", "evaluar_borrador"},
     "apps.convocatorias.aplicacion.moderacion": {
-        "TransicionInvalida", "aprobar_lote", "bandeja", "decidir_revision", "revision",
+        "TransicionInvalida", "aprobar_lote_rest", "bandeja", "decidir_revision", "revision",
     },
     "apps.matching.aplicacion.recomendaciones": {"alcance", "alcances", "evaluar", "evaluar_varias", "feed"},
     "apps.notificaciones.aplicacion.avisos": {"buzon", "crear_aviso_observacion", "marcar_leidas"},
@@ -58,33 +57,16 @@ CONTRATOS_PUBLICOS = {
 
 # Los adaptadores de Django quedan fuera del grafo de dependencias de negocio.
 PRESENTACION = {
-    "apps/core/views.py": {
-        "apps.convocatorias.aplicacion.consultas", "apps.convocatorias.aplicacion.moderacion",
-        "apps.usuarios.aplicacion.contratos", "apps.usuarios.decorators",
-    },
-    "apps/convocatorias/views.py": {"apps.usuarios.aplicacion.contratos"},
-    "apps/empresas/views.py": {"apps.usuarios.decorators"},
     "apps/notificaciones/admin.py": {"apps.convocatorias.aplicacion.consultas"},
 }
 ENTRADAS_COMPOSICION = {
-    "apps/convocatorias/urls.py",
     "apps/core/management/commands/seed_demo.py",
-    "apps/core/views.py",
-    "apps/empresas/urls.py",
     "apps/notificaciones/management/commands/seed_notificaciones.py",
-    "apps/usuarios/urls.py",
 }
 SEMILLAS_COMPUESTAS = {
     "conecta_unsa/composicion/semillas_demo.py",
     "conecta_unsa/composicion/semillas_notificaciones.py",
 }
-ADAPTADORES_DJANGO = {
-    "apps.convocatorias.presentacion.editor": {"campos_limpios", "formulario_editor"},
-    "apps.usuarios.decorators": {"admin_required", "egresado_required", "empresa_required"},
-    "apps.usuarios.presentacion.panel": {"perfil_panel"},
-}
-
-
 def es_entrada(modulo, entrada):
     return modulo == entrada or modulo.startswith(f"{entrada}.")
 
@@ -134,7 +116,7 @@ def test_fronteras_y_ciclos_del_context_map():
                 continue
             proveedor = partes[1]
             if modulo in PRESENTACION.get(ruta.as_posix(), ()):
-                if contrato(modulo, nombres) or contrato(modulo, nombres, ADAPTADORES_DJANGO):
+                if contrato(modulo, nombres):
                     continue
                 infracciones.append(f"{ruta}:{linea} usa operaciones internas de {modulo}: {nombres}")
                 continue
@@ -158,7 +140,7 @@ def test_composicion_web_usa_fronteras_publicas():
         for modulo, nombres, linea in imports(archivo):
             if not modulo.startswith("apps."):
                 continue
-            if not contrato(modulo, nombres) and not contrato(modulo, nombres, ADAPTADORES_DJANGO):
+            if not contrato(modulo, nombres):
                 infracciones.append(f"{ruta}:{linea} usa {modulo} {nombres} fuera de la entrada pública")
     assert not infracciones, "\n" + "\n".join(infracciones)
 

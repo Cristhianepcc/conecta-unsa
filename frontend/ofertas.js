@@ -1,93 +1,80 @@
-import { api, cuentaActual } from "./api.js";
-import { accion, encabezado, TIPOS } from "./paginas.js";
-import { aviso, bloque, el, enlace, fecha, segura, tarjetaConvocatoria, textoEstado } from "./ui.js";
+import { api } from "./api.js";
+import { destinoSeguro, texto } from "./marcado.js";
+import { catalogo } from "./paginas.js";
+import { convocatoriaVista } from "./ui.js";
+import {
+  v_convocatorias_detalle_dashboard_content, v_usuarios_dashboard_dashboard_content,
+  v_usuarios_guardadas_dashboard_content, v_usuarios_historial_dashboard_content,
+} from "./talento-vista.js";
 
-export function feed() {
-  const eje = bloque("section", "seccion", encabezado("Oportunidades para ti",
-    "Explora convocatorias vigentes y ajusta el orden de tus recomendaciones."));
-  const orden = el("select", { id: "orden" }, [
-    el("option", { value: "afinidad" }, "Afinidad"),
-    el("option", { value: "reciente" }, "Más recientes"),
-    el("option", { value: "transparencia" }, "Transparencia"),
-  ]);
-  const tipo = el("select", { id: "tipo-feed" }, el("option", { value: "" }, "Todos los tipos"),
-    TIPOS.map(([valor, etiqueta]) => el("option", { value: valor }, etiqueta)));
-  const info = el("div", { role: "status" });
-  const listado = bloque("div", "mosaico");
-  const conteo = el("p", {}, "Cargando oportunidades…");
-  const formulario = el("form", { class: "filtros", onsubmit: (evento) => { evento.preventDefault(); void cargar(); } },
-    el("label", { for: "tipo-feed" }, "Tipo"), tipo, el("label", { for: "orden" }, "Orden"), orden,
-    el("button", { type: "submit", class: "boton secundario" }, "Aplicar filtros"));
-  let peticion = 0;
-  async function cargar() {
-    const solicitud = ++peticion;
-    const query = new URLSearchParams({ orden: orden.value });
-    if (tipo.value) query.set("tipo", tipo.value);
-    info.replaceChildren(aviso("Cargando…"));
-    try {
-      const resultados = await api("matching/feed/?" + query);
-      if (solicitud !== peticion) return;
-      info.replaceChildren();
-      conteo.textContent = resultados.total + " de " + resultados.resumen_n + " recomendadas · " + resultados.n_guardadas + " guardadas";
-      listado.replaceChildren(...(resultados.items.length ? resultados.items.map((item) => bloque("div", "lista",
-        tarjetaConvocatoria(item.convocatoria, [accion(item.guardada ? "Quitar guardado" : "Guardar", async () => {
-          await api("convocatorias/" + item.convocatoria.id + "/guardado/", { metodo: "PUT", cuerpo: { guardada: !item.guardada } });
-          await cargar();
-        }, info)]),
-        el("p", { class: "metrica-inline" }, "Compatibilidad " + item.match + "%"),
-        el("p", { class: "atenuado" }, item.chips.join(" · "))))
-        : [aviso("No hay recomendaciones para el filtro elegido.")]));
-    } catch (error) {
-      if (solicitud === peticion) {
-        info.replaceChildren(aviso(error.message, true));
-        conteo.textContent = "";
-      }
-    }
-  }
-  eje.append(formulario, conteo, info, listado);
-  void cargar();
-  return eje;
+function oportunidades(items) {
+  return items.map((item) => ({ ...item, conv: convocatoriaVista(item.convocatoria) }));
 }
 
-export async function detalle({ id, refrescar }) {
-  const conv = await api("convocatorias/" + id + "/");
-  const estado = accionesDeCuenta(conv);
-  const salida = el("div", {});
-  const operaciones = bloque("div", "acciones");
-  if (estado.guardar) operaciones.append(accion(conv.guardada ? "Quitar guardado" : "Guardar", async () => {
-    await api("convocatorias/" + id + "/guardado/", { metodo: "PUT", cuerpo: { guardada: !conv.guardada } });
+function guardarDe(guardadas, refrescar) {
+  return async ({ id }) => {
+    await api("convocatorias/" + id + "/guardado/", { metodo: "PUT", cuerpo: { guardada: !guardadas.has(id) } });
     await refrescar();
-  }, salida, { test: "guardar-detalle" }));
-  if (conv.estado === "publicada") operaciones.append(accion("Preparar postulación", async () => {
-    const r = await api("convocatorias/" + id + "/postulacion/", { metodo: "POST", cuerpo: {} });
-    const destino = segura(r.destino, ["https:", "http:", "mailto:"]);
-    if (!destino) throw new Error("El destino de postulación no es válido.");
-    salida.replaceChildren(el("a", { href: destino, class: "boton", rel: "noopener noreferrer", target: "_blank" },
-      "Abrir el medio de postulación"));
-  }, salida, { secundario: false }));
-  return bloque("section", "seccion",
-    encabezado(conv.titulo, conv.empresa.nombre + " · " + textoEstado(conv.estado)),
-    bloque("article", "tarjeta", el("p", {}, [textoEstado(conv.tipo), textoEstado(conv.modalidad), conv.ubicacion].join(" · ")),
-      el("p", {}, "Fecha límite: " + fecha(conv.fecha_limite)),
-      el("p", { class: "listado-detalle" }, conv.descripcion),
-      conv.beneficios ? el("p", {}, "Beneficios: " + conv.beneficios) : null,
-      conv.banda_salarial_min ? el("p", {}, "Banda salarial: S/ " + conv.banda_salarial_min +
-        (conv.banda_salarial_max ? " a S/ " + conv.banda_salarial_max : "")) : null,
-      el("p", { class: "metrica-inline" }, "Transparencia " + conv.transparencia_pct + "%"),
-      el("p", {}, "Compatibilidad " + conv.match + "%"),
-      conv.motivos.length ? el("ul", {}, conv.motivos.map((m) => el("li", {}, m))) : null),
-    operaciones, salida);
+  };
 }
 
-function accionesDeCuenta(conv) {
-  return { guardar: cuentaActual()?.rol === "egresado" && conv.estado === "publicada" };
+export async function feed({ query, refrescar }) {
+  const orden = query.get("orden") || "afinidad";
+  const tipo = query.get("tipo") || "";
+  const filtro = new URLSearchParams({ orden });
+  if (tipo) filtro.set("tipo", tipo);
+  const [datos, talento, carreras] = await Promise.all([
+    api("matching/feed/?" + filtro), api("usuarios/me/perfil/"), catalogo(),
+  ]);
+  const guardadas_ids = datos.items.filter((i) => i.guardada).map((i) => i.convocatoria.id);
+  return {
+    titulo: "Panel del egresado", seccion: "dashboard", pintar: v_usuarios_dashboard_dashboard_content,
+    datos: {
+      ...datos, orden, tipo, total: datos.resumen_n, items: oportunidades(datos.items), guardadas_ids,
+      talento: { ...talento, cred_activa: talento.credencial_publica.activa },
+      completitud: talento.completitud, carrera: { nombre: carreras.find(([id]) => id === talento.carrera_id)?.[1] },
+    },
+    acciones: {
+      "guardar-convocatoria-usuario": guardarDe(new Set(guardadas_ids), refrescar),
+      "filtro-feed"({ datos }) {
+        location.hash = "/feed?" + new URLSearchParams(datos);
+      },
+    },
+  };
 }
 
-export async function listaConvocatorias({ ruta }) {
+export async function listaConvocatorias({ ruta, refrescar }) {
   const guardadas = ruta === "guardadas";
   const lista = await api("convocatorias/" + ruta + "/");
-  return bloque("section", "seccion", encabezado(guardadas ? "Convocatorias guardadas" : "Historial de visitas"),
-    lista.length ? bloque("div", "mosaico", lista.map((conv) => tarjetaConvocatoria(conv)))
-      : aviso(guardadas ? "Todavía no has guardado convocatorias." : "Todavía no has consultado convocatorias."),
-    enlace("Explorar oportunidades", "#/feed"));
+  const ids = lista.filter((c) => c.guardada).map((c) => c.id);
+  const items = oportunidades(lista.map((c) => ({ ...c, convocatoria: c })));
+  return {
+    titulo: guardadas ? "Convocatorias guardadas" : "Historial de vistas", seccion: ruta,
+    pintar: guardadas ? v_usuarios_guardadas_dashboard_content : v_usuarios_historial_dashboard_content,
+    datos: { items, guardadas_ids: ids },
+    acciones: { "guardar-convocatoria-usuario": guardarDe(new Set(ids), refrescar) },
+  };
+}
+
+export async function detalle({ id, cuenta, refrescar }) {
+  const [ficha, carreras] = await Promise.all([api("convocatorias/" + id + "/"), catalogo()]);
+  return {
+    titulo: "Convocatoria", seccion: "dashboard", pintar: v_convocatorias_detalle_dashboard_content,
+    datos: {
+      conv: convocatoriaVista(ficha), match: ficha.match, chips: ficha.chips, guardada: ficha.guardada,
+      carreras_objetivo: carreras.filter(([id]) => ficha.carreras_objetivo.includes(id)).map(([, nombre]) => nombre),
+      puede_guardar: cuenta.rol === "egresado" && (ficha.estado === "publicada" || ficha.guardada),
+      puede_postular: ficha.activa && ficha.medio_disponible,
+    },
+    acciones: {
+      "guardar-convocatoria-usuario": guardarDe(new Set(ficha.guardada ? [ficha.id] : []), refrescar),
+      async postular({ salida }) {
+        const r = await api("convocatorias/" + id + "/postulacion/", { metodo: "POST", cuerpo: {} });
+        const destino = destinoSeguro(r.destino, ["https:", "http:", "mailto:"]);
+        if (!destino) throw new Error("El medio de postulación no está disponible.");
+        salida.innerHTML = '<a href="' + texto(destino) + '" target="_blank" rel="noopener noreferrer" ' +
+          'class="block rounded-xl bg-granate-700 px-5 py-3 text-center font-semibold text-white">Abrir el medio de postulación</a>';
+      },
+    },
+  };
 }

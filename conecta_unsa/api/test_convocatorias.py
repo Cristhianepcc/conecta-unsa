@@ -9,6 +9,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.convocatorias.models import Convocatoria, ESTADO_CADUCADA, ESTADO_PUBLICADA, InteraccionConvocatoria
 from apps.empresas.models import ESTADO_ACTIVA, Empresa, Reclutador
+from apps.notificaciones.models import Notificacion
 
 
 class ConvocatoriasRESTTests(TestCase):
@@ -90,3 +91,67 @@ class ConvocatoriasRESTTests(TestCase):
             reverse("api_v1:convocatoria", args=[convocatoria.pk]), {"titulo": "Cambio"}, format="json",
         )
         self.assertEqual(ajena.status_code, 404)
+
+    def test_edicion_lee_datos_privados_solo_para_su_empresa_sin_registrar_vista(self):
+        convocatoria = self.publicada()
+        url = reverse("api_v1:convocatoria-edicion", args=[convocatoria.pk])
+        respuesta = self.cliente(self.cuenta).get(url)
+        self.assertEqual(respuesta.status_code, 200)
+        ficha = respuesta.json()["data"]
+        self.assertEqual(ficha["email_contacto"], convocatoria.email_contacto)
+        self.assertEqual(ficha["medio_postulacion"], convocatoria.medio_postulacion)
+        self.assertEqual(ficha["banda_salarial_min"], "1900.00")
+        self.assertEqual(self.cliente(self.talento).get(url).status_code, 403)
+        Convocatoria.objects.filter(pk=convocatoria.pk).update(empresa_id=self.otra.pk)
+        self.assertEqual(self.cliente(self.cuenta).get(url).status_code, 404)
+        self.assertFalse(InteraccionConvocatoria.objects.exists())
+
+    def test_borrador_evaluado_con_reglas_del_servidor_sin_escrituras(self):
+        convocatoria = self.publicada()
+        url = reverse("api_v1:transparencia-borrador")
+        cliente = self.cliente(self.cuenta)
+        antes = cliente.post(url, {}, format="json").json()["data"]
+        self.assertIn("banda_salarial", antes["faltantes"])
+        respuesta = cliente.post(url, {
+            "convocatoria_id": convocatoria.pk, "beneficios": "Capacitación", "vacantes": 4,
+        }, format="json")
+        self.assertEqual(respuesta.status_code, 200)
+        despues = respuesta.json()["data"]
+        self.assertGreater(despues["transparencia_pct"], antes["transparencia_pct"])
+        self.assertNotIn("banda_salarial", despues["faltantes"])
+        criterios = {item["criterio"]: item["presente"] for item in despues["desglose_transparencia"]}
+        self.assertTrue(criterios["beneficios"])
+        self.assertFalse(criterios["banda_salarial"])
+        convocatoria.refresh_from_db()
+        self.assertEqual(convocatoria.estado, ESTADO_PUBLICADA)
+        self.assertEqual(convocatoria.beneficios, "")
+        self.assertEqual(Convocatoria.objects.count(), 1)
+        self.assertFalse(Notificacion.objects.exists())
+        self.assertFalse(InteraccionConvocatoria.objects.exists())
+        self.assertEqual(cliente.post(url, {"estado": "publicada"}, format="json").status_code, 400)
+        self.assertEqual(self.cliente(self.talento).post(url, {}, format="json").status_code, 403)
+        Convocatoria.objects.filter(pk=convocatoria.pk).update(estado=ESTADO_CADUCADA)
+        self.assertEqual(cliente.post(url, {"convocatoria_id": convocatoria.pk}, format="json").status_code, 409)
+        Convocatoria.objects.filter(pk=convocatoria.pk).update(empresa_id=self.otra.pk)
+        self.assertEqual(cliente.post(url, {"convocatoria_id": convocatoria.pk}, format="json").status_code, 404)
+
+    def test_afinidad_de_referencias_caducadas_sin_modificar_interacciones(self):
+        convocatoria = self.publicada()
+        Convocatoria.objects.filter(pk=convocatoria.pk).update(estado=ESTADO_CADUCADA)
+        for tipo in ("guardada", "vista"):
+            InteraccionConvocatoria.objects.create(usuario=self.talento, convocatoria=convocatoria, tipo=tipo)
+        antes = list(InteraccionConvocatoria.objects.values())
+        cliente = self.cliente(self.talento)
+        self.assertFalse(cliente.get(reverse("api_v1:matching-feed")).json()["data"]["items"])
+        for lista in ("guardadas", "historial"):
+            ficha, = cliente.get(reverse("api_v1:" + lista)).json()["data"]
+            self.assertEqual(ficha["id"], convocatoria.pk)
+            self.assertIsInstance(ficha["match"], int)
+            self.assertIsInstance(ficha["chips"], list)
+            self.assertTrue(ficha["guardada"])
+            self.assertNotIn("banda_salarial_min", ficha)
+        self.assertEqual(list(InteraccionConvocatoria.objects.values()), antes)
+        detalle = reverse("api_v1:convocatoria", args=[convocatoria.pk])
+        self.assertEqual(cliente.get(detalle).status_code, 200)
+        tercero = get_user_model().objects.create_user("sin_referencia")
+        self.assertEqual(self.cliente(tercero).get(detalle).status_code, 404)

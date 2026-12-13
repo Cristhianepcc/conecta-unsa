@@ -1,7 +1,7 @@
 # Práctica 08 · Issue #35 · Responsable asignado: JPostigo48
-@pendiente @core
+@implementado @core
 Feature: Moderación de convocatorias
-  Módulo Core y administración. Contrato REST v1 pendiente de implementación.
+  Módulo Core y administración. Contrato REST v1 implementado.
 
   Scenario: [COR-02] Listar pendientes de revisión
     Given un administrador vigente en la allowlist y una convocatoria pendiente con un título conocido
@@ -20,6 +20,7 @@ Feature: Moderación de convocatorias
     When se envía GET /api/v1/admin/convocatorias/{{conv_pendiente_id}}/
     Then la respuesta tiene estado HTTP 200
     And se devuelve la convocatoria seleccionada con alertas, duplicados y faltantes
+    And el administrador recibe el RUC y la razón social legal
 
   Scenario: [COR-04] Observar con un comentario
     Given un administrador y una convocatoria pendiente con reclutador vinculado

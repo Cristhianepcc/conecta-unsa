@@ -7,7 +7,7 @@
   "item": [
     {
       "name": "Catálogo académico",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[TAX-01] Listar la taxonomía vigente",
@@ -93,7 +93,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/taxonomia/catalogo.feature · [TAX-01] Listar la taxonomía vigente\n\nGIVEN: una sesión API válida y un catálogo con una carrera activa y otra inactiva que pertenece a un grupo afín.\n\nWHEN: GET /api/v1/taxonomia/.\n\nTHEN: HTTP 200. se devuelve la jerarquía académica y se excluye la carrera inactiva de las carreras y grupos."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/taxonomia/catalogo.feature · [TAX-01] Listar la taxonomía vigente\n\nGIVEN: una sesión API válida y un catálogo con una carrera activa y otra inactiva que pertenece a un grupo afín.\n\nWHEN: GET /api/v1/taxonomia/.\n\nTHEN: HTTP 200. se devuelve la jerarquía académica y se excluye la carrera inactiva de las carreras y grupos."
           }
         },
         {
@@ -165,7 +165,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/taxonomia/catalogo.feature · [TAX-01] Requerir autenticación para consultar el catálogo\n\nGIVEN: un cliente sin JWT.\n\nWHEN: GET /api/v1/taxonomia/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/taxonomia/catalogo.feature · [TAX-01] Requerir autenticación para consultar el catálogo\n\nGIVEN: un cliente sin JWT.\n\nWHEN: GET /api/v1/taxonomia/.\n\nTHEN: HTTP 401. el error indica que falta autenticación."
           }
         }
       ]

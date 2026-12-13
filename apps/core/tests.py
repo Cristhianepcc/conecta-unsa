@@ -22,7 +22,7 @@ from apps.core.models import (
 class FundacionTests(TestCase):
     def test_ca1__home_responde_200(self):
         """CA-1: el proyecto arranca y responde 200 en `/`."""
-        resp = self.client.get(reverse("core:home"))
+        resp = self.client.get(reverse("frontend"))
         self.assertEqual(resp.status_code, 200)
 
     def test_ca2__lee_database_url(self):
@@ -161,15 +161,6 @@ class LandingTests(TestCase):
         c.reemplazar_carreras_objetivo(carrera.pk for carrera in [self.sistemas])
         self.assertEqual(contexto_portada()["metricas"]["convocatorias_activas"], antes + 1)
 
-    def test_ca2__dos_puertas_en_landing(self):
-        """CA-2: la landing ofrece entrada para egresado y para empresa."""
-        resp = self.client.get(reverse("core:home"))
-        # Dos puertas de acceso en la landing (egresado y empresa).
-        self.assertContains(resp, "Egresado")
-        self.assertContains(resp, "Empresa")
-        self.assertContains(resp, reverse("usuarios:login"))
-        self.assertContains(resp, reverse("empresas:registro"))
-
     def test_ca3__categorias_desde_taxonomia(self):
         """CA-3: las categorías provienen de la taxonomía real con conteos reales."""
         from conecta_unsa.composicion.portada import contexto_portada
@@ -186,23 +177,5 @@ class LandingTests(TestCase):
         # La categoría "Ingenierías" agrupa la carrera sembrada (Ing. de Sistemas).
         ingenierias = next(t for t in tiles if t["label"] == "Ingenierías")
         self.assertGreaterEqual(ingenierias["conteo"], 1)
-        resp = self.client.get(reverse("core:home"))
-        self.assertContains(resp, "Ingenierías")
-
-    def test_ca4__transparencia_explicada(self):
-        """CA-4: la landing comunica la transparencia/verificación y el índice real."""
-        resp = self.client.get(reverse("core:home"))
-        self.assertContains(resp, "Convocatorias verificadas")
-        self.assertContains(resp, "información transparente")
-        self.assertContains(resp, "80%")  # índice de transparencia calculado del seed
-
-    def test_ca5__footer_institucional(self):
-        """CA-5: footer con privacidad, términos y contacto."""
-        resp = self.client.get(reverse("core:home"))
-        self.assertContains(resp, reverse("core:privacidad"))
-        self.assertContains(resp, reverse("core:terminos"))
-        self.assertContains(resp, "empleabilidad@unsa.edu.pe")
-
-    def test__paginas_apoyo_responden(self):
-        for nombre in ("como_funciona", "privacidad", "terminos"):
-            self.assertEqual(self.client.get(reverse(f"core:{nombre}")).status_code, 200)
+        respuesta = self.client.get(reverse("api_v1:inicio"))
+        self.assertIn("Ingenierías", [fila["label"] for fila in respuesta.json()["data"]["categorias"]])

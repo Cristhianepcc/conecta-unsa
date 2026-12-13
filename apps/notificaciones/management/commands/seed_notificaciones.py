@@ -13,7 +13,6 @@ from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
-from django.urls import reverse
 from django.utils import timezone
 
 from conecta_unsa.composicion.semillas_notificaciones import candidatas_demo, pendientes_demo
@@ -30,7 +29,7 @@ User = get_user_model()
 
 
 def _url_conv(conv):
-    return reverse("convocatorias:detalle", args=[conv.id]) if conv else ""
+    return f"/#/convocatorias/{conv.id}" if conv else ""
 
 
 class Command(BaseCommand):
@@ -82,14 +81,14 @@ class Command(BaseCommand):
             (
                 TIPO_RESUMEN,
                 "Tu resumen semanal de oportunidades ya está disponible.",
-                reverse("notificaciones:lista"),
+                "/#/notificaciones",
                 True,
                 timedelta(days=2),
             ),
             (
                 TIPO_GENERAL,
                 "Completa tu credencial pública para que las empresas te encuentren.",
-                reverse("usuarios:dashboard"),
+                "/#/feed",
                 True,
                 timedelta(days=4),
             ),
@@ -104,14 +103,14 @@ class Command(BaseCommand):
             (
                 TIPO_OBSERVADA,
                 "Tu convocatoria fue observada: ajusta la subvención y vuelve a enviarla.",
-                reverse("empresas:dashboard"),
+                "/#/empresa",
                 False,
                 timedelta(hours=8),
             ),
             (
                 TIPO_GENERAL,
                 "Bienvenido a CONECTA UNSA. Ya puedes publicar tu primera convocatoria.",
-                reverse("empresas:dashboard"),
+                "/#/empresa",
                 True,
                 timedelta(days=3),
             ),
@@ -128,7 +127,7 @@ class Command(BaseCommand):
                 TIPO_GENERAL,
                 f"Tienes {pendientes} convocatoria(s) pendientes de revisión."
                 if pendientes else "No hay convocatorias pendientes de revisión.",
-                reverse("core:panel_admin") if _url_existe("core:panel_admin") else "",
+                "/#/moderacion",
                 False,
                 timedelta(hours=2),
             ),
@@ -147,11 +146,3 @@ class Command(BaseCommand):
                 Notificacion.objects.filter(pk=obj.pk).update(creado_en=ahora - hace)
                 n += 1
         return n
-
-
-def _url_existe(nombre):
-    try:
-        reverse(nombre)
-        return True
-    except Exception:  # noqa: BLE001
-        return False

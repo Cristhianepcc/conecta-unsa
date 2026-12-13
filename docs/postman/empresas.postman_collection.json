@@ -7,7 +7,7 @@
   "item": [
     {
       "name": "Registro de empresa",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[EMP-01] Registrar una empresa y su reclutador",
@@ -94,7 +94,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/registro.feature · [EMP-01] Registrar una empresa y su reclutador\n\nGIVEN: un RUC sintético de once dígitos y un nombre de usuario de prueba disponibles.\n\nWHEN: POST /api/v1/empresas/.\n\nTHEN: HTTP 201. se devuelve la empresa pendiente, con publicación inhabilitada y sin los datos privados del reclutador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"empresa\": {\n    \"ruc\": \"{{ruc_nuevo}}\",\n    \"razon_social\": \"Empresa Sintética BDD\"\n  },\n  \"reclutador\": {\n    \"username\": \"{{reclutador_nuevo}}\",\n    \"password1\": \"{{password_registro}}\",\n    \"password2\": \"{{password_registro}}\",\n    \"nombres\": \"Nombre de prueba\",\n    \"ap_paterno\": \"Apellido de prueba\"\n  }\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/empresas/registro.feature · [EMP-01] Registrar una empresa y su reclutador\n\nGIVEN: un RUC sintético de once dígitos y un nombre de usuario de prueba disponibles.\n\nWHEN: POST /api/v1/empresas/.\n\nTHEN: HTTP 201. se devuelve la empresa pendiente, con publicación inhabilitada y sin los datos privados del reclutador.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"empresa\": {\n    \"ruc\": \"{{ruc_nuevo}}\",\n    \"razon_social\": \"Empresa Sintética BDD\"\n  },\n  \"reclutador\": {\n    \"username\": \"{{reclutador_nuevo}}\",\n    \"password1\": \"{{password_registro}}\",\n    \"password2\": \"{{password_registro}}\",\n    \"nombres\": \"Nombre de prueba\",\n    \"ap_paterno\": \"Apellido de prueba\"\n  }\n}\n```"
           }
         },
         {
@@ -181,14 +181,14 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/registro.feature · [EMP-01] Rechazar un RUC con formato inválido\n\nGIVEN: datos de registro de prueba con un RUC de tres dígitos.\n\nWHEN: POST /api/v1/empresas/.\n\nTHEN: HTTP 400. la validación identifica empresa.ruc.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"empresa\": {\n    \"ruc\": \"042\",\n    \"razon_social\": \"Empresa Sintética BDD\"\n  },\n  \"reclutador\": {\n    \"username\": \"{{reclutador_nuevo}}\",\n    \"password1\": \"{{password_registro}}\",\n    \"password2\": \"{{password_registro}}\",\n    \"nombres\": \"Nombre de prueba\",\n    \"ap_paterno\": \"Apellido de prueba\"\n  }\n}\n```"
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/empresas/registro.feature · [EMP-01] Rechazar un RUC con formato inválido\n\nGIVEN: datos de registro de prueba con un RUC de tres dígitos.\n\nWHEN: POST /api/v1/empresas/.\n\nTHEN: HTTP 400. la validación identifica empresa.ruc.\n\nPlantilla del cuerpo JSON (GIVEN; las variables de entorno se resuelven en el script previo):\n\n```\n{\n  \"empresa\": {\n    \"ruc\": \"042\",\n    \"razon_social\": \"Empresa Sintética BDD\"\n  },\n  \"reclutador\": {\n    \"username\": \"{{reclutador_nuevo}}\",\n    \"password1\": \"{{password_registro}}\",\n    \"password2\": \"{{password_registro}}\",\n    \"nombres\": \"Nombre de prueba\",\n    \"ap_paterno\": \"Apellido de prueba\"\n  }\n}\n```"
           }
         }
       ]
     },
     {
       "name": "Perfil y panel de la empresa",
-      "description": "API v1 diseñada y pendiente de implementación. Consulta las precondiciones de cada escenario.",
+      "description": "API v1 implementada. Consulta las precondiciones de cada escenario.",
       "item": [
         {
           "name": "[EMP-02] Consultar la empresa vinculada",
@@ -271,7 +271,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-02] Consultar la empresa vinculada\n\nGIVEN: un reclutador autenticado con una empresa activa vinculada.\n\nWHEN: GET /api/v1/empresas/me/.\n\nTHEN: HTTP 200. se devuelve el ID de su empresa, su estado activo y su verificación."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-02] Consultar la empresa vinculada\n\nGIVEN: un reclutador autenticado con una empresa activa vinculada.\n\nWHEN: GET /api/v1/empresas/me/.\n\nTHEN: HTTP 200. se devuelve el ID de su empresa, su estado activo y su verificación."
           }
         },
         {
@@ -351,7 +351,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-02] Denegar el perfil de empresa a un egresado\n\nGIVEN: un egresado autenticado.\n\nWHEN: GET /api/v1/empresas/me/.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-02] Denegar el perfil de empresa a un egresado\n\nGIVEN: un egresado autenticado.\n\nWHEN: GET /api/v1/empresas/me/.\n\nTHEN: HTTP 403. el error indica que el rol carece de permiso."
           }
         },
         {
@@ -447,7 +447,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-03] Actualizar la descripción de la empresa\n\nGIVEN: un reclutador autenticado con una empresa vinculada.\n\nWHEN: PATCH /api/v1/empresas/me/.\n\nTHEN: HTTP 200. se devuelve la nueva descripción y el ID de su empresa."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-03] Actualizar la descripción de la empresa\n\nGIVEN: un reclutador autenticado con una empresa vinculada.\n\nWHEN: PATCH /api/v1/empresas/me/.\n\nTHEN: HTTP 200. se devuelve la nueva descripción y el ID de su empresa."
           }
         },
         {
@@ -541,7 +541,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-03] Impedir cambios del RUC\n\nGIVEN: un reclutador autenticado que intenta editar el RUC de su empresa.\n\nWHEN: PATCH /api/v1/empresas/me/.\n\nTHEN: HTTP 400. la validación identifica el campo de solo lectura ruc."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-03] Impedir cambios del RUC\n\nGIVEN: un reclutador autenticado que intenta editar el RUC de su empresa.\n\nWHEN: PATCH /api/v1/empresas/me/.\n\nTHEN: HTTP 400. la validación identifica el campo de solo lectura ruc."
           }
         },
         {
@@ -590,6 +590,10 @@
                   "    pm.expect(data.metricas.activas).to.be.a(\"number\");",
                   "    pm.expect(data.convocatorias).not.to.be.empty;",
                   "    pm.expect(data.convocatorias.every(item => item.empresa.id === Number(pm.variables.get(\"empresa_propia_id\")))).to.equal(true);",
+                  "    for (const c of pm.response.json().data.convocatorias) {",
+                  "        pm.expect(c.comentario_revision).to.be.a(\"string\");",
+                  "        pm.expect(c.desglose_transparencia).to.have.lengthOf(8);",
+                  "    }",
                   "});"
                 ]
               }
@@ -627,7 +631,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-04] Consultar el panel de una empresa activa\n\nGIVEN: un reclutador de una empresa activa con al menos una convocatoria en su panel.\n\nWHEN: GET /api/v1/empresas/me/dashboard/.\n\nTHEN: HTTP 200. el panel contiene métricas y solo convocatorias propias."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-04] Consultar el panel de una empresa activa\n\nGIVEN: un reclutador de una empresa activa con al menos una convocatoria en su panel.\n\nWHEN: GET /api/v1/empresas/me/dashboard/.\n\nTHEN: HTTP 200. el panel contiene métricas y solo convocatorias propias."
           }
         },
         {
@@ -710,7 +714,7 @@
                 ""
               ]
             },
-            "description": "Contrato v1 pendiente de implementación.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-04] Limitar el panel de una empresa pendiente\n\nGIVEN: un reclutador autenticado cuya empresa está pendiente de verificación.\n\nWHEN: GET /api/v1/empresas/me/dashboard/.\n\nTHEN: HTTP 200. el panel muestra el estado pendiente y omite métricas y convocatorias operativas."
+            "description": "Contrato v1 implementado.\n\nGherkin: docs/bdd/empresas/mi-empresa.feature · [EMP-04] Limitar el panel de una empresa pendiente\n\nGIVEN: un reclutador autenticado cuya empresa está pendiente de verificación.\n\nWHEN: GET /api/v1/empresas/me/dashboard/.\n\nTHEN: HTTP 200. el panel muestra el estado pendiente y omite métricas y convocatorias operativas."
           }
         }
       ]

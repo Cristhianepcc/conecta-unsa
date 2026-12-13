@@ -2,12 +2,23 @@
 
 from django.db import transaction
 from rest_framework.exceptions import APIException
-from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework_simplejwt.exceptions import AuthenticationFailed, TokenError
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.settings import api_settings
 from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken, UntypedToken
 from rest_framework_simplejwt.utils import get_md5_hash_password
+
+from apps.usuarios.aplicacion.demo import demo_habilitada, identidad_demo
+
+
+class AutenticacionJWT(JWTAuthentication):
+    def get_user(self, validated_token):
+        usuario = super().get_user(validated_token)
+        if identidad_demo(usuario) and not demo_habilitada():
+            raise AuthenticationFailed("La sesión de demostración ya no está disponible.")
+        return usuario
 
 
 class RefreshInvalido(ValueError):
@@ -37,6 +48,7 @@ def renovar(raw):
     usuario = emitido.user
     if (
         usuario is None or not usuario.is_active
+        or (identidad_demo(usuario) and not demo_habilitada())
         or token.get(api_settings.REVOKE_TOKEN_CLAIM) != get_md5_hash_password(usuario.password)
     ):
         raise RefreshInvalido
