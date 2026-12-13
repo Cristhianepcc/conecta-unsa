@@ -14,7 +14,6 @@ def revisar(actor, convocatoria_id, accion, comentario=""):
         destinatario = reclutador_de_empresa(observacion["empresa_id"])
         if destinatario is not None:
             crear_aviso_observacion(
-                destinatario, observacion["convocatoria_id"],
-                observacion["titulo"], observacion["comentario"],
+                destinatario, observacion["titulo"], observacion["comentario"],
             )
     return resultado

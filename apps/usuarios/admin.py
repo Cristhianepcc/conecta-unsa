@@ -32,7 +32,12 @@ class PerfilTalentoAdminForm(forms.ModelForm):
 
     class Meta:
         model = PerfilTalento
-        fields = "__all__"
+        fields = (
+            "usuario", "carrera_id", "carreras_extra", "estado_academico",
+            "identidad_verificada", "identidad_verificada_en", "dni",
+            "categorias_silenciadas", "tipos_preferidos", "frecuencia",
+            "cred_activa", "cred_slug",
+        )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

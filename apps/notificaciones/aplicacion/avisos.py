@@ -29,7 +29,7 @@ def notificar(usuario_id: int, mensaje: str, *, tipo=TIPO_GENERAL, url="") -> in
     ).pk
 
 
-def crear_aviso_observacion(usuario_id: int, convocatoria_id: int, titulo: str, comentario: str) -> int:
+def crear_aviso_observacion(usuario_id: int, titulo: str, comentario: str) -> int:
     return notificar(
         usuario_id, f"Tu convocatoria «{titulo}» fue observada: {comentario}", tipo=TIPO_OBSERVADA,
     )

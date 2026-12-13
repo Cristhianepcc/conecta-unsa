@@ -11,13 +11,17 @@ def empresas_referenciadas(ids, using):
     ids = tuple(ids)
     if not ids:
         return set()
-    marcadores = ", ".join("%s" for _ in ids)
+
+    referencias = set()
     with connections[using].cursor() as cursor:
-        cursor.execute(
-            f"SELECT DISTINCT empresa_id FROM convocatorias_convocatoria WHERE empresa_id IN ({marcadores})",
-            ids,
-        )
-        return {row[0] for row in cursor.fetchall()}
+        for identificador in ids:
+            cursor.execute(
+                "SELECT 1 FROM convocatorias_convocatoria WHERE empresa_id = %s",
+                (identificador,),
+            )
+            if cursor.fetchone():
+                referencias.add(identificador)
+    return referencias
 
 
 @receiver(pre_delete, sender=Empresa, dispatch_uid="proteger_empresa_referenciada")

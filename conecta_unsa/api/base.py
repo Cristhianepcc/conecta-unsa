@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from django.core.exceptions import ValidationError as ValidacionDjango
 from django.http import JsonResponse
 from django.utils.cache import add_never_cache_headers
+from django.views.decorators.http import require_http_methods
 from rest_framework import serializers
 from rest_framework.exceptions import APIException
 from rest_framework.permissions import BasePermission, IsAuthenticated
@@ -127,6 +128,7 @@ class VistaPublica(VistaAPI):
     permission_classes = ()
 
 
+@require_http_methods(["GET", "HEAD", "OPTIONS", "POST", "PUT", "PATCH", "DELETE"])
 def ruta_inexistente(request, **kwargs):
     codigo, mensaje = _ERRORES_HTTP[404]
     respuesta = JsonResponse({"error": {"codigo": codigo, "mensaje": mensaje}}, status=404)

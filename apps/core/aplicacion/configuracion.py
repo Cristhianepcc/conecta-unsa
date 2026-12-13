@@ -18,7 +18,7 @@ class ParametrosConvocatoria:
 
 
 @dataclass(frozen=True)
-class Peso:
+class PonderacionTransparencia:
     criterio: str
     etiqueta: str
     peso: int
@@ -65,9 +65,9 @@ def parametros_convocatoria() -> ParametrosConvocatoria:
     })
 
 
-def pesos_transparencia() -> tuple[Peso, ...]:
+def pesos_transparencia() -> tuple[PonderacionTransparencia, ...]:
     filas = tuple(PesoTransparencia.objects.values_list("criterio", "etiqueta", "peso"))
-    return tuple(Peso(*fila) for fila in filas or CRITERIOS_TRANSPARENCIA)
+    return tuple(PonderacionTransparencia(*fila) for fila in filas or CRITERIOS_TRANSPARENCIA)
 
 
 def admin_autorizado(correo: str) -> bool:

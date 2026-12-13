@@ -4,6 +4,7 @@ from django.core.management import call_command
 from django.db.models import ProtectedError
 from django.test import TestCase
 
+from apps.convocatorias.models import Convocatoria
 from apps.taxonomia.models import Area, Carrera, Facultad, GrupoAfin
 from apps.taxonomia.services import expandir
 
@@ -96,3 +97,15 @@ class TaxonomiaIntegridadTests(TestCase):
         Facultad.objects.create(nombre="Facultad Z", area=area)
         with self.assertRaises(ProtectedError):
             area.delete()
+
+    def test_ca5__borrar_carrera_objetivo_de_convocatoria_protege(self):
+        area = Area.objects.create(nombre="Área de convocatorias")
+        facultad = Facultad.objects.create(nombre="Facultad de convocatorias", area=area)
+        carrera = Carrera.objects.create(nombre="Carrera objetivo", facultad=facultad)
+        convocatoria = Convocatoria.objects.create(
+            empresa_id=1, titulo="Convocatoria de prueba", tipo="empleo",
+        )
+        convocatoria.reemplazar_carreras_objetivo([carrera.pk])
+
+        with self.assertRaises(ProtectedError):
+            carrera.delete()

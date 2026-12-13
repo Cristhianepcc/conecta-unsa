@@ -8,6 +8,7 @@ from drf_spectacular.utils import OpenApiRequest, OpenApiResponse
 from . import autenticacion, catalogos, convocatorias, core, matching, notificaciones, usuarios
 
 
+APPLICATION_JSON = "application/json"
 TEXTO = {"type": "string"}
 ENTERO = {"type": "integer"}
 ID = {"type": "integer", "minimum": 1}
@@ -15,6 +16,10 @@ BOOLEANO = {"type": "boolean"}
 FECHA = {"type": "string", "format": "date"}
 INSTANTE = {"type": "string", "format": "date-time"}
 MONTO = {"type": "string", "pattern": r"^-?[0-9]+(\.[0-9]{2})?$"}
+
+
+def _campos_texto(nombres):
+    return {nombre: TEXTO.copy() for nombre in nombres}
 
 
 def objeto(**propiedades):
@@ -52,7 +57,7 @@ RESUMEN = objeto(
     creada_en=INSTANTE, fecha_publicacion=nulo(INSTANTE), dias_para_cierre=nulo(ENTERO),
     cierra_pronto=BOOLEANO, salario_confidencial=BOOLEANO, **BANDAS,
 )
-AFINIDAD = dict(guardada=BOOLEANO, match=ENTERO, motivos=arreglo(TEXTO), chips=arreglo(TEXTO))
+AFINIDAD = {"guardada": BOOLEANO, "match": ENTERO, "motivos": arreglo(TEXTO), "chips": arreglo(TEXTO)}
 CRITERIO_TRANSPARENCIA = objeto(criterio=TEXTO, etiqueta=TEXTO, puntos=ENTERO, presente=BOOLEANO)
 
 CAMPOS_CONVOCATORIA = {
@@ -66,12 +71,10 @@ CAMPOS_CONVOCATORIA = {
 }
 GESTION = dict(**RESUMEN["properties"], **CAMPOS_CONVOCATORIA, creada_por=TEXTO,
                comentario_revision=TEXTO, medio_postulacion=TEXTO, email_contacto=TEXTO)
-EMPRESA_EDITABLE = {
-    campo: TEXTO for campo in (
+EMPRESA_EDITABLE = _campos_texto((
         "razon_social", "nombre_comercial", "tipo", "ciiu", "telefono", "direccion", "web", "linkedin",
         "video_url", "descripcion",
-    )
-}
+    ))
 EMPRESA_ALTA = {"type": "object", "properties": {"ruc": TEXTO, **EMPRESA_EDITABLE}, "required": ["ruc", "razon_social"]}
 EMPRESA_CAMBIOS = {
     "type": "object", "properties": {**EMPRESA_EDITABLE,
@@ -80,15 +83,18 @@ EMPRESA_CAMBIOS = {
 }
 RECLUTADOR_ALTA = {
     "type": "object",
-    "properties": {campo: TEXTO for campo in (
+    "properties": _campos_texto((
         "username", "password1", "password2", "nombres", "ap_paterno", "dni", "ap_materno", "cargo", "email", "telefono",
-    )},
+    )),
     "required": ["username", "password1", "password2", "nombres", "ap_paterno"],
 }
 
 
 def multipart(partes=()):
-    campos = dict.fromkeys(partes, {"type": "string", "description": "Objeto codificado como JSON."})
+    campos = {
+        campo: {"type": "string", "description": "Objeto codificado como JSON."}
+        for campo in partes
+    }
     campos.update(logo_img={"type": "string", "format": "binary"},
                   banner_img={"type": "string", "format": "binary"})
     return {"type": "object", "properties": campos}
@@ -193,12 +199,15 @@ OPERACIONES = {}
 
 def registrar(ruta, metodo, codigo, titulo, respuesta, *, rol="autenticado", exito=200,
               errores=(), entrada=None, query=None, ejemplo=None):
-    seguridad = (401, 403) if rol in ("egresado", "reclutador", "admin", "sesion") else (
-        (401,) if rol == "autenticado" else ()
-    )
+    if rol in ("egresado", "reclutador", "admin", "sesion"):
+        seguridad = (401, 403)
+    elif rol == "autenticado":
+        seguridad = (401,)
+    else:
+        seguridad = ()
     OPERACIONES[(f"/api/v1/{ruta}", metodo)] = Operacion(
         codigo, titulo, referencia(respuesta) if isinstance(respuesta, str) else respuesta,
-        rol, exito, tuple(sorted(set((*errores, *seguridad)))), entrada, query, ejemplo,
+        rol, exito, tuple(sorted({*errores, *seguridad})), entrada, query, ejemplo,
     )
 
 
@@ -232,14 +241,14 @@ registrar("usuarios/credenciales-publicas/{slug}/", "GET", "USR-08", "Leer una c
           "CredencialPublica", rol="publica", errores=(404,))
 registrar("empresas/", "POST", "EMP-01", "Registrar empresa y cuenta de reclutador", "Empresa",
           rol="publica", exito=201, errores=(400,), entrada={
-              "application/json": objeto(empresa=EMPRESA_ALTA, reclutador=RECLUTADOR_ALTA),
+              APPLICATION_JSON: objeto(empresa=EMPRESA_ALTA, reclutador=RECLUTADOR_ALTA),
               "multipart/form-data": OpenApiRequest({**multipart(("empresa", "reclutador")),
                                                      "required": ["empresa", "reclutador"]}),
           })
 registrar("empresas/me/", "GET", "EMP-02", "Leer la empresa vinculada", "Empresa", rol="reclutador", errores=(404,))
 registrar("empresas/me/", "PATCH", "EMP-03", "Editar la empresa vinculada y sus imágenes", "Empresa",
           rol="reclutador", errores=(400, 404), entrada={
-              "application/json": EMPRESA_CAMBIOS, "multipart/form-data": OpenApiRequest(multipart(("empresa",))),
+              APPLICATION_JSON: EMPRESA_CAMBIOS, "multipart/form-data": OpenApiRequest(multipart(("empresa",))),
           })
 registrar("empresas/me/dashboard/", "GET", "EMP-04", "Consultar métricas de la empresa", "DashboardEmpresa",
           rol="reclutador", errores=(404,))
@@ -311,7 +320,7 @@ class EsquemaV1(AutoSchema):
             "sesion": "Sesión Google Workspace verificada en Django. Requiere cookie CSRF y cabecera de la misma sesión.",
         }.get(self.operacion.rol, f"Requiere rol {self.operacion.rol} derivado en el servidor.")
         if self.operacion.ejemplo:
-            contenido = op["requestBody"]["content"]["application/json"]
+            contenido = op["requestBody"]["content"][APPLICATION_JSON]
             contenido["example"] = self.operacion.ejemplo
         if self.operacion.codigo == "USR-08":
             op["responses"]["200"]["headers"] = {"X-Robots-Tag": {"schema": opciones("noindex, nofollow")}}

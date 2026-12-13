@@ -8,8 +8,21 @@ from django.urls import get_resolver, reverse
 from drf_spectacular.generators import SchemaGenerator
 from drf_spectacular.validation import validate_schema
 
+from conecta_unsa.api.esquema import multipart
+
 
 class OpenAPITests(SimpleTestCase):
+    def test_campos_multipart_no_comparten_el_esquema_mutable(self):
+        esquema = multipart(("empresa", "reclutador"))
+        esquema["properties"]["empresa"]["format"] = "binary"
+        self.assertNotIn("format", esquema["properties"]["reclutador"])
+
+    def test_ruta_api_inexistente_responde_404_para_metodos_soportados(self):
+        for metodo in ("get", "head", "options", "post", "put", "patch", "delete"):
+            with self.subTest(metodo=metodo):
+                respuesta = getattr(self.client, metodo)("/api/v1/no-existe/")
+                self.assertEqual(respuesta.status_code, 404)
+
     def test_esquema_cubre_las_vistas_contratos_y_solicitudes_postman(self):
         esquema = SchemaGenerator().get_schema(request=None, public=True)
         validar = yaml.safe_load((settings.BASE_DIR / "docs" / "openapi.yaml").read_text(encoding="utf-8"))

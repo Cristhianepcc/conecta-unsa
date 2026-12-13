@@ -15,7 +15,16 @@ class ConvocatoriaAdminForm(forms.ModelForm):
 
     class Meta:
         model = Convocatoria
-        fields = "__all__"
+        fields = (
+            "empresa_id", "creada_por", "tipo", "estado",
+            "titulo", "descripcion", "modalidad", "ubicacion", "duracion_estimada", "fecha_limite",
+            "medio_postulacion", "email_contacto", "no_discriminacion", "carreras_objetivo",
+            "subvencion_remuneracion", "jornada_horas", "requiere_convenio", "ciclo_minimo",
+            "tiempo_egreso_meses", "regimen", "bases_url", "cronograma", "entidad_otorgante",
+            "no_vinculo", "incluye_seguro", "banda_salarial_min", "banda_salarial_max",
+            "salario_confidencial", "vacantes", "beneficios", "discapacidad", "transparencia_pct",
+            "comentario_revision", "fecha_publicacion",
+        )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

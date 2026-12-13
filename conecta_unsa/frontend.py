@@ -12,6 +12,8 @@ from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_http_methods
 
 
+FORMATO_PNG = "image/png"
+
 RECURSOS = {
     "original.css": "text/css",
     **{archivo + ".js": "application/javascript"
@@ -22,10 +24,10 @@ RECURSOS = {
            "avisos", "notificaciones-vista", "informacion",
        )},
     "manifest.webmanifest": "application/manifest+json",
-    "icon-192.png": "image/png",
-    "icon-512.png": "image/png",
-    "icon-512-maskable.png": "image/png",
-    "logo-unsa.png": "image/png",
+    "icon-192.png": FORMATO_PNG,
+    "icon-512.png": FORMATO_PNG,
+    "icon-512-maskable.png": FORMATO_PNG,
+    "logo-unsa.png": FORMATO_PNG,
     "landing-pabello.jpg": "image/jpeg",
     "campus.jpg": "image/jpeg",
 }

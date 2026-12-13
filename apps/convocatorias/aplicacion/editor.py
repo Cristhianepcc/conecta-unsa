@@ -78,7 +78,7 @@ def evaluar_borrador(actor, campos, convocatoria_id=None):
 def _aplicar(conv, campos, carreras_objetivo):
     desconocidos = campos.keys() - set(CAMPOS_EDITABLES)
     if desconocidos:
-        raise ValidationError({campo: "El campo no es editable" for campo in desconocidos})
+        raise ValidationError(dict.fromkeys(desconocidos, "El campo no es editable"))
     ids = tuple(dict.fromkeys(carreras_objetivo)) if carreras_objetivo is not None else None
     if ids is not None:
         carreras = carreras_por_ids(ids)

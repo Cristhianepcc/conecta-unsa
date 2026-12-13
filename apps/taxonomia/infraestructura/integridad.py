@@ -7,12 +7,11 @@ from django.dispatch import receiver
 from apps.taxonomia.models import Carrera
 
 
-# Tablas físicas conservadas por las migraciones de referencias de la Práctica 08.
-TABLAS_REFERENTES = (
-    "usuarios_perfiltalento",
-    "usuarios_perfiltalento_carreras_extra",
-    "convocatorias_convocatoria_carreras_objetivo",
-    "taxonomia_grupoafin_carreras",
+CONSULTAS_REFERENCIAS = (
+    "SELECT 1 FROM usuarios_perfiltalento WHERE carrera_id = %s",
+    "SELECT 1 FROM usuarios_perfiltalento_carreras_extra WHERE carrera_id = %s",
+    "SELECT 1 FROM convocatorias_convocatoria_carreras_objetivo WHERE carrera_id = %s",
+    "SELECT 1 FROM taxonomia_grupoafin_carreras WHERE carrera_id = %s",
 )
 
 
@@ -20,14 +19,16 @@ def carreras_referenciadas(ids, *, using="default"):
     ids = tuple(ids)
     if not ids:
         return set()
-    filtro = ", ".join("%s" for _ in ids)
-    consulta = " UNION ".join(
-        f"SELECT carrera_id FROM {tabla} WHERE carrera_id IN ({filtro})"
-        for tabla in TABLAS_REFERENTES
-    )
+
+    referencias = set()
     with connections[using].cursor() as cursor:
-        cursor.execute(consulta, ids * len(TABLAS_REFERENTES))
-        return {row[0] for row in cursor.fetchall()}
+        for identificador in ids:
+            for consulta in CONSULTAS_REFERENCIAS:
+                cursor.execute(consulta, (identificador,))
+                if cursor.fetchone():
+                    referencias.add(identificador)
+                    break
+    return referencias
 
 
 @receiver(pre_delete, sender=Carrera, dispatch_uid="proteger_carrera_referenciada")

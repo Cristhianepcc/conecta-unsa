@@ -35,7 +35,7 @@ def _errores(form, prefijo=""):
 
 def _validar_campos(datos, permitidos, prefijo=""):
     externos = datos.keys() - set(permitidos)
-    tipos = set(campo for campo, valor in datos.items() if not isinstance(valor, str))
+    tipos = {campo for campo, valor in datos.items() if not isinstance(valor, str)}
     problemas = {
         f"{prefijo}{campo}": ["Este campo no se puede escribir."]
         for campo in externos

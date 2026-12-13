@@ -56,12 +56,7 @@ def _carreras_activas(ids, campo):
         raise ValidationError({campo: ["Selecciona una carrera activa del catálogo."]})
 
 
-@transaction.atomic
-def completar_perfil(usuario_id, *, consentimiento_datos, consentimiento_matching,
-                     consentimiento_credencial_publica=False, dni="", carrera_id=None, estado_academico=None):
-    perfil = Perfil.objects.select_for_update().get(user_id=usuario_id)
-    if perfil.perfil_completo:
-        raise PerfilCompleto
+def _validar_datos_completitud(consentimiento_datos, consentimiento_matching, dni, carrera_id, estado_academico):
     errores = {}
     if not consentimiento_datos:
         errores["consentimiento_datos"] = ["El consentimiento es obligatorio."]
@@ -81,6 +76,18 @@ def completar_perfil(usuario_id, *, consentimiento_datos, consentimiento_matchin
             errores["estado_academico"] = ["Selecciona un estado académico."]
         if errores:
             raise ValidationError(errores)
+    return resultado
+
+
+@transaction.atomic
+def completar_perfil(usuario_id, *, consentimiento_datos, consentimiento_matching,
+                     consentimiento_credencial_publica=False, dni="", carrera_id=None, estado_academico=None):
+    perfil = Perfil.objects.select_for_update().get(user_id=usuario_id)
+    if perfil.perfil_completo:
+        raise PerfilCompleto
+    resultado = _validar_datos_completitud(
+        consentimiento_datos, consentimiento_matching, dni, carrera_id, estado_academico,
+    )
 
     talento = _talento_bloqueado(usuario_id)
     talento.carrera_id = resultado.carrera_id if resultado else carrera_id
