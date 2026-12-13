@@ -366,7 +366,7 @@ class FrontendSeleniumTests(StaticLiveServerTestCase):
         casilla = self.driver.find_element(By.CSS_SELECTOR, f"input[name=carreras_objetivo][value='{carrera}']")
         casilla.send_keys(Keys.SPACE)
         self.assertTrue(casilla.is_selected())
-        self.driver.find_element(By.CSS_SELECTOR, "form[data-accion=guardar-convocatoria] button[type=submit]").click()
+        self.boton("Publicar convocatoria")
         self.texto("Convocatoria enviada")
         ficha = Convocatoria.objects.get(titulo=datos["titulo"])
         self.enlace("Volver al panel")
