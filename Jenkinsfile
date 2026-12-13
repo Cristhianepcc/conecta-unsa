@@ -127,7 +127,7 @@ pipeline {
                     docker run --rm \
                         --network "$NET" \
                         --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
-                        justb4/jmeter:5.6.3 \
+                        qainsights/jmeter:5.6.3@sha256:966a0af5000480b2d61ce15c50e246098e11f6fb895d56d7b29eb6a72ef51559 \
                         -n -t tests/performance/api-baseline.jmx \
                         -Jhost="$APP_CONTAINER" -Jport=8000 \
                         -Jjmeter.save.saveservice.output_format=csv \
