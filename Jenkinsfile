@@ -22,6 +22,7 @@ pipeline {
         IMAGE        = "conecta-unsa:${BUILD_NUMBER}"
         DB_CONTAINER = "conecta-ci-db-${BUILD_NUMBER}"
         APP_CONTAINER = "conecta-ci-app-${BUILD_NUMBER}"
+        ZAP_REPORT_VOLUME = "conecta-ci-zap-reports-${BUILD_NUMBER}"
         NET          = "christmas_sonarnet" // Red existente de Jenkins y SonarQube.
         JENKINS_CT   = "jenkins_local"   // container_name de Jenkins (para --volumes-from)
         DATABASE_URL = "postgres://conecta:conecta@conecta-ci-db-${BUILD_NUMBER}:5432/conecta_unsa"
@@ -152,14 +153,40 @@ pipeline {
         stage('Seguridad dinamica (OWASP ZAP)') {
             steps {
                 sh '''
-                    docker run --rm \
+                    docker volume create "$ZAP_REPORT_VOLUME" >/dev/null
+                    docker run --rm --user root \
+                        --mount "type=volume,source=$ZAP_REPORT_VOLUME,target=/zap-reports" \
+                        "$IMAGE" chown 1000:1000 /zap-reports
+
+                    zap_status=0
+                    if docker run --rm \
                         --network "$NET" \
-                        --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
+                        --mount "type=volume,source=$ZAP_REPORT_VOLUME,target=/zap/wrk" \
                         zaproxy/zap-stable zap-baseline.py \
                         -t "http://$APP_CONTAINER:8000/" \
-                        -J "tmp/zap-${BUILD_NUMBER}.json" \
-                        -r "tmp/zap-${BUILD_NUMBER}.html" \
-                        -I
+                        -J "zap-${BUILD_NUMBER}.json" \
+                        -r "zap-${BUILD_NUMBER}.html" \
+                        -I; then
+                        zap_status=0
+                    else
+                        zap_status=$?
+                    fi
+
+                    copy_status=0
+                    if docker run --rm \
+                        --user "$(stat -c '%u:%g' "$WORKSPACE")" \
+                        --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
+                        --mount "type=volume,source=$ZAP_REPORT_VOLUME,target=/zap-reports,readonly" \
+                        "$IMAGE" sh -c \
+                        "cp /zap-reports/zap-${BUILD_NUMBER}.json tmp/zap-${BUILD_NUMBER}.json && cp /zap-reports/zap-${BUILD_NUMBER}.html tmp/zap-${BUILD_NUMBER}.html"; then
+                        copy_status=0
+                    else
+                        copy_status=$?
+                    fi
+
+                    docker volume rm "$ZAP_REPORT_VOLUME"
+                    if [ "$copy_status" -ne 0 ]; then exit "$copy_status"; fi
+                    exit "$zap_status"
                 '''
             }
         }
@@ -194,6 +221,7 @@ pipeline {
         always {
             sh 'docker rm -f "$APP_CONTAINER" 2>/dev/null || true'
             sh 'docker rm -f "$DB_CONTAINER" 2>/dev/null || true'
+            sh 'docker volume rm "$ZAP_REPORT_VOLUME" 2>/dev/null || true'
             sh 'docker rmi -f "$IMAGE" 2>/dev/null || true'
             junit allowEmptyResults: true,
                   testResults: 'tmp/unit-tests.xml,tmp/functional-tests.xml'
