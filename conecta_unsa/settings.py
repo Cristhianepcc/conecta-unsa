@@ -212,7 +212,8 @@ STORAGES = {
 
 # --- Endurecimiento producción (NFR-SEC-3): solo con DEBUG=False -------------
 if not DEBUG:
-    SECURE_SSL_REDIRECT = True
+    # Keep HTTPS redirect secure by default, while allowing isolated internal HTTP CI probes.
+    SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True

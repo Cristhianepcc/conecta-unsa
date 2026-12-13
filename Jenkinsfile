@@ -94,21 +94,25 @@ pipeline {
                         "$IMAGE" python manage.py migrate --noinput
 
                     docker rm -f "$APP_CONTAINER" 2>/dev/null || true
+                    # The isolated CI network has no TLS proxy; production keeps the default redirect.
                     docker run -d \
                         --name "$APP_CONTAINER" \
                         --network "$NET" \
                         -e DATABASE_URL="$DATABASE_URL" \
                         -e PYTHON_DOTENV_DISABLED=1 \
                         -e DEBUG=False \
+                        -e SECURE_SSL_REDIRECT=False \
                         -e ALLOWED_HOSTS="$APP_CONTAINER" \
                         -e SECRET_KEY=ci-only-not-for-production \
                         -e EMAIL_BACKEND=django.core.mail.backends.locmem.EmailBackend \
                         "$IMAGE"
 
                     for i in $(seq 1 30); do
-                        if docker run --rm --network "$NET" curlimages/curl:8.12.1 \
-                            --silent --show-error --fail --output /dev/null \
-                            "http://$APP_CONTAINER:8000/api/v1/inicio/"; then
+                        response_code=000
+                        response_code=$(docker run --rm --network "$NET" curlimages/curl:8.12.1 \
+                            --silent --output /dev/null --write-out '%{http_code}' --max-time 5 \
+                            "http://$APP_CONTAINER:8000/api/v1/inicio/") || response_code=000
+                        if [ "$response_code" = 200 ]; then
                             exit 0
                         fi
                         sleep 2
@@ -136,7 +140,11 @@ pipeline {
                         -j "tmp/jmeter-${BUILD_NUMBER}.log" \
                         -l "tmp/jmeter-${BUILD_NUMBER}.jtl" \
                         -e -o "tmp/jmeter-report-${BUILD_NUMBER}"
-                    python scripts/verify_jmeter.py "tmp/jmeter-${BUILD_NUMBER}.jtl"
+                    docker run --rm \
+                        --user "$(stat -c '%u:%g' "$WORKSPACE")" \
+                        --network "$NET" \
+                        --volumes-from "$JENKINS_CT" -w "$WORKSPACE" \
+                        "$IMAGE" python scripts/verify_jmeter.py "tmp/jmeter-${BUILD_NUMBER}.jtl"
                 '''
             }
         }
