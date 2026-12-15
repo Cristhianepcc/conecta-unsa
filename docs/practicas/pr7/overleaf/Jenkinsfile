@@ -1,0 +1,126 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        IMAGE = "conecta-unsa:${BUILD_NUMBER}"
+        DB_CONTAINER = "conecta-ci-db-${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Construcción') {
+            steps {
+                sh 'docker build -t "$IMAGE" .'
+            }
+        }
+
+        stage('Base de datos') {
+            steps {
+                sh """
+                    docker rm -f "$DB_CONTAINER" 2>/dev/null || true
+                    docker run -d \
+                        --name "$DB_CONTAINER" \
+                        --network christmas_sonarnet \
+                        -e POSTGRES_DB=conecta_unsa \
+                        -e POSTGRES_USER=conecta \
+                        -e POSTGRES_PASSWORD=conecta \
+                        postgres:16
+                """
+
+                sh """
+                    for i in \$(seq 1 30); do
+                        docker exec "$DB_CONTAINER" pg_isready \
+                            -U conecta -d conecta_unsa && exit 0
+                        sleep 2
+                    done
+                    exit 1
+                """
+            }
+        }
+
+        stage('Pruebas unitarias') {
+            steps {
+                sh 'mkdir -p tmp'
+
+                sh """
+                    docker run --rm \
+                        --name "conecta-ci-unit-${BUILD_NUMBER}" \
+                        --network christmas_sonarnet \
+                        -e DATABASE_URL="postgres://conecta:conecta@$DB_CONTAINER:5432/conecta_unsa" \
+                        "$IMAGE" \
+                        pytest apps conecta_unsa \
+                        --junitxml=tmp/unit-tests.xml
+                """
+            }
+        }
+
+        stage('Pruebas funcionales') {
+            steps {
+                sh """
+                    docker run --rm \
+                        --name "conecta-ci-functional-${BUILD_NUMBER}" \
+                        --network christmas_sonarnet \
+                        -e DATABASE_URL="postgres://conecta:conecta@$DB_CONTAINER:5432/conecta_unsa" \
+                        "$IMAGE" \
+                        pytest functional_tests \
+                        --junitxml=tmp/functional-tests.xml
+                """
+            }
+        }
+
+        stage('Cobertura') {
+            steps {
+                sh """
+                    docker run --rm \
+                        --name "conecta-ci-coverage-${BUILD_NUMBER}" \
+                        --network christmas_sonarnet \
+                        -e DATABASE_URL="postgres://conecta:conecta@$DB_CONTAINER:5432/conecta_unsa" \
+                        -v "$WORKSPACE:/workspace" \
+                        "$IMAGE" \
+                        sh -c 'coverage erase &&
+                               coverage run -m pytest &&
+                               coverage xml -o /workspace/coverage.xml'
+                """
+            }
+        }
+
+        stage('SonarQube') {
+            steps {
+                withSonarQubeEnv('SonarQubeLocal') {
+                    sh '''
+                        sonar-scanner \
+                            -Dsonar.projectKey=conecta-unsa \
+                            -Dsonar.host.url=$SONAR_HOST_URL \
+                            -Dsonar.token=$SONAR_AUTH_TOKEN
+                    '''
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker rm -f "$DB_CONTAINER" 2>/dev/null || true'
+            junit allowEmptyResults: true,
+                  testResults: 'tmp/*.xml'
+        }
+    }
+}

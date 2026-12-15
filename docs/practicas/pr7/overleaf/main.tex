@@ -1,0 +1,502 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\emergencystretch=3em
+
+\definecolor{unsa}{HTML}{7A1B26}
+\definecolor{codebg}{HTML}{F6F6F6}
+\definecolor{codekw}{HTML}{1F4E9E}
+\definecolor{codecm}{HTML}{4F7F4F}
+\definecolor{codestr}{HTML}{A0522D}
+
+\titleformat{\section}{\Large\bfseries\color{unsa}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{unsa}}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Ingeniería de Software II}
+\rhead{\small Laboratorio 07 --- CONECTA UNSA}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstdefinelanguage{pythonx}{
+  morekeywords={def,class,import,from,return,with,as,self,None,True,False,if,else,not,is,and,or,in,assert},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]", morestring=[b]'}
+}
+\lstset{
+  language=pythonx, basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg},
+  keywordstyle=\color{codekw}\bfseries, commentstyle=\color{codecm}\itshape,
+  stringstyle=\color{codestr}, frame=single, rulecolor=\color{gray!40},
+  breaklines=true, breakatwhitespace=false, showstringspaces=false,
+  columns=fullflexible, keepspaces=true, inputencoding=utf8, extendedchars=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+           {¡}{{!`}}1 {¿}{{?`}}1 {→}{{->}}2 {—}{{---}}1,
+}
+\lstdefinestyle{shell}{language={}, keywordstyle={}, commentstyle=\color{codecm}}
+
+\newcommand{\evidencia}[3][0.95]{
+  \begin{figure}[H]\centering
+  \IfFileExists{figuras/#2}{\includegraphics[width=#1\linewidth]{figuras/#2}}{
+    \fbox{\parbox{0.85\linewidth}{\centering\vspace{1.2cm}
+    \textbf{PENDIENTE DE CAPTURA}\\[2pt]\texttt{figuras/#2}\vspace{1.2cm}}}}
+  \caption{#3}\end{figure}}
+\newcommand{\codigo}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\includegraphics[height=3.4cm]{figuras/logo-unsa.png}\\[0.6cm]
+{\large\scshape Universidad Nacional de San Agustín de Arequipa}\\[2pt]
+{\large Escuela Profesional de Ciencia de la Computación}\\[1.1cm]
+{\Huge\bfseries\color{unsa} Laboratorio 07}\\[6pt]
+{\LARGE Refactoring y TDD}\\[0.5cm]
+{\Large Proyecto: \textbf{CONECTA UNSA}}\\[1.0cm]
+
+\begin{tabular}{@{}r@{\hspace{1em}}l@{}}
+\textbf{Curso:} & Ingeniería de Software II\\
+\textbf{Docente:} & D.Sc. Edgar Sarmiento Calisaya\\
+\textbf{Práctica:} & 07\\
+\textbf{Herramientas:} & SonarQube, SonarScanner, GitHub, Jenkins\\
+\textbf{Fecha:} & 24 de noviembre de 2026\\
+\textbf{Repositorio:} & \url{https://github.com/Cristhianepcc/conecta-unsa}\\
+\end{tabular}\\[0.9cm]
+
+{\large\textbf{Integrantes}}\\[4pt]
+\begin{tabular}{@{}l@{}}
+christmas --- \texttt{rvaldeza@unsa.edu.pe}\\
+Fllosam --- \texttt{fllosam@unsa.edu.pe}\\
+luissfernando --- \texttt{lmoralest@unsa.edu.pe}\\
+rcenaov --- \texttt{renao@unsa.edu.pe}\\
+JPostigo48 --- \texttt{jpostigo@unsa.edu.pe}\\
+Cristhianepcc --- \texttt{ctaipe@unsa.edu.pe}\\
+\end{tabular}
+\vfill
+{\small Arequipa, Perú}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\listoftables
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introducción}
+La Práctica 07 tiene como objetivo transformar código con code smells, bugs y vulnerabilidades en una implementación más comprensible, extensible y reutilizable mediante técnicas de refactoring, Clean Code, principios SOLID y TDD. Como soporte se utilizó SonarQube; el análisis automático fue complementado con una revisión manual.
+
+El proyecto analizado fue CONECTA UNSA, una aplicación web desarrollada con Django y Python 3.13. La infraestructura de calidad incluyó SonarQube Community, SonarScanner, pytest, Coverage.py, Docker y Jenkins.
+
+\section{Objetivos}
+\subsection{Objetivo general}
+Reducir la deuda técnica del proyecto mediante refactorings verificables, manteniendo el comportamiento externo y aumentando la calidad del diseño interno.
+
+\subsection{Objetivos específicos}
+\begin{itemize}
+\item Generar reportes SonarQube antes y después.
+\item Complementar el análisis automático con revisión manual.
+\item Distribuir tareas por módulo y responsable.
+\item Crear y gestionar GitHub Issues y un tablero Kanban.
+\item Aplicar Extract Method, Extract Constant, simplificación condicional y correcciones semánticas.
+\item Añadir o actualizar pruebas unitarias y funcionales.
+\item Asociar commits y Pull Requests a los issues.
+\item Integrar construcción, pruebas y SonarQube en Jenkins.
+\item Cumplir el Quality Gate final.
+\end{itemize}
+
+\section{Marco teórico}
+\subsection{Code smells}
+Un code smell no necesariamente genera una falla inmediata, pero señala un problema estructural capaz de incrementar el costo de mantenimiento. Refactoring Guru clasifica los smells en bloaters, object-orientation abusers, change preventers, dispensables y couplers.
+
+\subsection{Clean Code}
+Las reglas de nombres, funciones, estructura, comentarios y pruebas ayudan a producir código comprensible y fácil de modificar. El resultado debe ser verificable, no solamente estilístico.
+
+\subsection{Refactoring}
+Refactorizar significa mejorar la estructura interna sin modificar el comportamiento observable. Técnicas empleadas incluyen Extract Method, Extract Constant, simplificación de condicionales, renombrado, extracción de clases auxiliares y reemplazo de roles HTML por elementos semánticos.
+
+\subsection{TDD}
+El flujo utilizado fue:
+\begin{enumerate}
+\item Diseñar o verificar una prueba existente.
+\item Ejecutar la prueba.
+\item Aplicar el refactor.
+\item Ejecutar nuevamente las pruebas.
+\item Registrar el resultado.
+\end{enumerate}
+
+\subsection{Principios SOLID}
+Se aplicó principalmente el Principio de Responsabilidad Única. Las demás aplicaciones se documentaron solamente cuando existieron evidencias concretas.
+
+\section{Proyecto y configuración técnica}
+\subsection{Tecnologías}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\bfseries}lX}
+\toprule
+Componente & Tecnología \\
+\midrule
+Aplicación & Django y Python 3.13 \\
+Base de datos & PostgreSQL \\
+Pruebas & pytest y pytest-django \\
+Cobertura & Coverage.py \\
+Pruebas funcionales & Selenium y Chromium \\
+Análisis estático & SonarQube Community y SonarScanner \\
+CI/CD & Jenkins y Docker \\
+Gestión & GitHub Projects e Issues \\
+\bottomrule
+\end{tabularx}
+\caption{Tecnologías del proyecto.}
+\end{table}
+
+\subsection{Configuración de SonarQube}
+El proyecto no usa Maven ni \codigo{pom.xml}; Python requiere \codigo{sonar-project.properties}. Las rutas principales fueron configuradas con:
+\begin{lstlisting}[style=shell]
+sonar.sources=apps,conecta_unsa,manage.py
+sonar.tests=apps,conecta_unsa,functional_tests
+sonar.python.coverage.reportPaths=coverage.xml
+sonar.python.xunit.reportPaths=tmp/lab06-junit.xml
+\end{lstlisting}
+
+La cobertura se produjo con:
+\begin{lstlisting}[style=shell]
+make coverage
+make functional-report
+make sonar
+\end{lstlisting}
+
+\section{Metodología y revisión manual}
+\subsection{Revisión automática}
+Se exportaron los issues iniciales y finales desde SonarQube. Los archivos entregables fueron:
+\begin{itemize}
+\item \codigo{tmp/issues\_sonarqube\_antes.json}.
+\item \codigo{tmp/issues\_sonarqube\_despues\_final.json}.
+\end{itemize}
+
+\subsection{Revisión manual}
+La revisión manual complementó los hallazgos automáticos mediante:
+\begin{itemize}
+\item legibilidad de funciones;
+\item responsabilidad única;
+\item duplicación de literales;
+\item métodos HTTP implícitos;
+\item credenciales hardcodeadas;
+\item complejidad cognitiva;
+\item semántica HTML;
+\item accesibilidad por teclado;
+\item estructura de CSS;
+\item confiabilidad y seguridad.
+\end{itemize}
+
+\section{Gestión de tareas}
+\subsection{GitHub Projects}
+Se utilizó un tablero Kanban con los estados:
+\begin{enumerate}
+\item TO-DO.
+\item CURRENT ITERATION.
+\item IN PROGRESS.
+\item FIX VALIDATION.
+\item DONE.
+\end{enumerate}
+
+URL del tablero:
+\url{https://github.com/users/chriistmas/projects/2/views/1}
+
+\subsection{Issues cerrados}
+URL de consulta:
+\url{https://github.com/Cristhianepcc/conecta-unsa/issues?q=is%3Aissue+state%3Aclosed}
+
+\section{Tabla maestra de smells y refactorings}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{3.2cm}}
+\caption{Smells, vulnerabilidades y estrategias aplicadas.}\\
+\toprule
+Smell/Bug/Vulnerabilidad & Descripción & Módulo & Responsable & Prioridad & Estrategia \\
+\midrule
+\end{longtable}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}lX}
+\toprule
+Hallazgo & Refactor aplicado \\
+\midrule
+Complejidad cognitiva & Extract Method y extracción de validaciones y resúmenes. \\
+Literales repetidos & Extract Constant para rutas Django y carreras. \\
+Métodos HTTP implícitos & Decoradores require\_GET, require\_POST y require\_http\_methods. \\
+Credenciales hardcodeadas & DEMO\_PASSWORD leído desde variables de entorno. \\
+Accesibilidad & dialog, output, fieldset, labels e ids asociados. \\
+HTML incorrecto & Corrección de listas dl/dt/dd, li y elementos semánticos. \\
+CSS !important & Eliminación de overrides en reglas de impresión. \\
+Funciones de seed largas & División por perfil y responsabilidad. \\
+Parámetro no utilizado & Eliminación de \codigo{talento} en guardar preferencias. \\
+Java/Vue ajenos & Exclusión de archivos src/** y WelcomeComponent.vue del análisis Python. \\
+\bottomrule
+\end{tabularx}
+\caption{Resumen de hallazgos manuales y Sonar.}
+\end{table}
+
+\section{Distribución por integrante}
+\subsection{christmas --- apps/core}
+Rama: \codigo{refactor/core-christmas}. Se separó el manejo de riesgo, se redujo complejidad del seed demo, se agregó DEMO\_PASSWORD y se añadieron restricciones HTTP.
+
+\subsection{Fllosam --- apps/usuarios}
+Rama: \codigo{refactor/usuarios-fllosam}. Se extrajeron métodos, se eliminaron rutas repetidas, se corrigió la variable local User y se migró DNI de null=True a cadena vacía.
+
+\subsection{luissfernando --- apps/convocatorias}
+Rama: \codigo{refactor/convocatorias-luissfernando}. Se extrajeron validaciones legales, se definieron campos explícitos y se restringieron métodos HTTP.
+
+\subsection{rcenaov --- apps/empresas}
+Rama: \codigo{refactor/empresas-rcenaov}. Se extrajo la lógica del dashboard, se reemplazó el literal image/* y se configuró DEMO\_PASSWORD.
+
+\subsection{JPostigo48 --- apps/notificaciones}
+Rama: \codigo{refactor/notificaciones-jpostigo48}. Se dividió el seeder por egresado, empresa y administrador y se restringieron los métodos.
+
+\subsection{Cristhianepcc --- plantillas transversales}
+Rama: \codigo{refactor/accesibilidad-cristhianepcc}. Se reemplazaron roles por HTML semántico, se agregaron labels y se eliminó !important.
+
+\section{TDD y pruebas}
+\subsection{Cobertura final}
+La última ejecución completa registró 177 pruebas aprobadas con 3 advertencias de Selenium. La cobertura global reportada fue aproximadamente 80\% antes de cargar el reporte final a Sonar. Sonar mostró posteriormente 86.3\% de cobertura global.
+
+\subsection{Pruebas añadidas o ampliadas}
+Se añadieron pruebas para:
+\begin{itemize}
+\item nivel de riesgo del panel;
+\item contraseña demo obligatoria;
+\item métodos POST/PUT rechazados;
+\item campos explícitos;
+\item credenciales demo;
+\item tarjetas SVG;
+\item resumen de transparencia;
+\item tipos de estado preferido/silenciado/normal;
+\item datos especiales de convocatoria;
+\item semáforo de notificaciones demo.
+\end{itemize}
+
+\subsection{Patrón Arrange-Act-Assert}
+\begin{lstlisting}[language=pythonx]
+def test_nivel_riesgo_prioriza_duplicado(self):
+    # Arrange
+    duplicados = True
+    alertas = True
+    # Act
+    riesgo = _nivel_riesgo(duplicados, alertas)
+    # Assert
+    self.assertEqual(riesgo, "alto")
+\end{lstlisting}
+
+\section{Principios SOLID}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\toprule
+Principio & Situación & Modificación \\
+\midrule
+SRP & seeders y vistas concentraban múltiples responsabilidades & Extract Method y división por perfil. \\
+OCP & reglas por tipo y pesos por configuración & Se conservaron tablas y diccionarios extensibles. \\
+LSP & No se identificó una jerarquía relevante & No se aplicó especulación. \\
+ISP & Interfaces pequeñas no fueron el hallazgo principal & Pendiente de revisión adicional. \\
+DIP & Dependencias directas existentes & No se afirmó una implementación completa sin evidencia. \\
+\bottomrule
+\end{tabularx}
+\caption{Aplicación verificable de SOLID.}
+\end{table}
+
+\section{Evidencia antes y después}
+\subsection{Reporte inicial}
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+Métrica & Antes \\
+\midrule
+Issues exportados & 103 \\
+Code smells & 67 \\
+Bugs & 20 \\
+Vulnerabilidades & 16 \\
+Críticos & 17 \\
+Mayores & 53 \\
+Menores & 32 \\
+Quality Gate & Falla en estados previos \\
+\bottomrule
+\end{tabular}
+\caption{Reporte Sonar antes del refactoring.}
+\end{table}
+
+\subsection{Reporte final}
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+Métrica & Después \\
+\midrule
+Issues exportados final & 46 \\
+Cobertura global & 86.3\% \\
+Cobertura de código nuevo & 92.3\% \\
+Nuevas violaciones & 0 \\
+Duplicación nueva & 0\% \\
+Quality Gate & OK \\
+Bugs medidos & 16 \\
+Code smells medidos & 15 \\
+Vulnerabilidades medidas & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Resultado final verificado de SonarQube.}
+\end{table}
+
+\subsection{Comparación}
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Métrica & Antes & Después & Cambio \\
+\midrule
+Issues JSON & 103 & 46 & -57 (-55\%) \\
+Code smells JSON & 67 & 23 & -44 \\
+Bugs JSON & 20 & 16 & -4 \\
+Vulnerabilidades JSON & 16 & 7 & -9 \\
+\bottomrule
+\end{tabular}
+\caption{Comparación entre reportes antes y después.}
+\end{table}
+
+\evidencia{sonarqube_gate.png}{Quality Gate final aprobado en SonarQube.}
+\evidencia{sonarqube_antes.png}{Captura del estado inicial de SonarQube.}
+\evidencia{github_projects.png}{Tablero GitHub Projects utilizado por el equipo.}
+\evidencia{github_branches.png}{Ramas de refactoring creadas por el equipo.}
+\evidencia{github_commits.png}{Commits de refactoring en development.}
+
+\section{Integración continua con Jenkins}
+\subsection{Objetivo de la integración}
+Se diseñó un pipeline Jenkins que ejecuta construcción Docker, pruebas unitarias, pruebas funcionales, cobertura, SonarScanner y Quality Gate.
+
+\subsection{Estructura del pipeline}
+\begin{lstlisting}[style=shell]
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') { }
+        stage('Construccion') { }
+        stage('Pruebas unitarias') { }
+        stage('Pruebas funcionales') { }
+        stage('Cobertura') { }
+        stage('SonarQube') { }
+        stage('Quality Gate') { }
+    }
+}
+\end{lstlisting}
+
+El Jenkinsfile no contiene tokens ni contraseñas. Las credenciales deben almacenarse en Jenkins y exponerse mediante Secret Text o credenciales equivalentes.
+
+\section{Evidencias de ramas y commits}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\toprule
+Tipo & Referencia & Evidencia \\
+\midrule
+Rama & refactor/core-christmas & Reportada por GitHub. \\
+Rama & refactor/usuarios-fllosam & Reportada por GitHub. \\
+Rama & refactor/convocatorias-luissfernando & Reportada por GitHub. \\
+Rama & refactor/empresas-rcenaov & Reportada por GitHub. \\
+Rama & refactor/notificaciones-jpostigo48 & Reportada por GitHub. \\
+Rama & refactor/accesibilidad-cristhianepcc & Reportada por GitHub. \\
+Commit & f812a1b / ba71b4d / 3b33fc8 & Commits finales en development. \\
+Commit & 14de981 y 462f39e & Ejecuciones posteriores de cobertura y CI. \\
+\bottomrule
+\end{tabularx}
+\caption{Ramas y commits principales.}
+\end{table}
+
+Verificar la lista oficial en:
+\url{https://github.com/Cristhianepcc/conecta-unsa/commits/development/}
+
+\evidencia{jenkins_pipeline.png}{Configuración de Jenkins y pipeline de integración continua.}
+
+\section{Conclusiones}
+\begin{enumerate}
+\item Los issues exportados se redujeron de 103 a 46.
+\item El Quality Gate final quedó en estado OK.
+\item La cobertura global alcanzó 86.3\%.
+\item La cobertura de código nuevo alcanzó 92.3\%.
+\item Las pruebas se mantuvieron aprobadas después de los refactorings.
+\item SonarQube fue complementado por una revisión manual.
+\item GitHub Projects permitió dividir, asignar y seguir las tareas.
+\item Persisten issues de accesibilidad y elementos ajenos detectados en el análisis global.
+\item Jenkins permite integrar construcción, pruebas y SonarQube de forma automática.
+\end{enumerate}
+
+\section{Trabajo futuro}
+\begin{itemize}
+\item Corregir labels, semántica HTML y estructura dl/dt/dd.
+\item Revisar los issues restantes de accesibilidad.
+\item Investigar cualquier contaminante externo de análisis.
+\item Añadir pruebas a scripts seed que se excluyeron de cobertura.
+\item Ejecutar el pipeline Jenkins en Pull Requests.
+\item Agregar reportes JUnit a Jenkins.
+\item Automatizar la exportación del JSON antes y después.
+\item Integrar waitForQualityGate.
+\item Mantener tokens fuera del repositorio.
+\item Revisar periódicamente los resultados de Sonar.
+\end{itemize}
+
+\section*{Referencias}
+\begin{enumerate}
+\item Robert C. Martin, \emph{Clean Code: A Handbook of Agile Software Craftsmanship}, 2008.
+\item Martin Fowler, \emph{Refactoring: Improving the Design of Existing Code}, 2018.
+\item Refactoring Guru, Code Smells and Refactoring Catalog.
+\item Documentación oficial de SonarQube y SonarScanner.
+\item Documentación oficial de Jenkins.
+\item D.Sc. Edgar Sarmiento Calisaya, Práctica 07 Refactoring yTDD.
+\end{enumerate}
+
+\appendix
+\section{Comandos de construcción y pruebas}
+\begin{lstlisting}[style=shell]
+docker compose run --rm web pytest
+make coverage
+make functional-report
+make sonar
+\end{lstlisting}
+
+\section{Reportes Sonar inclusivos}
+Se incluyen los JSON originales como anexos:
+\begin{itemize}
+\item \texttt{reportes/issues\_sonarqube\_antes.json}
+\item \texttt{reportes/issues\_sonarqube\_despues\_final.json}
+\end{itemize}
+
+\section{Plantilla Jenkinsfile}
+\lstinputlisting[
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{codebg}
+]{Jenkinsfile}
+
+\end{document}

@@ -1,0 +1,178 @@
+PRACTICA 08 - RESUMEN DE RESPONSABILIDADES POR INTEGRANTE
+Proyecto: CONECTA UNSA
+Fecha de referencia: 07/12/2026
+
+OBJETIVO
+Completar la Práctica 08 mediante el rediseño incremental del monolito modular
+con DDD, la definición de límites y contratos entre módulos, pruebas BDD de API
+con Postman y documentación OpenAPI. El resultado debe quedar respaldado por
+issues, cambios integrados, pruebas y documentación verificable.
+
+El proyecto ya está documentado como un monolito modular Django con renderizado
+del lado del servidor. La práctica pide modularizar y exponer APIs, pero eso no
+significa convertir el sistema completo a microservicios ni reescribir todo el
+frontend como SPA. Implementar los cambios por etapas, en las features acordadas,
+preservando el comportamiento actual y la integridad de los datos.
+
+RESPONSABILIDADES POR INTEGRANTE
+
+1. chriistmas
+
+Issues asignados:
+- #26 [DDD-02] Aclarar y corregir dependencias de core hacia negocio.
+- #27 [DDD-03] Abstraer la lectura de reglas compartidas de core.
+- #13 Refactorizar core: COMPLETADO en la práctica anterior.
+
+Trabajo pendiente:
+- Revisar las dependencias de core con Convocatorias y Taxonomía. Diferenciar
+  las dependencias necesarias para composición de las vistas administrativas
+  de las que deben quedar detrás de contratos.
+- Definir una forma estable de consultar configuración (por ejemplo,
+  ReglaElegibilidad y PesoTransparencia) sin acoplar los consumidores a los
+  modelos ORM de core.
+- Añadir o adaptar pruebas que demuestren que las reglas y resultados existentes
+  se conservan.
+- Entregar cambios en la rama development, vinculando commits e issue.
+
+2. luissfernando
+
+Issues asignados:
+- #29 [DDD-01] Desacoplar el ciclo entre Convocatorias y Matching.
+- #28 [DDD-04] Desacoplar Convocatoria de Empresa y Carrera.
+- #15 Refactorizar convocatorias: COMPLETADO en la práctica anterior.
+
+Trabajo pendiente:
+- Romper el ciclo de dependencias entre convocatorias/views.py y
+  matching/services.py con un contrato claro; no introducir eventos de dominio
+  si no son necesarios para resolver el ciclo.
+- Definir con Empresas y Taxonomía cómo Convocatorias obtiene o referencia los
+  datos que necesita, preservando restricciones e integridad referencial.
+- Probar los casos de creación, consulta y matching afectados antes y después
+  del rediseño.
+- Coordinar la solución de los cruces compartidos con rcenaov y Cristhianepcc.
+
+3. Fllosam
+
+Issues asignados:
+- #30 [DDD-05] Desacoplar PerfilTalento de Carrera.
+- #36 [DOC-01] Generar y validar contrato OpenAPI 3.0 (.yaml), en colaboración
+  con JPostigo48.
+- #14 Refactorizar usuarios: COMPLETADO en la práctica anterior.
+
+Trabajo pendiente:
+- Acordar con Taxonomía una referencia/contrato para las carreras usadas por
+  PerfilTalento y sus preferencias. Planificar cualquier migración para no
+  perder perfiles, relaciones ni preferencias.
+- Con JPostigo48, producir o completar el documento OpenAPI 3.0 de las APIs
+  acordadas, incluyendo operaciones, parámetros, cuerpos, respuestas y errores.
+- Validar el YAML en Swagger Editor y comprobar que corresponda a la API
+  implementada o, si se eligió diseño primero, al contrato acordado.
+- Aportar los escenarios de Usuarios/perfiles a las pruebas de aceptación API.
+
+4. JPostigo48
+
+Issues asignados:
+- #31 [DDD-07] Definir contratos entre Notificaciones y otros contextos.
+- #34 [API-01] Exponer endpoints REST (JSON) por módulo y configurar JWT.
+- #36 [DOC-01] Generar y validar contrato OpenAPI 3.0 (.yaml), en colaboración
+  con Fllosam.
+- #17 Refactorizar notificaciones: COMPLETADO en la práctica anterior.
+
+Trabajo pendiente:
+- Definir contratos de Notificaciones con Usuarios, Matching y Convocatorias,
+  manteniendo los destinatarios y contenidos actuales.
+- Coordinar con los responsables de cada módulo qué features necesitan una API
+  REST, sus contratos JSON y sus requisitos de autenticación.
+- Implementar los endpoints y la autenticación JWT que acuerde el equipo;
+  revisar seguridad y no almacenar tokens o secretos en el repositorio.
+- Colaborar en OpenAPI y entregar ejemplos verificables de requests/responses.
+
+5. rcenaov
+
+Issue asignado:
+- #25 [DDD-06] Encapsular los casos de uso de Convocatorias para Empresas.
+- #16 Refactorizar empresas: COMPLETADO en la práctica anterior.
+
+Trabajo pendiente:
+- Evitar que las vistas de Empresas dependan directamente de formularios,
+  modelos y servicios internos de Convocatorias.
+- Acordar con luissfernando un servicio de aplicación o contrato público para
+  publicar y editar convocatorias. Una API HTTP no es obligatoria para una
+  comunicación interna dentro del monolito.
+- Añadir pruebas que cubran los flujos de publicación y edición sin cambiar el
+  comportamiento para las empresas.
+- Aportar la definición de endpoints/escenarios de Empresas si estas features
+  se incluyen en API-01 y BDD-01.
+
+6. Cristhianepcc
+
+Issues asignados:
+- #32 [DDD-08] Definir contratos de lectura para Matching.
+- #33 [DDD-09] Documentar el Context Map y reglas de dependencia.
+- #35 [BDD-01] Automatizar pruebas de aceptación BDD en Postman.
+- #18 Refactorizar plantillas: FIX VALIDATION.
+
+Trabajo pendiente:
+- Acordar con los propietarios de core, Convocatorias y Usuarios qué datos
+  requiere Matching y definir contratos de lectura; comprobar que elegibilidad
+  y ranking sigan dando los resultados esperados.
+- Coordinar y documentar el Context Map: contextos, responsabilidad y ownership
+  de datos/reglas, dependencias permitidas y contratos. Validarlo con todos los
+  responsables.
+- Organizar en Postman las colecciones por módulo, carpetas por feature y
+  requests por escenario Given/When/Then. Usar environments para URL y valores
+  de prueba; no incluir credenciales o tokens reales exportados.
+- Coordinar con cada responsable los escenarios, datos y criterios de
+  aceptación. Ejecutar las colecciones y registrar resultados.
+- Completar la validación del issue #18 según las comprobaciones acordadas.
+
+ACUERDOS Y TRABAJO DE TODO EL EQUIPO
+
+- Cada integrante configura su entorno local y comprende el módulo y las
+  features que tiene asignadas.
+- Antes de cambiar relaciones ORM, acordar ownership y contratos entre los
+  módulos implicados. No eliminar FK/M2M ni sustituirlas por IDs sin plan de
+  migración, integridad, compatibilidad y pruebas.
+- Para BDD, cada responsable aporta escenarios de sus features: Given
+  (precondiciones), When (acción/endpoint) y Then (resultado verificable).
+  Cristhianepcc coordina la colección según el Kanban actual; JPostigo48
+  contribuye como responsable de APIs y OpenAPI. Si el equipo desea que
+  JPostigo48 sea también líder de BDD, actualicen el responsable del issue #35.
+- Ejecutar pruebas unitarias/funcionales relevantes y pruebas de API en Postman.
+  Cuando cambien contratos o comportamiento, actualizar las pruebas.
+- Trabajar en la rama development mediante el flujo acordado por el equipo.
+  Usar commits descriptivos que referencien el issue, por ejemplo:
+  "refactor: definir contrato de configuración. Fix #27".
+- Crear/actualizar Pull Requests, revisar e integrar cambios. Actualizar el
+  estado del Project y cerrar issues solo cuando el trabajo esté integrado y
+  sus criterios de aceptación hayan sido verificados.
+- Mantener evidencia de issues, commits/PR, pruebas ejecutadas y contrato
+  OpenAPI validado para la entrega.
+- Completar Duracion y etiquetas design smell / architectural smell en las
+  tareas que correspondan. Estimar con el equipo; no deducir horas sin acuerdo.
+
+ENTREGABLES PARA CERRAR LA PRACTICA
+
+1. Kanban actualizado con tareas asignadas, etiquetas, duración, estado e
+   issues correspondientes.
+2. Tabla de design/architectural smells con módulo, responsable, prioridad y
+   estrategia de rediseño; separar los hallazgos Sonar de los estructurales DDD
+   cuando su naturaleza sea distinta.
+3. Context Map y contratos entre los módulos acordados.
+4. Cambios incrementales de rediseño integrados y pruebas aprobadas.
+5. Colecciones y environments Postman con escenarios BDD ejecutables para las
+   APIs/features elegidas.
+6. API REST/JSON y autenticación acordada implementadas y verificadas.
+7. Documento OpenAPI 3.0 en YAML, consistente con las APIs y validado en
+   Swagger Editor.
+8. Evidencia de ejecución, issues, commits y Pull Requests enlazados.
+
+ISSUES DEL KANBAN DE REFERENCIA
+
+#25 DDD-06   #26 DDD-02   #27 DDD-03   #28 DDD-04   #29 DDD-01
+#30 DDD-05   #31 DDD-07   #32 DDD-08   #33 DDD-09
+#34 API-01   #35 BDD-01   #36 DOC-01
+
+Fuentes: Pr8_redesign.md, exportación del Kanban y Tabla.tsv compartidos por el
+equipo. Las asignaciones reflejan el Kanban exportado como referencia; si el
+Project cambia, actualizar este resumen para mantenerlo sincronizado.

@@ -1,0 +1,451 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797198523693,196,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,7,0,1
+1797198523454,435,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,39,0,31
+1797198523693,7,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,7,0,1
+1797198523454,47,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,39,0,31
+1797198523701,188,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,188
+1797198523502,387,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,387
+1797198523894,13,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,5,0,0
+1797198523894,13,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,6,0,0
+1797198523894,5,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,5,0,0
+1797198523894,6,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,6,0,0
+1797198523899,8,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,8
+1797198523901,6,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,6
+1797198523909,12,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,0
+1797198523909,4,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,0
+1797198523914,7,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,7
+1797198523909,17,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523909,4,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523914,12,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,12
+1797198523923,14,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523923,4,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523927,10,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,10
+1797198523928,13,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,5,0,2
+1797198523928,5,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,5,0,2
+1797198523933,8,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,7
+1797198523938,13,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198523938,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198523942,9,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,9
+1797198523942,11,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523942,4,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523946,7,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,7
+1797198523956,10,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,2
+1797198523956,4,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,2
+1797198523961,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198523954,14,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198523954,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198523957,11,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,11
+1797198523969,10,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523969,4,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523973,6,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,6
+1797198523969,15,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523969,5,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523974,10,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,10
+1797198523981,15,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,5,0,1
+1797198523981,5,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,5,0,1
+1797198523987,9,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,9
+1797198523985,14,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523985,4,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,1
+1797198523989,10,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,10
+1797198523997,14,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,7,0,3
+1797198523997,7,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,7,0,3
+1797198524004,7,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,7
+1797198524000,11,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,5,0,1
+1797198524000,5,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,5,0,1
+1797198524005,6,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,6
+1797198524012,12,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,6,0,1
+1797198524012,6,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-1",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,6,0,1
+1797198524018,6,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-1",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,6
+1797198524012,13,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,6,0,1
+1797198524012,6,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-2",text,true,,330,140,2,2,http://conecta-ci-app-7:8000/api/v1/inicio/,6,0,1
+1797198524018,7,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-2",text,false,,3224,0,2,2,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,7
+1797198524095,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524095,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524098,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524104,6,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524104,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524106,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524111,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524111,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524114,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524119,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524119,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524122,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524127,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524127,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524130,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524135,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524135,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524139,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524144,9,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,4,0,0
+1797198524144,4,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,4,0,0
+1797198524148,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524153,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524153,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524156,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524161,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,0
+1797198524161,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,0
+1797198524165,3,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,3
+1797198524169,11,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524169,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-3",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524171,9,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-3",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,9
+1797198524492,9,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524492,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524495,6,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,6
+1797198524502,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,0
+1797198524502,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,0
+1797198524505,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524510,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524510,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524513,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524519,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524519,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524522,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524527,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524527,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524530,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524536,6,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,1,0,0
+1797198524536,1,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,1,0,0
+1797198524538,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524543,9,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524543,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524545,7,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,7
+1797198524553,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524553,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524555,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524561,9,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,0
+1797198524561,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,0
+1797198524565,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524571,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524571,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-4",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524574,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-4",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524894,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524894,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524898,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524902,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524902,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524905,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524910,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524910,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524912,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524918,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524918,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524921,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524927,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524927,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524929,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524935,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524935,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,1
+1797198524938,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524943,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524943,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524945,6,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,6
+1797198524952,6,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524952,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524954,4,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,4
+1797198524959,7,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524959,2,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,2,0,0
+1797198524961,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
+1797198524967,8,GET inicio API,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: javax.net.ssl.SSLException]]]
+
+****** comparison: [[[200                                               ]]]
+
+/",3554,140,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524967,3,GET inicio API-0,301,Moved Permanently,"5 usuarios, 10 solicitudes cada uno 1-5",text,true,,330,140,1,1,http://conecta-ci-app-7:8000/api/v1/inicio/,3,0,1
+1797198524970,5,GET inicio API-1,Non HTTP response code: javax.net.ssl.SSLException,Non HTTP response message: Unsupported or unrecognized SSL message,"5 usuarios, 10 solicitudes cada uno 1-5",text,false,,3224,0,1,1,https://conecta-ci-app-7:8000/api/v1/inicio/,0,0,5
