@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="332" viewBox="0 0 916 332" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Casos de uso del producto</title>
+  <desc id="descripcion">Tres actores se asocian a los casos de uso del sistema. El destino externo queda fuera de CONECTA UNSA. Especificaciones y contratos REST.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 332"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 332"/>
+  <defs>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+  </defs>
+  <rect x="171" y="14" width="566" height="305" rx="9" fill="none" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="184" y="37" font-size="15" font-weight="600" text-anchor="start" fill="var(--blue)">CONECTA UNSA</text>
+  <circle cx="56" cy="65" r="7" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+  <path d="M56 72v21m-14 -13h28m-14 13-12 13m12 -13 12 13" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="126" font-size="14" font-weight="600" text-anchor="middle" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Talento</text>
+  <path d="M70 80H151V60H643" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269 60V73" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="269" cy="95" rx="83" ry="22" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="269" y="91" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Gestionar perfil y</text>
+  <text x="269" y="110" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">credenciales</text>
+  <path d="M456 60V73" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="456" cy="95" rx="83" ry="22" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="456" y="91" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Explorar y</text>
+  <text x="456" y="110" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">guardar ofertas</text>
+  <path d="M643 60V73" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="643" cy="95" rx="83" ry="22" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="643" y="91" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Obtener medio de</text>
+  <text x="643" y="110" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">postulación</text>
+  <circle cx="56" cy="153" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
+  <path d="M56 160v21m-14 -13h28m-14 13-12 13m12 -13 12 13" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="214" font-size="14" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Reclutador</text>
+  <path d="M70 168H151V148H643" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269 148V161" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="269" cy="183" rx="83" ry="22" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="269" y="188" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Registrar empresa</text>
+  <path d="M456 148V161" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="456" cy="183" rx="83" ry="22" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="456" y="179" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Enviar y corregir</text>
+  <text x="456" y="198" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">convocatoria</text>
+  <path d="M643 148V161" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="643" cy="183" rx="83" ry="22" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="643" y="179" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Consultar</text>
+  <text x="643" y="198" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">métricas</text>
+  <circle cx="56" cy="241" r="7" fill="none" stroke="var(--wine)" stroke-width="1.5"/>
+  <path d="M56 248v21m-14 -13h28m-14 13-12 13m12 -13 12 13" fill="none" stroke="var(--wine)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="302" font-size="14" font-weight="600" text-anchor="middle" fill="var(--wine)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Administración</text>
+  <path d="M70 256H151V236H643" fill="none" stroke="var(--wine)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269 236V249" fill="none" stroke="var(--wine)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="269" cy="271" rx="83" ry="22" fill="var(--wine-soft)" stroke="var(--wine-line)" stroke-width="1"/>
+  <text x="269" y="276" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Revisar alertas</text>
+  <path d="M456 236V249" fill="none" stroke="var(--wine)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="456" cy="271" rx="83" ry="22" fill="var(--wine-soft)" stroke="var(--wine-line)" stroke-width="1"/>
+  <text x="456" y="267" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Decidir</text>
+  <text x="456" y="286" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">moderación</text>
+  <path d="M643 236V249" fill="none" stroke="var(--wine)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="643" cy="271" rx="83" ry="22" fill="var(--wine-soft)" stroke="var(--wine-line)" stroke-width="1"/>
+  <text x="643" y="267" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">Difundir</text>
+  <text x="643" y="286" font-size="15" font-weight="400" text-anchor="middle" fill="var(--fg)">comunicados</text>
+  <path d="M726 95 H759" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)" stroke-dasharray="4 5"/>
+  <rect x="760" y="62" width="144" height="100" rx="7" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="772" y="85" font-size="16" font-weight="600" text-anchor="start" fill="var(--gray)">Destino</text>
+  <text x="772" y="104" font-size="16" font-weight="600" text-anchor="start" fill="var(--gray)">externo</text>
+  <text x="772" y="126" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Portal o correo</text>
+  <text x="772" y="145" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">del empleador.</text>
+</svg>

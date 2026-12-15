@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="222" viewBox="0 0 916 222" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Estrategia de verificación</title>
+  <desc id="descripcion">Los controles se complementan por alcance y por tipo de evidencia. Fuentes: pytest.ini · scripts/tasks.sh · Jenkinsfile</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 222"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 222"/>
+  <rect x="307" y="17" width="1" height="97" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="609" y="17" width="1" height="97" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="20" y="38" font-size="18" font-weight="600" text-anchor="start" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Políticas y contratos</text>
+  <text x="20" y="61" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">pytest y unittest prueban reglas,</text>
+  <text x="20" y="82" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">integraciones y límites entre</text>
+  <text x="20" y="103" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">contextos.</text>
+  <text x="322" y="38" font-size="18" font-weight="600" text-anchor="start" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">API y aceptación</text>
+  <text x="322" y="61" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">DRF, Gherkin, Postman y</text>
+  <text x="322" y="82" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Newman comprueban contrato y</text>
+  <text x="322" y="103" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">casos HTTP.</text>
+  <text x="624" y="38" font-size="18" font-weight="600" text-anchor="start" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Experiencia</text>
+  <text x="624" y="61" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Selenium recorre flujos, revisa</text>
+  <text x="624" y="82" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">paridad y prueba otro origen.</text>
+  <rect x="12" y="122" width="439" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="458" y="132" width="1" height="76" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="465" y="122" width="439" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="20" y="153" font-size="18" font-weight="600" text-anchor="start" fill="var(--purple)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Calidad estática</text>
+  <text x="20" y="176" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Coverage aporta ejecución. SonarQube analiza</text>
+  <text x="20" y="197" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">reglas y métricas.</text>
+  <text x="473" y="153" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Pruebas dinámicas</text>
+  <text x="473" y="176" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">JMeter mide carga básica. ZAP Baseline analiza</text>
+  <text x="473" y="197" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">alertas pasivas.</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="399" viewBox="0 0 960 399" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Ciclo de una convocatoria</title>
+  <desc id="descripcion">Envío, moderación, vigencia y estados terminales. El semáforo puede publicar directamente. Composición y relaciones conservadas del diagrama original.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 960 399"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 960 399"/>
+  <defs>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+    <marker id="f-green" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--green)"/></marker>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+    <marker id="f-red" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--red)"/></marker>
+    <marker id="f-amber" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--amber)"/></marker>
+  </defs>
+  <g transform="translate(0 -136)">
+  <rect x="28" y="209" width="171" height="100" rx="6" fill="var(--panel)" stroke="var(--gray-line)" stroke-width="1" />
+  <rect x="28" y="209" width="6" height="100" rx="3" fill="var(--gray)" stroke="none" stroke-width="1.5" />
+  <text x="45" y="240" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Borrador</text>
+  <text x="45" y="272" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Captura de datos</text>
+  <rect x="291" y="209" width="166" height="100" rx="6" fill="var(--panel)" stroke="var(--amber-line)" stroke-width="1" />
+  <rect x="291" y="209" width="6" height="100" rx="3" fill="var(--amber)" stroke="none" stroke-width="1.5" />
+  <text x="308" y="240" font-size="18" font-weight="600" text-anchor="start" fill="var(--amber)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Pendiente</text>
+  <text x="308" y="272" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Revisión</text>
+  <text x="308" y="294" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">humana</text>
+  <rect x="568" y="209" width="167" height="100" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="568" y="209" width="6" height="100" rx="3" fill="var(--green)" stroke="none" stroke-width="1.5" />
+  <text x="585" y="240" font-size="18" font-weight="600" text-anchor="start" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Publicada</text>
+  <text x="585" y="272" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Visible según</text>
+  <text x="585" y="294" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">vigencia</text>
+  <rect x="789" y="209" width="142" height="100" rx="6" fill="var(--panel)" stroke="var(--gray-line)" stroke-width="1" />
+  <rect x="789" y="209" width="6" height="100" rx="3" fill="var(--gray)" stroke="none" stroke-width="1.5" />
+  <text x="806" y="240" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Caducada</text>
+  <text x="806" y="272" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Fin de</text>
+  <text x="806" y="294" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">vigencia</text>
+  <rect x="291" y="383" width="166" height="100" rx="6" fill="var(--panel)" stroke="var(--red-line)" stroke-width="1" />
+  <rect x="291" y="383" width="6" height="100" rx="3" fill="var(--red)" stroke="none" stroke-width="1.5" />
+  <text x="308" y="414" font-size="18" font-weight="600" text-anchor="start" fill="var(--red)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Observada</text>
+  <text x="308" y="446" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Admite</text>
+  <text x="308" y="468" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">corrección</text>
+  <rect x="568" y="383" width="167" height="100" rx="6" fill="var(--panel)" stroke="var(--gray-line)" stroke-width="1" />
+  <rect x="568" y="383" width="6" height="100" rx="3" fill="var(--gray)" stroke="none" stroke-width="1.5" />
+  <text x="585" y="414" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Rechazada</text>
+  <text x="585" y="446" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Estado terminal</text>
+  <polyline points="199,246 291,246" fill="none" stroke="var(--amber)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-amber)" />
+  <polyline points="457,246 568,246" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)" />
+  <polyline points="736,246 789,246" fill="none" stroke="var(--gray)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)" />
+  <polyline points="110,209 110,160 651,160 651,209" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)" />
+  <polyline points="330,309 330,383" fill="none" stroke="var(--red)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-red)" />
+  <polyline points="416,383 416,309" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)" />
+  <polyline points="457,281 528,281 528,414 568,414" fill="none" stroke="var(--gray)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)" />
+  <polyline points="625,309 625,365 457,365 457,394" fill="none" stroke="var(--red)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-red)" />
+  <polyline points="457,458 568,458" fill="none" stroke="var(--gray)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)" />
+  <rect x="213.125" y="219" width="65.75" height="21" rx="6" fill="var(--amber-soft)" stroke="var(--amber-line)" stroke-width="1" />
+  <text x="246" y="233" font-size="14" font-weight="600" text-anchor="middle" fill="var(--amber)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">enviar</text>
+  <rect x="471.8125" y="219" width="78.375" height="21" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1" />
+  <text x="511" y="233" font-size="14" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">aprobar</text>
+  <rect x="730.8046875" y="266" width="62.390625" height="21" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1" />
+  <text x="762" y="280" font-size="14" font-weight="600" text-anchor="middle" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">vence</text>
+  <rect x="126.1328125" y="145" width="509.734375" height="22" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1" />
+  <text x="381" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">envío automático: empresa verificada, ≥80 % y sin alertas</text>
+  <rect x="274.0703125" y="330" width="85.859375" height="21" rx="6" fill="var(--red-soft)" stroke="var(--red-line)" stroke-width="1" />
+  <text x="317" y="344" font-size="14" font-weight="600" text-anchor="middle" fill="var(--red)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">observar</text>
+  <rect x="383.921875" y="330" width="82.15625" height="21" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1" />
+  <text x="425" y="344" font-size="14" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">reenviar</text>
+  <rect x="572.0703125" y="339" width="85.859375" height="21" rx="6" fill="var(--red-soft)" stroke="var(--red-line)" stroke-width="1" />
+  <text x="615" y="353" font-size="14" font-weight="600" text-anchor="middle" fill="var(--red)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">observar</text>
+  <rect x="470.6796875" y="446" width="84.640625" height="21" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1" />
+  <text x="513" y="460" font-size="14" font-weight="600" text-anchor="middle" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">rechazar</text>
+  <rect x="477.6796875" y="297" width="84.640625" height="21" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1" />
+  <text x="520" y="311" font-size="14" font-weight="600" text-anchor="middle" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">rechazar</text>
+  <text x="29" y="517" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">El reenvío vuelve a evaluar el semáforo. La aprobación manual parte de pendiente.</text>
+  </g>
+</svg>

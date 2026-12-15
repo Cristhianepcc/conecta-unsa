@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="305" viewBox="0 0 916 305" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">De relaciones ORM a IDs</title>
+  <desc id="descripcion">Los IDs cruzan fronteras. PostgreSQL sigue aplicando la integridad física. Fuentes: migraciones Usuarios 0006, Convocatorias 0004 y Notificaciones 0002</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 305"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 305"/>
+  <rect x="213" y="9" width="333" height="32" rx="5" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="224" y="31" font-size="16" font-weight="600" text-anchor="start" fill="var(--gray)">Representación ORM anterior</text>
+  <rect x="562" y="9" width="342" height="32" rx="5" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="573" y="31" font-size="16" font-weight="600" text-anchor="start" fill="var(--teal)">Representación actual</text>
+  <text x="19" y="71" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Usuarios →</text>
+  <text x="19" y="92" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Taxonomía</text>
+  <text x="225" y="71" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">FK de carrera y M2M de carreras</text>
+  <text x="225" y="92" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">extra.</text>
+  <text x="574" y="71" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round"><tspan class="code">carrera_id</tspan> escalar y CarreraExtra</text>
+  <text x="574" y="92" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">explícita.</text>
+  <rect x="12" y="108" width="892" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="19" y="133" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Convocatorias →</text>
+  <text x="19" y="154" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Empresa</text>
+  <text x="225" y="133" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round"><tspan class="code">Convocatoria.empresa</tspan> como FK.</text>
+  <text x="574" y="133" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round"><tspan class="code">empresa_id</tspan> escalar y FK física</text>
+  <text x="574" y="154" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">conservada.</text>
+  <rect x="12" y="170" width="892" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="19" y="195" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Convocatorias →</text>
+  <text x="19" y="216" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Carrera</text>
+  <text x="225" y="195" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">M2M para carreras objetivo.</text>
+  <text x="574" y="195" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">CarreraObjetivo y <tspan class="code">carrera_id</tspan> escalar.</text>
+  <rect x="12" y="232" width="892" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="19" y="257" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Avisos →</text>
+  <text x="19" y="278" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Convocatorias</text>
+  <text x="225" y="257" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">M2M de convocatorias enviadas.</text>
+  <text x="574" y="257" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">ConvocatoriaEnviada registra resumen</text>
+  <text x="574" y="278" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">y <tspan class="code">convocatoria_id</tspan>.</text>
+  <rect x="12" y="294" width="892" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+</svg>

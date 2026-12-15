@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="233" viewBox="0 0 916 233" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Volúmenes de despliegue</title>
+  <desc id="descripcion">Los volúmenes se conservan al sustituir la aplicación y durante la limpieza de recursos temporales. PostgreSQL monta datos y Gunicorn monta medios y estáticos. Jenkinsfile · DEPLOY_DB_VOLUME, DEPLOY_MEDIA_VOLUME y DEPLOY_STATIC_VOLUME.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 233"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 233"/>
+  <defs>
+    <marker id="f-blue" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--blue)"/></marker>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+  </defs>
+  <text x="12" y="25" font-size="15" font-weight="600" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Contenedor</text>
+  <text x="344" y="25" font-size="15" font-weight="600" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Volumen persistente</text>
+  <text x="596" y="25" font-size="15" font-weight="600" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Ruta de montaje</text>
+  <rect x="12" y="49" width="216" height="59" rx="7" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <path transform="translate(25 68) scale(0.9166666666666666)" d="M4 6c0-4 16-4 16 0s-16 4-16 0Zm0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0" fill="none" stroke="var(--gray)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="59" y="85" font-size="17" font-weight="600" text-anchor="start" fill="var(--gray)">PostgreSQL</text>
+  <rect x="12" y="125" width="216" height="59" rx="7" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <path transform="translate(25 144) scale(0.9166666666666666)" d="M2 14h19m-17 0V9h5v5m0-5V5h5v9m0-5h5v5m-17 2c3 7 15 3 18-1" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="59" y="161" font-size="17" font-weight="600" text-anchor="start" fill="var(--blue)">Aplicación demo</text>
+  <rect x="343" y="53" width="222" height="38" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="354" y="78" font-size="16" font-weight="600" text-anchor="start" fill="var(--gray)" class="code">local-db-data</text>
+  <text x="597" y="78" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">/var/lib/postgresql/data</text>
+  <rect x="343" y="124" width="222" height="38" rx="6" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="354" y="149" font-size="16" font-weight="600" text-anchor="start" fill="var(--blue)" class="code">local-media</text>
+  <text x="597" y="149" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">/app/media</text>
+  <rect x="343" y="183" width="222" height="38" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="354" y="208" font-size="16" font-weight="600" text-anchor="start" fill="var(--teal)" class="code">local-static</text>
+  <text x="597" y="208" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">/app/staticfiles</text>
+  <path d="M228 72 H342" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <path d="M228 143 H342" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-blue)"/>
+  <path d="M264 143 V192 Q264 202 273 202 H342" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+</svg>

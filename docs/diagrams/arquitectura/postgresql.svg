@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="187" viewBox="0 0 916 187" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Propiedad de datos y base compartida</title>
+  <desc id="descripcion">Usuarios posee perfiles. Empresas posee empresas. Convocatorias posee ofertas. El código local usa el ORM y cruza contextos por referencias ID. PostgreSQL aplica restricciones físicas. Modelos de apps, migraciones y Compose.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 187"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 187"/>
+  <defs>
+    <marker id="f-green" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--green)"/></marker>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+  </defs>
+  <rect x="12" y="14" width="276" height="158" rx="9" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="25" y="37" font-size="15" font-weight="600" text-anchor="start" fill="var(--green)">Tablas de dominio</text>
+  <text x="28" y="68" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Usuarios</text>
+  <text x="183" y="68" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">perfiles</text>
+  <rect x="28" y="78" width="242" height="1" rx="0" fill="var(--green-line)" stroke="none" stroke-width="1"/>
+  <text x="28" y="101" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Empresas</text>
+  <text x="183" y="101" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">empresas</text>
+  <rect x="28" y="111" width="242" height="1" rx="0" fill="var(--green-line)" stroke="none" stroke-width="1"/>
+  <text x="28" y="134" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Convocatorias</text>
+  <text x="183" y="134" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">ofertas</text>
+  <rect x="339" y="55" width="242" height="82" rx="7" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <path transform="translate(351 66) scale(0.8333333333333334)" d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" fill="none" stroke="var(--gray)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="379" y="78" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)">Django ORM</text>
+  <text x="351" y="102" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">Modelos por contexto. Los</text>
+  <text x="351" y="123" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">IDs cruzan fronteras.</text>
+  <rect x="635" y="39" width="269" height="114" rx="7" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <path transform="translate(647 50) scale(0.8333333333333334)" d="M4 6c0-4 16-4 16 0s-16 4-16 0Zm0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0" fill="none" stroke="var(--gray)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="675" y="62" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)">PostgreSQL</text>
+  <text x="647" y="86" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">FK físicas, unicidad, <tspan class="code">pg_trgm</tspan> y</text>
+  <text x="647" y="107" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">transacciones locales.</text>
+  <path d="M288 93 H338" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)"/>
+  <path d="M581 93 H634" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+</svg>

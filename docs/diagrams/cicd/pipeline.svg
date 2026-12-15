@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="425" viewBox="0 0 916 425" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Pipeline Jenkins</title>
+  <desc id="descripcion">Doce etapas ordenadas como en el Jenkinsfile. Si Quality Gate falla o agota el tiempo, se omite el despliegue. Post siempre limpia recursos y publica las evidencias disponibles. Jenkinsfile · checkout, pruebas, análisis y despliegue.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 425"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 425"/>
+  <defs>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+    <marker id="f-red" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--red)"/></marker>
+  </defs>
+  <rect x="12" y="16" width="208" height="80" rx="7" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="24" y="39" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code">01</text>
+  <text x="55" y="39" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Checkout</text>
+  <text x="24" y="62" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Obtiene la revisión SCM.</text>
+  <path d="M220 56 H239" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="240" y="16" width="208" height="80" rx="7" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="252" y="39" font-size="14" font-weight="600" text-anchor="start" fill="var(--gray)" class="code">02</text>
+  <text x="283" y="39" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Construcción</text>
+  <text x="252" y="62" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Crea la imagen del</text>
+  <text x="252" y="79" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">build.</text>
+  <path d="M448 56 H467" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="468" y="16" width="208" height="80" rx="7" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="480" y="39" font-size="14" font-weight="600" text-anchor="start" fill="var(--gray)" class="code">03</text>
+  <text x="511" y="39" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Base de datos</text>
+  <text x="480" y="62" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Inicia PostgreSQL</text>
+  <text x="480" y="79" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">temporal.</text>
+  <path d="M676 56 H695" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="696" y="16" width="208" height="80" rx="7" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="708" y="39" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">04</text>
+  <text x="739" y="39" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Unitarias y API</text>
+  <text x="708" y="62" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">BDD, suite de apps y</text>
+  <text x="708" y="79" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Newman.</text>
+  <path d="M800 96 V125" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="696" y="126" width="208" height="80" rx="7" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="708" y="149" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">05</text>
+  <text x="739" y="149" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Funcionales</text>
+  <text x="708" y="172" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Selenium en el entorno</text>
+  <text x="708" y="189" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">CI.</text>
+  <path d="M696 166 H677" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="468" y="126" width="208" height="80" rx="7" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="480" y="149" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">06</text>
+  <text x="511" y="149" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Cobertura</text>
+  <text x="480" y="172" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Coverage genera XML y</text>
+  <text x="480" y="189" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">HTML.</text>
+  <path d="M468 166 H449" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="240" y="126" width="208" height="80" rx="7" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="252" y="149" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code">07</text>
+  <text x="283" y="149" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">App efímera</text>
+  <text x="252" y="172" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Migra, arranca y verifica</text>
+  <text x="252" y="189" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">HTTP 200.</text>
+  <path d="M240 166 H221" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="12" y="126" width="208" height="80" rx="7" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="24" y="149" font-size="14" font-weight="600" text-anchor="start" fill="var(--teal)" class="code">08</text>
+  <text x="55" y="149" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">JMeter</text>
+  <text x="24" y="172" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Carga base y validación</text>
+  <text x="24" y="189" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">del JTL.</text>
+  <path d="M116 206 V235" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="12" y="236" width="208" height="80" rx="7" fill="var(--purple-soft)" stroke="var(--purple-line)" stroke-width="1"/>
+  <text x="24" y="259" font-size="14" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">09</text>
+  <text x="55" y="259" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">OWASP ZAP</text>
+  <text x="24" y="282" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Baseline y reportes</text>
+  <text x="24" y="299" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)"><tspan class="code">JSON/HTML.</tspan></text>
+  <path d="M220 276 H239" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="240" y="236" width="208" height="80" rx="7" fill="var(--purple-soft)" stroke="var(--purple-line)" stroke-width="1"/>
+  <text x="252" y="259" font-size="14" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">10</text>
+  <text x="283" y="259" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">SonarQube</text>
+  <text x="252" y="282" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">SonarScanner,</text>
+  <text x="252" y="299" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">cobertura y JUnit.</text>
+  <path d="M448 276 H467" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="468" y="236" width="208" height="80" rx="7" fill="var(--purple-soft)" stroke="var(--purple-line)" stroke-width="1"/>
+  <text x="480" y="259" font-size="14" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">11</text>
+  <text x="511" y="259" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Quality Gate</text>
+  <text x="480" y="282" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Hasta 10 min. OK</text>
+  <text x="480" y="299" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">permite desplegar.</text>
+  <path d="M676 276 H695" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="696" y="236" width="208" height="80" rx="7" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="708" y="259" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">12</text>
+  <text x="739" y="259" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)">Despliegue</text>
+  <text x="708" y="282" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Actualiza la demo en el</text>
+  <text x="708" y="299" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">puerto 8001.</text>
+  <path d="M572 316 V369" fill="none" stroke="var(--red)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-red)" stroke-dasharray="4 5"/>
+  <text x="561" y="344" font-size="14" font-weight="400" text-anchor="end" fill="var(--red)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Fallo o timeout</text>
+  <path d="M800 316 V369" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="12" y="370" width="892" height="43" rx="7" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="24" y="396" font-size="16" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">post always</text>
+  <text x="148" y="396" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Limpieza de recursos temporales · JUnit · artefactos de JMeter y ZAP</text>
+</svg>

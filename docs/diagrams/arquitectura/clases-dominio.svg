@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="353" viewBox="0 0 960 353" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">UML · Modelo de dominio</title>
+  <desc id="descripcion">Entidades principales y proyecciones que cruzan fronteras. Composición y relaciones conservadas del diagrama original.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 960 353"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 960 353"/>
+  <defs>
+    <marker id="f-blue" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--blue)"/></marker>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+  </defs>
+  <g transform="translate(0 -135)">
+  <rect x="28" y="147" width="234" height="127" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="29" y="148" width="232" height="46" rx="4" fill="var(--teal-soft)" stroke="none" stroke-width="1.5" />
+  <text x="145" y="160" font-size="12" font-weight="400" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«entidad»</text>
+  <text x="145" y="182" font-size="18" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Empresa</text>
+  <text x="39" y="214" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">id</text>
+  <text x="39" y="236" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">ruc</text>
+  <text x="39" y="258" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">estado</text>
+  <rect x="363" y="147" width="234" height="127" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="364" y="148" width="232" height="46" rx="4" fill="var(--green-soft)" stroke="none" stroke-width="1.5" />
+  <text x="480" y="160" font-size="12" font-weight="400" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«entidad»</text>
+  <text x="480" y="182" font-size="18" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Convocatoria</text>
+  <text x="374" y="214" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">id</text>
+  <text x="374" y="236" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">empresa_id</text>
+  <text x="374" y="258" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">estado</text>
+  <rect x="698" y="147" width="234" height="127" rx="6" fill="var(--panel)" stroke="var(--blue-line)" stroke-width="1" />
+  <rect x="699" y="148" width="232" height="46" rx="4" fill="var(--blue-soft)" stroke="none" stroke-width="1.5" />
+  <text x="815" y="160" font-size="12" font-weight="400" text-anchor="middle" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«DTO»</text>
+  <text x="815" y="182" font-size="18" font-weight="600" text-anchor="middle" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">FichaConvocatoria</text>
+  <text x="709" y="214" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">id</text>
+  <text x="709" y="236" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">carreras_ids</text>
+  <text x="709" y="258" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">transparencia_pct</text>
+  <rect x="28" y="345" width="234" height="127" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="29" y="346" width="232" height="46" rx="4" fill="var(--teal-soft)" stroke="none" stroke-width="1.5" />
+  <text x="145" y="358" font-size="12" font-weight="400" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«entidad»</text>
+  <text x="145" y="380" font-size="18" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">PerfilTalento</text>
+  <text x="39" y="412" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">id</text>
+  <text x="39" y="434" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">carrera_id</text>
+  <text x="39" y="456" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">estado_academico</text>
+  <rect x="363" y="345" width="234" height="127" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="364" y="346" width="232" height="46" rx="4" fill="var(--teal-soft)" stroke="none" stroke-width="1.5" />
+  <text x="480" y="358" font-size="12" font-weight="400" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«entidad»</text>
+  <text x="480" y="380" font-size="18" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Notificacion</text>
+  <text x="374" y="412" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">id</text>
+  <text x="374" y="434" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">usuario_id</text>
+  <text x="374" y="456" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">leido</text>
+  <rect x="698" y="345" width="234" height="127" rx="6" fill="var(--panel)" stroke="var(--blue-line)" stroke-width="1" />
+  <rect x="699" y="346" width="232" height="46" rx="4" fill="var(--blue-soft)" stroke="none" stroke-width="1.5" />
+  <text x="815" y="358" font-size="12" font-weight="400" text-anchor="middle" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«DTO»</text>
+  <text x="815" y="380" font-size="18" font-weight="600" text-anchor="middle" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Recomendacion</text>
+  <text x="709" y="412" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">convocatoria: Ficha…</text>
+  <text x="709" y="434" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">puntaje</text>
+  <text x="709" y="456" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">match</text>
+  <polyline points="363,208 262,208" fill="none" stroke="var(--gray)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)" stroke-dasharray="6 5" />
+  <rect x="267.3828125" y="180" width="93.234375" height="19" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1" />
+  <text x="314" y="192" font-size="12" font-weight="600" text-anchor="middle" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round"><tspan class="code">empresa_id</tspan></text>
+  <polyline points="597,208 698,208" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-blue)" stroke-dasharray="6 5" />
+  <rect x="609.1640625" y="180" width="75.671875" height="19" rx="6" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1" />
+  <text x="647" y="192" font-size="12" font-weight="600" text-anchor="middle" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">proyecta</text>
+  <polyline points="815,345 815,274" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-blue)" />
+  <rect x="822.421875" y="302" width="61.15625" height="19" rx="6" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1" />
+  <text x="853" y="314" font-size="12" font-weight="600" text-anchor="middle" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1 ficha</text>
+  <polyline points="145,345 145,308 815,308" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)" stroke-dasharray="6 5" />
+  <rect x="311.8125" y="295" width="210.375" height="19" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1" />
+  <text x="417" y="307" font-size="12" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">perfil aporta datos al cálculo</text>
+  </g>
+</svg>

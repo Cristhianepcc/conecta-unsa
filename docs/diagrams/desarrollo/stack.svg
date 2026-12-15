@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="222" viewBox="0 0 916 222" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Stack tecnológico verificado</title>
+  <desc id="descripcion">Versiones fijadas por el proyecto y por el entorno de construcción. Fuentes: Dockerfile · requirements.txt · frontend/index.html · Jenkinsfile</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 222"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 222"/>
+  <rect x="307" y="17" width="1" height="76" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="609" y="17" width="1" height="76" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <path transform="translate(19.0 21) scale(0.75)" d="M3 4h18v16H3zm0 5h18M6 7h1" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="45" y="38" font-size="18" font-weight="600" text-anchor="start" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">HTML · CSS · JS</text>
+  <text x="20" y="61" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Tailwind 3.4.17 · Alpine 3.17.6 ·</text>
+  <text x="20" y="82" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Lucide 1.89.0</text>
+  <path transform="translate(321.0 21) scale(0.75)" d="M7 9V6q0-2 3-2h4q3 0 3 3v4q0 2-3 2h-4q-3 0-3 3v2m10-3v3q0 2-3 2h-3q-3 0-3-2m2-11h1m2 10h1M5 8q-3 3 0 6m14-4q3 0 1 5" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="347" y="38" font-size="18" font-weight="600" text-anchor="start" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Python 3.13.18</text>
+  <text x="322" y="61" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Django 6.0.6 · DRF 3.17.2 ·</text>
+  <text x="322" y="82" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">drf-spectacular 0.30.0</text>
+  <path transform="translate(623.0 21) scale(0.75)" d="M4 6c0-4 16-4 16 0s-16 4-16 0Zm0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0" fill="none" stroke="var(--gray)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="649" y="38" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">PostgreSQL 16.16</text>
+  <text x="624" y="61" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Django ORM · psycopg 3.3.4</text>
+  <rect x="12" y="101" width="288" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="307" y="111" width="1" height="97" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="314" y="101" width="288" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="609" y="111" width="1" height="97" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="616" y="101" width="288" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <path transform="translate(19.0 115) scale(0.75)" d="M6 8v8m0-2c8 0 11-2 11-7M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm11-12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="none" stroke="var(--gray)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="45" y="132" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Git y GitHub</text>
+  <text x="20" y="155" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Ramas temáticas, issues, PR y</text>
+  <text x="20" y="176" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">seguimiento en Projects.</text>
+  <path transform="translate(321.0 115) scale(0.75)" d="M2 14h19m-17 0V9h5v5m0-5V5h5v9m0-5h5v5m-17 2c3 7 15 3 18-1" fill="none" stroke="var(--gray)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="347" y="132" font-size="18" font-weight="600" text-anchor="start" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Docker y Compose</text>
+  <text x="322" y="155" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Imagen reproducible y servicios</text>
+  <text x="322" y="176" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">locales. Jenkins automatiza</text>
+  <text x="322" y="197" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round"><tspan class="code">CI/CD.</tspan></text>
+  <path transform="translate(623.0 115) scale(0.75)" d="m4 12 5 5L20 6" fill="none" stroke="var(--green)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="649" y="132" font-size="18" font-weight="600" text-anchor="start" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Pruebas y análisis</text>
+  <text x="624" y="155" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">pytest, Selenium, Newman,</text>
+  <text x="624" y="176" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Coverage, SonarQube, JMeter y</text>
+  <text x="624" y="197" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">ZAP.</text>
+</svg>

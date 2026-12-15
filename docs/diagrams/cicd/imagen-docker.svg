@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="177" viewBox="0 0 916 177" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Construcción de la imagen Docker</title>
+  <desc id="descripcion">La etapa Node 24.22.0 instala Newman con npm ci y el lockfile. La etapa Python 3.13.18 instala requirements, Gherkin, Chromium y driver. Docker copia Node y Newman a la imagen Python y añade el código. Dockerfile y Jenkinsfile.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 177"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 177"/>
+  <defs>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+  </defs>
+  <rect x="12" y="12" width="632" height="151" rx="9" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="25" y="35" font-size="15" font-weight="600" text-anchor="start" fill="var(--gray)">Dockerfile · construcción multietapa</text>
+  <rect x="26" y="55" width="257" height="91" rx="7" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <path transform="translate(38 66) scale(0.8333333333333334)" d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="66" y="78" font-size="16" font-weight="600" text-anchor="start" fill="var(--teal)">Node 24.22.0</text>
+  <text x="38" y="100" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">npm ci instala Newman con el</text>
+  <text x="38" y="119" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">lockfile.</text>
+  <rect x="359" y="55" width="269" height="91" rx="7" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <path transform="translate(371 66) scale(0.8333333333333334)" d="M7 9V6q0-2 3-2h4q3 0 3 3v4q0 2-3 2h-4q-3 0-3 3v2m10-3v3q0 2-3 2h-3q-3 0-3-2m2-11h1m2 10h1M5 8q-3 3 0 6m14-4q3 0 1 5" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="399" y="78" font-size="16" font-weight="600" text-anchor="start" fill="var(--blue)">Python 3.13.18</text>
+  <text x="371" y="100" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Instala requisitos, Gherkin y</text>
+  <text x="371" y="119" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Chromium con su driver.</text>
+  <path d="M283 100 H358" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="298.34" y="72" width="45.31" height="18" rx="4" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="0.75"/>
+  <text x="321" y="85" font-size="13" font-weight="600" text-anchor="middle" fill="var(--teal)" class="code">COPY</text>
+  <path d="M628 100 H696" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="698" y="55" width="206" height="91" rx="7" fill="var(--purple-soft)" stroke="var(--purple-line)" stroke-width="1"/>
+  <path transform="translate(710 66) scale(0.8333333333333334)" d="M2 14h19m-17 0V9h5v5m0-5V5h5v9m0-5h5v5m-17 2c3 7 15 3 18-1" fill="none" stroke="var(--purple)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="738" y="78" font-size="16" font-weight="600" text-anchor="start" fill="var(--purple)">Imagen CI</text>
+  <text x="710" y="100" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Incluye el código y se</text>
+  <text x="710" y="119" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">etiqueta por build.</text>
+</svg>

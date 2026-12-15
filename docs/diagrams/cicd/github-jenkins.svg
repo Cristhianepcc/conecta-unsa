@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="172" viewBox="0 0 916 172" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">GitHub y Jenkins</title>
+  <desc id="descripcion">La revisión llega a Jenkins por el SCM del job. El disparador depende de la configuración de la instancia. Fuente: Jenkinsfile · falta evidencia publicada del webhook GitHub y su entrega</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 172"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 172"/>
+  <defs>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+  </defs>
+  <circle cx="26.0" cy="25" r="4.5" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <path d="M32.0 25 H322.0" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <circle cx="328.0" cy="25" r="4.5" fill="var(--purple)" stroke="none" stroke-width="1"/>
+  <path d="M334.0 25 H624.0" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <circle cx="630.0" cy="25" r="4.5" fill="var(--green)" stroke="none" stroke-width="1"/>
+  <path transform="translate(19.0 44) scale(0.75)" d="M6 8v8m0-2c8 0 11-2 11-7M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm11-12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="45" y="61" font-size="18" font-weight="600" text-anchor="start" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Repositorio GitHub</text>
+  <text x="20" y="84" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Rama o PR y revisión</text>
+  <text x="20" y="105" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">seleccionada.</text>
+  <path transform="translate(321.0 44) scale(0.75)" d="m3 20 8-8 2 2-8 8zM15 4l5-2 2 2-2 5-3 1-3-3z" fill="none" stroke="var(--purple)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="347" y="61" font-size="18" font-weight="600" text-anchor="start" fill="var(--purple)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Job Jenkins</text>
+  <text x="322" y="84" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Lee el Jenkinsfile y ejecuta</text>
+  <text x="322" y="105" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">checkout scm.</text>
+  <path transform="translate(623.0 44) scale(0.75)" d="m4 12 5 5L20 6" fill="none" stroke="var(--green)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="649" y="61" font-size="18" font-weight="600" text-anchor="start" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Evidencias</text>
+  <text x="624" y="84" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Jenkins publica resultados y</text>
+  <text x="624" y="105" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">artefactos del build.</text>
+  <rect x="13" y="126" width="890" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="13" y="148" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">La revisión llega a Jenkins por el SCM del job. El disparador depende de la configuración de la instancia.</text>
+</svg>

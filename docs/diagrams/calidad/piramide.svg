@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="271" viewBox="0 0 916 271" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Pirámide de pruebas del proyecto</title>
+  <desc id="descripcion">Distribución conceptual de pruebas de acuerdo a aislamiento y alcance. Suites Django, API, Selenium y Jenkinsfile.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 271"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 271"/>
+  <path d="M292.0 12H624.0L656.0 59H260.0Z" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="458" y="32" font-size="17" font-weight="600" text-anchor="middle" fill="var(--blue)">Funcionales</text>
+  <text x="458" y="51" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)">Selenium · navegación y flujos por rol</text>
+  <path d="M225.0 67H691.0L723.0 114H193.0Z" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="458" y="87" font-size="17" font-weight="600" text-anchor="middle" fill="var(--blue)">API y aceptación</text>
+  <text x="458" y="106" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)">DRF · Gherkin · Postman · Newman</text>
+  <path d="M160.0 122H756.0L788.0 169H128.0Z" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="458" y="142" font-size="17" font-weight="600" text-anchor="middle" fill="var(--teal)">Integración</text>
+  <text x="458" y="161" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)">Django y PostgreSQL · transacciones y restricciones</text>
+  <path d="M95.0 177H821.0L853.0 224H63.0Z" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="458" y="197" font-size="17" font-weight="600" text-anchor="middle" fill="var(--green)">Reglas unitarias y fronteras</text>
+  <text x="458" y="216" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)">pytest y unittest · políticas, mocking e imports</text>
+  <text x="458" y="255" font-size="16" font-weight="400" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">JMeter, ZAP y SonarQube complementan la verificación desde el pipeline.</text>
+</svg>

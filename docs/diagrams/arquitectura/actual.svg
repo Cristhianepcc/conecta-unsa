@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="258" viewBox="0 0 916 258" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Monolito modular y REST</title>
+  <desc id="descripcion">La SPA consume REST por HTTP. Django despliega siete contextos en el mismo proceso. API puede usar casos de uso directos o la capa de composición; PostgreSQL soporta transacciones locales. Frontend, API, apps y Compose.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 258"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 258"/>
+  <defs>
+    <marker id="f-blue" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--blue)"/></marker>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+    <marker id="f-purple" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--purple)"/></marker>
+  </defs>
+  <rect x="216" y="12" width="488" height="234" rx="9" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="229" y="35" font-size="15" font-weight="600" text-anchor="start" fill="var(--gray)">Un despliegue Django</text>
+  <rect x="12" y="84" width="167" height="96" rx="7" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="24" y="107" font-size="16" font-weight="600" text-anchor="start" fill="var(--blue)">Frontend</text>
+  <text x="24" y="129" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">SPA en / o en otro</text>
+  <text x="24" y="148" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">origen.</text>
+  <rect x="232" y="57" width="194" height="76" rx="7" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="244" y="80" font-size="16" font-weight="600" text-anchor="start" fill="var(--blue)">API REST v1</text>
+  <text x="244" y="102" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">DRF valida y</text>
+  <text x="244" y="121" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">representa HTTP.</text>
+  <rect x="480" y="57" width="208" height="76" rx="7" fill="var(--purple-soft)" stroke="var(--purple-line)" stroke-width="1"/>
+  <text x="492" y="80" font-size="16" font-weight="600" text-anchor="start" fill="var(--purple)">Composición</text>
+  <text x="492" y="102" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Orquesta casos</text>
+  <text x="492" y="121" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">transversales.</text>
+  <rect x="232" y="158" width="456" height="72" rx="7" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="244" y="181" font-size="18" font-weight="600" text-anchor="start" fill="var(--teal)">Contextos de negocio</text>
+  <text x="244" y="205" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">Siete contextos con contratos Python, reglas y</text>
+  <text x="244" y="226" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)">servicios propios.</text>
+  <rect x="741" y="145" width="163" height="94" rx="7" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="753" y="168" font-size="16" font-weight="600" text-anchor="start" fill="var(--gray)">PostgreSQL</text>
+  <text x="753" y="190" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Base compartida</text>
+  <text x="753" y="209" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">y transacciones</text>
+  <text x="753" y="228" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">locales.</text>
+  <path d="M179 117 H193 Q203 117 203 107 V101 Q203 95 210 95 H231" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-blue)"/>
+  <rect x="181.16" y="71" width="47.69" height="19" rx="4" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="0.75"/>
+  <text x="205" y="85" font-size="14" font-weight="600" text-anchor="middle" fill="var(--blue)" class="code">HTTP</text>
+  <path d="M426 95 H479" fill="none" stroke="var(--purple)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-purple)"/>
+  <path d="M329 133 V157" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <path d="M583 133 V157" fill="none" stroke="var(--purple)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-purple)"/>
+  <path d="M688 193 H740" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+</svg>

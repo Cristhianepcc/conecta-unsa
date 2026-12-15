@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="316" viewBox="0 0 916 316" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">OWASP ZAP Baseline · Build #11</title>
+  <desc id="descripcion">Tipos = reglas distintas reportadas. Ocurrencias = suma de instancias agrupadas por riesgo. Fuente: archive/tmp/zap-11.json · ZAP 2.17.1 · archivado en e6f5162</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 316"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 316"/>
+  <rect x="230" y="13" width="12" height="12" rx="3" fill="var(--purple)" stroke="none" stroke-width="1"/>
+  <text x="250" y="24" font-size="15" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Tipos</text>
+  <rect x="312.34" y="13" width="12" height="12" rx="3" fill="var(--amber)" stroke="none" stroke-width="1"/>
+  <text x="332.34" y="24" font-size="15" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Ocurrencias</text>
+  <path d="M230.0 41V242" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="none"/>
+  <text x="230" y="261" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">0</text>
+  <path d="M328.0 41V242" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="328" y="261" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">3</text>
+  <path d="M426.0 41V242" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="426" y="261" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">6</text>
+  <path d="M524.0 41V242" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="524" y="261" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">9</text>
+  <path d="M622.0 41V242" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="622" y="261" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">12</text>
+  <path d="M720.0 41V242" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="720" y="261" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">15</text>
+  <path d="M818.0 41V242" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="818" y="261" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">18</text>
+  <text x="217" y="69" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Alto</text>
+  <text x="238" y="62" font-size="14" font-weight="600" text-anchor="start" fill="var(--purple)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">0</text>
+  <text x="238" y="81" font-size="14" font-weight="600" text-anchor="start" fill="var(--amber)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">0</text>
+  <text x="217" y="118" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Medio</text>
+  <rect x="230" y="99" width="65.33" height="14" rx="3" fill="var(--purple)" stroke="none" stroke-width="1"/>
+  <text x="303.33" y="111" font-size="14" font-weight="600" text-anchor="start" fill="var(--purple)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">2</text>
+  <rect x="230" y="118" width="130.67" height="14" rx="3" fill="var(--amber)" stroke="none" stroke-width="1"/>
+  <text x="368.67" y="130" font-size="14" font-weight="600" text-anchor="start" fill="var(--amber)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">4</text>
+  <text x="217" y="167" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Bajo</text>
+  <rect x="230" y="148" width="130.67" height="14" rx="3" fill="var(--purple)" stroke="none" stroke-width="1"/>
+  <text x="368.67" y="160" font-size="14" font-weight="600" text-anchor="start" fill="var(--purple)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">4</text>
+  <rect x="230" y="167" width="522.67" height="14" rx="3" fill="var(--amber)" stroke="none" stroke-width="1"/>
+  <text x="760.67" y="179" font-size="14" font-weight="600" text-anchor="start" fill="var(--amber)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">16</text>
+  <text x="217" y="216" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Informativo</text>
+  <rect x="230" y="197" width="65.33" height="14" rx="3" fill="var(--purple)" stroke="none" stroke-width="1"/>
+  <text x="303.33" y="209" font-size="14" font-weight="600" text-anchor="start" fill="var(--purple)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">2</text>
+  <rect x="230" y="216" width="228.67" height="14" rx="3" fill="var(--amber)" stroke="none" stroke-width="1"/>
+  <text x="466.67" y="228" font-size="14" font-weight="600" text-anchor="start" fill="var(--amber)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">7</text>
+  <rect x="13" y="271" width="890" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="13" y="293" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Tipos = reglas distintas reportadas. Ocurrencias = suma de instancias agrupadas por riesgo.</text>
+</svg>

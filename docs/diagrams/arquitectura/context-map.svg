@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="549" viewBox="0 0 916 549" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Context Map · C01–C16</title>
+  <desc id="descripcion">Aristas dirigidas del consumidor al proveedor. Integraciones de padrón es una capa anticorrupción. Se agrupan las aristas por consumidor para evitar cruces. Las entradas REST y composición quedan fuera del grafo entre contextos. Contratos internos y grafo permitido por test_arquitectura.py.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 549"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 549"/>
+  <defs>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+    <marker id="f-green" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--green)"/></marker>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+    <marker id="f-purple" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--purple)"/></marker>
+  </defs>
+  <text x="13" y="24" font-size="15" font-weight="600" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Consumidor</text>
+  <text x="244" y="24" font-size="15" font-weight="600" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Contratos públicos hacia el proveedor</text>
+  <rect x="12" y="54" width="191" height="37" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="24" y="78" font-size="16" font-weight="600" text-anchor="start" fill="var(--teal)">Identidad y Talento</text>
+  <path d="M203 72 H219 Q227 72 227 64 V45 H786" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 45 V62" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="244" y="63" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="254" y="83" font-size="14" font-weight="600" text-anchor="start" fill="var(--teal)" class="code">C03</text>
+  <text x="308" y="83" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Configuración</text>
+  <path d="M566 45 V62" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="464" y="63" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="474" y="83" font-size="14" font-weight="600" text-anchor="start" fill="var(--teal)" class="code">C04</text>
+  <text x="528" y="83" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Taxonomía</text>
+  <path d="M786 45 V62" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="684" y="63" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="694" y="83" font-size="14" font-weight="600" text-anchor="start" fill="var(--teal)" class="code">C16</text>
+  <text x="748" y="83" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">ACL de padrón</text>
+  <rect x="12" y="115" width="191" height="37" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="24" y="139" font-size="16" font-weight="600" text-anchor="start" fill="var(--teal)">Empresas</text>
+  <path d="M203 133 H219 Q227 133 227 125 V106 H346" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 106 V123" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="244" y="124" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="254" y="144" font-size="14" font-weight="600" text-anchor="start" fill="var(--teal)" class="code">C05</text>
+  <text x="308" y="144" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Identidad y Talento</text>
+  <rect x="12" y="176" width="191" height="37" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="24" y="200" font-size="16" font-weight="600" text-anchor="start" fill="var(--green)">Convocatorias</text>
+  <path d="M203 194 H219 Q227 194 227 186 V167 H786" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 167 V184" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)"/>
+  <rect x="244" y="185" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="254" y="205" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">C02</text>
+  <text x="308" y="205" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Configuración</text>
+  <path d="M566 167 V184" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)"/>
+  <rect x="464" y="185" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="474" y="205" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">C04</text>
+  <text x="528" y="205" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Taxonomía</text>
+  <path d="M786 167 V184" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)"/>
+  <rect x="684" y="185" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="694" y="205" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">C08</text>
+  <text x="748" y="205" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Empresas</text>
+  <rect x="12" y="237" width="191" height="37" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="24" y="261" font-size="16" font-weight="600" text-anchor="start" fill="var(--green)">Matching</text>
+  <path d="M203 255 H219 Q227 255 227 247 V228 H786" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 228 V245" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)"/>
+  <rect x="244" y="246" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="254" y="266" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">C01</text>
+  <text x="308" y="266" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Configuración</text>
+  <path d="M566 228 V245" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)"/>
+  <rect x="464" y="246" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="474" y="266" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">C06</text>
+  <text x="528" y="266" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Identidad y Talento</text>
+  <path d="M786 228 V245" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)"/>
+  <rect x="684" y="246" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="694" y="266" font-size="14" font-weight="600" text-anchor="start" fill="var(--green)" class="code">C09</text>
+  <text x="748" y="266" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Convocatorias</text>
+  <rect x="12" y="298" width="191" height="37" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="24" y="322" font-size="16" font-weight="600" text-anchor="start" fill="var(--teal)">Notificaciones</text>
+  <path d="M203 316 H219 Q227 316 227 308 V289 H566" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 289 V306" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="244" y="307" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="254" y="327" font-size="14" font-weight="600" text-anchor="start" fill="var(--teal)" class="code">C07</text>
+  <text x="308" y="327" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Identidad y Talento</text>
+  <path d="M566 289 V306" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="464" y="307" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="474" y="327" font-size="14" font-weight="600" text-anchor="start" fill="var(--teal)" class="code">C14</text>
+  <text x="528" y="327" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Matching</text>
+  <rect x="12" y="359" width="191" height="37" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="24" y="383" font-size="16" font-weight="600" text-anchor="start" fill="var(--gray)">ACL de padrón</text>
+  <path d="M203 377 H219 Q227 377 227 369 V350 H346" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 350 V367" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)"/>
+  <rect x="244" y="368" width="208" height="29" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1"/>
+  <text x="254" y="388" font-size="14" font-weight="600" text-anchor="start" fill="var(--gray)" class="code">C04</text>
+  <text x="308" y="388" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Taxonomía</text>
+  <text x="12" y="421" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Configuración operativa y Taxonomía proveen contratos sin consumir otros contextos.</text>
+  <rect x="12" y="438" width="892" height="100" rx="9" fill="var(--purple-soft)" stroke="var(--purple-line)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="25" y="461" font-size="15" font-weight="600" text-anchor="start" fill="var(--purple)">Entradas REST y composición · fuera del grafo de negocio</text>
+  <text x="26" y="483" font-size="15" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">C04</text>
+  <path d="M100 478 h19" fill="none" stroke="var(--purple)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-purple)"/>
+  <text x="131" y="483" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Taxonomía</text>
+  <text x="319" y="483" font-size="15" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">C05</text>
+  <path d="M393 478 h19" fill="none" stroke="var(--purple)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-purple)"/>
+  <text x="424" y="483" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Identidad</text>
+  <text x="612" y="483" font-size="15" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">C08</text>
+  <path d="M686 478 h19" fill="none" stroke="var(--purple)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-purple)"/>
+  <text x="717" y="483" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Empresas</text>
+  <text x="26" y="511" font-size="15" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">C10–C13</text>
+  <path d="M100 506 h19" fill="none" stroke="var(--purple)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-purple)"/>
+  <text x="131" y="511" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Convocatorias</text>
+  <text x="319" y="511" font-size="15" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">C14</text>
+  <path d="M393 506 h19" fill="none" stroke="var(--purple)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-purple)"/>
+  <text x="424" y="511" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Matching</text>
+  <text x="612" y="511" font-size="15" font-weight="600" text-anchor="start" fill="var(--purple)" class="code">C15</text>
+  <path d="M686 506 h19" fill="none" stroke="var(--purple)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-purple)"/>
+  <text x="717" y="511" font-size="15" font-weight="400" text-anchor="start" fill="var(--fg)">Notificaciones</text>
+</svg>

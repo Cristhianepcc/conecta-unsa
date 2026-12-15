@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Ramas e integración</title>
+  <desc id="descripcion">Historial observado y flujo objetivo. El PR #64 tiene dos padres. El commit e6f5162 tiene como único padre a 5083f08. Repositorios locales: git show 69e8620 e6f5162.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 900 260"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 900 260"/>
+  <text x="12" y="45" font-size="17" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">refactor/…</text>
+  <text x="12" y="111" font-size="17" font-weight="600" text-anchor="start" fill="var(--teal)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">development</text>
+  <text x="12" y="178" font-size="17" font-weight="600" text-anchor="start" fill="var(--wine)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">main</text>
+  <path d="M172 40 H354 C405 40 406 106 460 106" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M172 106 H460" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M460 106 H669" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <path d="M669 106 H708 C758 106 758 173 811 173" fill="none" stroke="var(--wine)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="296" cy="40" r="5.9" fill="var(--blue)" stroke="var(--paper)" stroke-width="1.5"/>
+  <text x="296" y="27" font-size="16" font-weight="600" text-anchor="middle" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">22ad595</text>
+  <text x="296" y="63" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Paridad REST</text>
+  <circle cx="295" cy="106" r="5.9" fill="var(--teal)" stroke="var(--paper)" stroke-width="1.5"/>
+  <text x="295" y="93" font-size="16" font-weight="600" text-anchor="middle" fill="var(--teal)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">4b11ab3</text>
+  <text x="295" y="129" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Primer padre del merge</text>
+  <circle cx="460" cy="106" r="5.9" fill="var(--teal)" stroke="var(--paper)" stroke-width="1.5"/>
+  <text x="460" y="93" font-size="16" font-weight="600" text-anchor="middle" fill="var(--teal)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">69e8620</text>
+  <text x="460" y="129" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Merge del PR #64</text>
+  <circle cx="669" cy="106" r="5.9" fill="var(--teal)" stroke="var(--paper)" stroke-width="1.5"/>
+  <text x="669" y="93" font-size="16" font-weight="600" text-anchor="middle" fill="var(--teal)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">5083f08</text>
+  <text x="669" y="129" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Despliegue local</text>
+  <circle cx="811" cy="173" r="5.9" fill="var(--wine)" stroke="var(--paper)" stroke-width="1.5"/>
+  <text x="811" y="160" font-size="16" font-weight="600" text-anchor="middle" fill="var(--wine)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">e6f5162</text>
+  <text x="811" y="196" font-size="15" font-weight="400" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Reportes de CI</text>
+  <text x="560" y="149" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">commits intermedios</text>
+  <text x="733" y="151" font-size="14" font-weight="400" text-anchor="middle" fill="var(--wine)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1 padre</text>
+  <rect x="12" y="216" width="876" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="12" y="246" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Flujo objetivo</text>
+  <text x="172" y="246" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Issue  →  Rama  →  PR revisado  →  development validado  →  main  →  release</text>
+</svg>

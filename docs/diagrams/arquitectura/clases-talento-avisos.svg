@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">UML · Talento y Notificaciones</title>
+  <desc id="descripcion">Cada contexto conserva sus relaciones internas. El historial de envío apunta a la convocatoria por ID. Composición y relaciones conservadas del diagrama original.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 960 364"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 960 364"/>
+  <defs>
+    <marker id="f-gray" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--edge)"/></marker>
+  </defs>
+  <g transform="translate(0 -135)">
+  <rect x="28" y="148" width="244" height="110" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="29" y="149" width="242" height="46" rx="4" fill="var(--teal-soft)" stroke="none" stroke-width="1.5" />
+  <text x="150" y="183" font-size="18" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">PerfilTalento</text>
+  <text x="39" y="215" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">usuario: 1–1</text>
+  <text x="39" y="237" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">carrera_id</text>
+  <rect x="358" y="148" width="244" height="110" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="359" y="149" width="242" height="46" rx="4" fill="var(--teal-soft)" stroke="none" stroke-width="1.5" />
+  <text x="480" y="183" font-size="18" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Credencial</text>
+  <text x="369" y="215" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">perfil: FK</text>
+  <text x="369" y="237" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">tipo, fuente</text>
+  <rect x="688" y="148" width="244" height="110" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="689" y="149" width="242" height="46" rx="4" fill="var(--teal-soft)" stroke="none" stroke-width="1.5" />
+  <text x="810" y="183" font-size="18" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">CarreraExtra</text>
+  <text x="699" y="215" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">perfil: FK</text>
+  <text x="699" y="237" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">carrera_id</text>
+  <rect x="28" y="373" width="244" height="112" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="29" y="374" width="242" height="46" rx="4" fill="var(--green-soft)" stroke="none" stroke-width="1.5" />
+  <text x="150" y="408" font-size="18" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">ResumenSemanalLog</text>
+  <text x="39" y="440" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">usuario: FK</text>
+  <text x="39" y="462" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">ID del resumen</text>
+  <rect x="358" y="373" width="244" height="112" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="359" y="374" width="242" height="46" rx="4" fill="var(--green-soft)" stroke="none" stroke-width="1.5" />
+  <text x="480" y="408" font-size="18" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">ConvocatoriaEnviada</text>
+  <text x="369" y="440" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">resumen: FK</text>
+  <text x="369" y="462" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">convocatoria_id</text>
+  <rect x="688" y="373" width="244" height="112" rx="6" fill="var(--panel)" stroke="var(--gray-line)" stroke-width="1" />
+  <rect x="689" y="374" width="242" height="46" rx="4" fill="var(--gray-soft)" stroke="none" stroke-width="1.5" />
+  <text x="810" y="408" font-size="18" font-weight="600" text-anchor="middle" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Convocatoria</text>
+  <text x="699" y="440" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">id</text>
+  <polyline points="272,205 358,205" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="281.6171875" y="179" width="64.765625" height="20" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1" />
+  <text x="314" y="192" font-size="13" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1 · 0..*</text>
+  <polyline points="149,258 149,299 803,299 803,258" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="315.2578125" y="282" width="279.484375" height="21" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1" />
+  <text x="455" y="296" font-size="14" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1 perfil · 0..* carreras adicionales</text>
+  <polyline points="272,428 358,428" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="281.6171875" y="401" width="64.765625" height="20" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1" />
+  <text x="314" y="414" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1 · 0..*</text>
+  <polyline points="602,428 688,428" fill="none" stroke="var(--gray)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-gray)" stroke-dasharray="6 5" />
+  <rect x="614.5859375" y="401" width="60.828125" height="20" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1" />
+  <text x="645" y="414" font-size="13" font-weight="600" text-anchor="middle" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">por ID</text>
+  </g>
+</svg>

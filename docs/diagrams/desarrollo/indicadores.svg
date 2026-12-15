@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="239" viewBox="0 0 916 239" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Indicadores del proyecto</title>
+  <desc id="descripcion">Inventarios de código y alcance de la regresión visual del frontend único. Base: 5083f08 · OpenAPI, Gherkin, Postman, Context Map y validación del Bloque 13</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 239"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 239"/>
+  <text x="27" y="44" font-size="28" font-weight="600" text-anchor="start" fill="var(--wine)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">7</text>
+  <text x="27" y="67" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Bounded Contexts</text>
+  <text x="27" y="88" font-size="14" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">el padrón es una ACL</text>
+  <rect x="309.33" y="19" width="1" height="74" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="324.33" y="44" font-size="28" font-weight="600" text-anchor="start" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">16</text>
+  <text x="324.33" y="67" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Contratos internos</text>
+  <text x="324.33" y="88" font-size="14" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">familias <tspan class="code">C01</tspan>–<tspan class="code">C16</tspan></text>
+  <rect x="606.67" y="19" width="1" height="74" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="621.67" y="44" font-size="28" font-weight="600" text-anchor="start" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">36</text>
+  <text x="621.67" y="67" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Operaciones REST</text>
+  <text x="621.67" y="88" font-size="14" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">OpenAPI 3.0.3</text>
+  <rect x="24" y="105" width="273.33" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="27" y="138" font-size="28" font-weight="600" text-anchor="start" fill="var(--blue)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">19</text>
+  <text x="27" y="161" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Pantallas</text>
+  <text x="27" y="182" font-size="14" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">móvil y escritorio</text>
+  <rect x="309.33" y="113" width="1" height="74" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="321.33" y="105" width="273.33" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="324.33" y="138" font-size="28" font-weight="600" text-anchor="start" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">76</text>
+  <text x="324.33" y="161" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Escenarios de aceptación</text>
+  <text x="324.33" y="182" font-size="14" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">12 features Gherkin</text>
+  <rect x="606.67" y="113" width="1" height="74" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <rect x="618.67" y="105" width="273.33" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="621.67" y="138" font-size="28" font-weight="600" text-anchor="start" fill="var(--gray)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">8</text>
+  <text x="621.67" y="161" font-size="17" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Colecciones Postman</text>
+  <text x="621.67" y="182" font-size="14" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">suite de aceptación</text>
+  <rect x="13" y="194" width="890" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="13" y="216" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Inventarios de código y alcance de la regresión visual del frontend único.</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="345" viewBox="0 0 960 345" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">UML · Matching</title>
+  <desc id="descripcion">Matching calcula recomendaciones sobre proyecciones con políticas de dominio. Composición y relaciones conservadas del diagrama original.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 960 345"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 960 345"/>
+  <defs>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+    <marker id="f-green" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--green)"/></marker>
+  </defs>
+  <g transform="translate(0 -138)">
+  <rect x="32" y="151" width="254" height="121" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="33" y="152" width="252" height="46" rx="4" fill="var(--teal-soft)" stroke="none" stroke-width="1.5" />
+  <text x="159" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«DTO · <tspan class="code">C06</tspan>»</text>
+  <text x="159" y="186" font-size="18" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">PerfilMatching</text>
+  <text x="43" y="218" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">carrera_id</text>
+  <text x="43" y="240" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">estado_academico</text>
+  <text x="43" y="262" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">tipos_preferidos</text>
+  <rect x="351" y="151" width="258" height="121" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="352" y="152" width="256" height="46" rx="4" fill="var(--green-soft)" stroke="none" stroke-width="1.5" />
+  <text x="480" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«DTO · <tspan class="code">C09</tspan>»</text>
+  <text x="480" y="186" font-size="18" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">FichaConvocatoria</text>
+  <text x="362" y="218" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">id</text>
+  <text x="362" y="240" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">carreras_ids</text>
+  <text x="362" y="262" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">transparencia_pct</text>
+  <rect x="676" y="151" width="254" height="121" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="677" y="152" width="252" height="46" rx="4" fill="var(--green-soft)" stroke="none" stroke-width="1.5" />
+  <text x="803" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«DTO · <tspan class="code">C14</tspan>»</text>
+  <text x="803" y="186" font-size="18" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Recomendacion</text>
+  <text x="687" y="218" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">puntaje</text>
+  <text x="687" y="240" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">match</text>
+  <text x="687" y="262" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">motivos</text>
+  <rect x="676" y="349" width="254" height="121" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="677" y="350" width="252" height="46" rx="4" fill="var(--green-soft)" stroke="none" stroke-width="1.5" />
+  <text x="803" y="362" font-size="12" font-weight="400" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«DTO · <tspan class="code">C14</tspan>»</text>
+  <text x="803" y="384" font-size="18" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Feed</text>
+  <text x="687" y="416" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">items</text>
+  <text x="687" y="438" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">total</text>
+  <text x="687" y="460" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">tipos_presentes</text>
+  <rect x="65" y="349" width="460" height="121" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="65" y="349" width="6" height="121" rx="3" fill="var(--teal)" stroke="none" stroke-width="1.5" />
+  <text x="82" y="380" font-size="21" font-weight="600" text-anchor="start" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Aplicación de Matching</text>
+  <text x="82" y="415" font-size="18" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round"><tspan class="code">feed()</tspan> prepara entradas. Las políticas calculan</text>
+  <text x="82" y="440" font-size="18" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">elegibilidad, puntaje y compatibilidad.</text>
+  <polyline points="147,349 147,272" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)" stroke-dasharray="6 5" />
+  <rect x="148.296875" y="303" width="113.40625" height="20" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1" />
+  <text x="205" y="316" font-size="13" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">consume <tspan class="code">C06</tspan></text>
+  <polyline points="406,349 406,272" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)" stroke-dasharray="6 5" />
+  <rect x="413.296875" y="303" width="113.40625" height="20" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1" />
+  <text x="470" y="316" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">consume <tspan class="code">C09</tspan></text>
+  <polyline points="676,213 609,213" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)" />
+  <rect x="611.53125" y="189" width="64.9375" height="20" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1" />
+  <text x="644" y="202" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1 ficha</text>
+  <polyline points="803,349 803,272" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-green)" />
+  <rect x="714.65625" y="300" width="174.6875" height="20" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1" />
+  <text x="802" y="313" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">0..* recomendaciones</text>
+  <polyline points="525,410 676,410" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)" stroke-dasharray="6 5" />
+  <rect x="560.8046875" y="383" width="82.390625" height="20" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1" />
+  <text x="602" y="396" font-size="13" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">devuelve</text>
+  </g>
+</svg>

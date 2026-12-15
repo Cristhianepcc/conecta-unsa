@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="190" viewBox="0 0 916 190" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Infraestructura de despliegue local</title>
+  <desc id="descripcion">Tras Quality Gate, Jenkins actualiza la demostración en Docker. El host publica loopback 127.0.0.1:8001 hacia Gunicorn en 8000. La aplicación verifica portada y consulta PostgreSQL 16.16 en red persistente. Jenkinsfile · Despliegue local (Docker).</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 190"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 190"/>
+  <defs>
+    <marker id="f-blue" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--blue)"/></marker>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+  </defs>
+  <rect x="12" y="12" width="892" height="164" rx="9" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="25" y="35" font-size="15" font-weight="600" text-anchor="start" fill="var(--gray)">Host Docker</text>
+  <rect x="328" y="44" width="561" height="116" rx="9" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="341" y="67" font-size="15" font-weight="600" text-anchor="start" fill="var(--teal)">Red persistente del despliegue</text>
+  <rect x="28" y="66" width="227" height="75" rx="7" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="40" y="89" font-size="16" font-weight="600" text-anchor="start" fill="var(--blue)">Puerto de demo</text>
+  <text x="40" y="111" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">127.0.0.1:8001</text>
+  <rect x="342" y="82" width="252" height="63" rx="7" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="354" y="105" font-size="16" font-weight="600" text-anchor="start" fill="var(--blue)">Aplicación · 8000</text>
+  <text x="354" y="127" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Gunicorn · portada API</text>
+  <rect x="649" y="82" width="224" height="63" rx="7" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="661" y="105" font-size="16" font-weight="600" text-anchor="start" fill="var(--gray)">PostgreSQL 16.16</text>
+  <text x="661" y="127" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)">Base de datos local</text>
+  <path d="M255 106 H341" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-blue)"/>
+  <path d="M594 114 H648" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="270.34" y="74" width="45.31" height="18" rx="4" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="0.75"/>
+  <text x="293" y="87" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)" class="code">HTTP</text>
+</svg>

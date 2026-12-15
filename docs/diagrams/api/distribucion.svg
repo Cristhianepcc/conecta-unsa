@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="393" viewBox="0 0 916 393" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Operaciones por módulo</title>
+  <desc id="descripcion">36 operaciones sobre 33 rutas de negocio. Recuento por operationId. Fuente: docs/openapi.yaml · método HTTP y ruta</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 393"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 393"/>
+  <path d="M230.0 17V319" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="none"/>
+  <text x="230" y="338" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">0</text>
+  <path d="M347.6 17V319" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="347.6" y="338" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">2</text>
+  <path d="M465.2 17V319" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="465.2" y="338" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">4</text>
+  <path d="M582.8 17V319" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="582.8" y="338" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">6</text>
+  <path d="M700.4 17V319" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="700.4" y="338" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">8</text>
+  <path d="M818.0 17V319" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="818" y="338" font-size="14" font-weight="400" text-anchor="middle" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">10</text>
+  <text x="217" y="40" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Autenticación</text>
+  <rect x="230" y="26" width="294" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="532" y="38" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">5</text>
+  <text x="217" y="73" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Usuarios</text>
+  <rect x="230" y="59" width="470.4" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="708.4" y="71" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">8</text>
+  <text x="217" y="106" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Empresas</text>
+  <rect x="230" y="92" width="235.2" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="473.2" y="104" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">4</text>
+  <text x="217" y="139" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Convocatorias</text>
+  <rect x="230" y="125" width="529.2" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="767.2" y="137" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">9</text>
+  <text x="217" y="172" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Matching</text>
+  <rect x="230" y="158" width="58.8" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="296.8" y="170" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1</text>
+  <text x="217" y="205" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Notificaciones</text>
+  <rect x="230" y="191" width="117.6" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="355.6" y="203" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">2</text>
+  <text x="217" y="238" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Taxonomía</text>
+  <rect x="230" y="224" width="58.8" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="296.8" y="236" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1</text>
+  <text x="217" y="271" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Core y moderación</text>
+  <rect x="230" y="257" width="294" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="532" y="269" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">5</text>
+  <text x="217" y="304" font-size="17" font-weight="600" text-anchor="end" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Integraciones</text>
+  <rect x="230" y="290" width="58.8" height="14" rx="3" fill="var(--blue)" stroke="none" stroke-width="1"/>
+  <text x="296.8" y="302" font-size="14" font-weight="600" text-anchor="start" fill="var(--blue)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1</text>
+  <rect x="13" y="348" width="890" height="1" rx="0" fill="var(--border)" stroke="none" stroke-width="1"/>
+  <text x="13" y="370" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">36 operaciones sobre 33 rutas de negocio. Recuento por operationId.</text>
+</svg>

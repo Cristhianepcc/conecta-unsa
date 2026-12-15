@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="236" viewBox="0 0 916 236" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Eliminar el ciclo de dependencias</title>
+  <desc id="descripcion">Antes Convocatorias y Matching se importaban mutuamente. Ahora el detalle REST usa C11 y C14; Matching depende de Convocatorias mediante C09. Historia a6636ea, API y contratos vigentes.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 916 236"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 916 236"/>
+  <defs>
+    <marker id="f-blue" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--blue)"/></marker>
+    <marker id="f-teal" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--teal)"/></marker>
+    <marker id="f-red" viewBox="0 0 8 8" markerWidth="6.5" markerHeight="6.5" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1l6 3-6 3Z" fill="var(--red)"/></marker>
+  </defs>
+  <rect x="12" y="12" width="436" height="212" rx="9" fill="none" stroke="var(--red-line)" stroke-width="1"/>
+  <text x="25" y="35" font-size="15" font-weight="600" text-anchor="start" fill="var(--red)">Antes · vistas y modelos</text>
+  <rect x="468" y="12" width="436" height="212" rx="9" fill="none" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="481" y="35" font-size="15" font-weight="600" text-anchor="start" fill="var(--teal)">Ahora · REST y contratos</text>
+  <rect x="26" y="88" width="153" height="40" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="102.5" y="113" font-size="16" font-weight="600" text-anchor="middle" fill="var(--gray)">Convocatorias</text>
+  <rect x="278" y="88" width="155" height="40" rx="6" fill="var(--gray-soft)" stroke="var(--gray-line)" stroke-width="1"/>
+  <text x="355.5" y="113" font-size="16" font-weight="600" text-anchor="middle" fill="var(--gray)">Matching</text>
+  <rect x="482" y="129" width="150" height="40" rx="6" fill="var(--green-soft)" stroke="var(--green-line)" stroke-width="1"/>
+  <text x="557" y="154" font-size="16" font-weight="600" text-anchor="middle" fill="var(--green)">Convocatorias</text>
+  <rect x="738" y="129" width="150" height="40" rx="6" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="1"/>
+  <text x="813" y="154" font-size="16" font-weight="600" text-anchor="middle" fill="var(--teal)">Matching</text>
+  <rect x="602" y="52" width="153" height="40" rx="6" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="1"/>
+  <text x="678.5" y="77" font-size="16" font-weight="600" text-anchor="middle" fill="var(--blue)">Detalle REST</text>
+  <path d="M179 108 H277" fill="none" stroke="var(--red)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-red)"/>
+  <rect x="194.97" y="85" width="70.06" height="18" rx="4" fill="var(--red-soft)" stroke="var(--red-line)" stroke-width="0.75"/>
+  <text x="230" y="98" font-size="13" font-weight="600" text-anchor="middle" fill="var(--red)">puntaje</text>
+  <path d="M356 128 V162 Q356 173 346 173 H113 Q102 173 102 162 V129" fill="none" stroke="var(--red)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-red)"/>
+  <rect x="179.3" y="159" width="101.41" height="18" rx="4" fill="var(--red-soft)" stroke="var(--red-line)" stroke-width="0.75"/>
+  <text x="230" y="172" font-size="13" font-weight="600" text-anchor="middle" fill="var(--red)">import ORM</text>
+  <path d="M644 92 V108 H557 V128" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-blue)"/>
+  <rect x="579.26" y="92" width="37.48" height="18" rx="4" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="0.75"/>
+  <text x="598" y="105" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)" class="code">C11</text>
+  <path d="M713 92 V108 H813 V128" fill="none" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-blue)"/>
+  <rect x="746.26" y="92" width="37.48" height="18" rx="4" fill="var(--blue-soft)" stroke="var(--blue-line)" stroke-width="0.75"/>
+  <text x="765" y="105" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)" class="code">C14</text>
+  <path d="M738 149 H633" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f-teal)"/>
+  <rect x="666.26" y="129" width="37.48" height="18" rx="4" fill="var(--teal-soft)" stroke="var(--teal-line)" stroke-width="0.75"/>
+  <text x="685" y="142" font-size="13" font-weight="600" text-anchor="middle" fill="var(--teal)" class="code">C09</text>
+  <text x="28" y="205" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Dependencias recíprocas entre aplicaciones.</text>
+  <text x="484" y="205" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Matching consume una proyección de Convocatorias.</text>
+</svg>

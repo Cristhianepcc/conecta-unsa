@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="389" viewBox="0 0 960 389" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">UML · Convocatorias</title>
+  <desc id="descripcion">La convocatoria posee sus carreras objetivo e interacciones. Empresa y carrera se referencian por ID. Composición y relaciones conservadas del diagrama original.</desc>
+  <style>
+    :root { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; } }
+    :root:has(#gh-light-mode-only:target) { --paper:#ffffff;--panel:#f6f8fa;--fg:#202833;--muted:#4d5969;--border:#d4dce5;--edge:#65758a;--blue:#1554a3;--blue-soft:#f3f7fc;--blue-line:#b9cbe4;--teal:#08675f;--teal-soft:#f1f8f6;--teal-line:#b9d7d0;--green:#25603a;--green-soft:#f2f8f2;--green-line:#bdd5c3;--gray:#46566a;--gray-soft:#f6f8fa;--gray-line:#d4dce5;--purple:#653e98;--purple-soft:#f7f4fc;--purple-line:#d6c8eb;--wine:#822445;--wine-soft:#fbf4f7;--wine-line:#e1c1ce;--red:#912f34;--red-soft:#fcf4f4;--red-line:#e9c2c3;--amber:#78501c;--amber-soft:#fbf7ed;--amber-line:#dacba9; }
+    :root:has(#gh-dark-mode-only:target) { --paper:#0d1117;--panel:#151b23;--fg:#e9edf2;--muted:#a4b2c1;--border:#333e4c;--edge:#8292a6;--blue:#98bff7;--blue-soft:#151f30;--blue-line:#384e6d;--teal:#91d4c8;--teal-soft:#122521;--teal-line:#36534e;--green:#9bd7ac;--green-soft:#17261e;--green-line:#405a48;--gray:#bac6d4;--gray-soft:#151b23;--gray-line:#333e4c;--purple:#c6b0ef;--purple-soft:#221b31;--purple-line:#514365;--wine:#e6a8bf;--wine-soft:#281b25;--wine-line:#65404f;--red:#f2a8a8;--red-soft:#2b1c20;--red-line:#644147;--amber:#e6c992;--amber-soft:#282215;--amber-line:#594b34; }
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <view id="gh-light-mode-only" viewBox="0 0 960 389"/>
+  <view id="gh-dark-mode-only" viewBox="0 0 960 389"/>
+  <g transform="translate(0 -130)">
+  <rect x="365" y="142" width="228" height="142" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="366" y="143" width="226" height="46" rx="4" fill="var(--green-soft)" stroke="none" stroke-width="1.5" />
+  <text x="479" y="155" font-size="12" font-weight="400" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«raíz»</text>
+  <text x="479" y="177" font-size="18" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">Convocatoria</text>
+  <text x="376" y="209" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">id</text>
+  <text x="376" y="231" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">empresa_id</text>
+  <text x="376" y="253" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">estado</text>
+  <text x="376" y="275" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">fecha_limite</text>
+  <rect x="37" y="350" width="270" height="122" rx="6" fill="var(--panel)" stroke="var(--green-line)" stroke-width="1" />
+  <rect x="38" y="351" width="268" height="46" rx="4" fill="var(--green-soft)" stroke="none" stroke-width="1.5" />
+  <text x="172" y="363" font-size="12" font-weight="400" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«entidad»</text>
+  <text x="172" y="385" font-size="18" font-weight="600" text-anchor="middle" fill="var(--green)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">CarreraObjetivo</text>
+  <text x="48" y="417" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">convocatoria: FK</text>
+  <text x="48" y="439" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">carrera_id</text>
+  <rect x="654" y="350" width="269" height="122" rx="6" fill="var(--panel)" stroke="var(--teal-line)" stroke-width="1" />
+  <rect x="655" y="351" width="267" height="46" rx="4" fill="var(--teal-soft)" stroke="none" stroke-width="1.5" />
+  <text x="788.5" y="363" font-size="12" font-weight="400" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">«entidad»</text>
+  <text x="788.5" y="385" font-size="18" font-weight="600" text-anchor="middle" fill="var(--teal)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">InteraccionConvocatoria</text>
+  <text x="665" y="417" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">convocatoria: FK</text>
+  <text x="665" y="439" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">usuario: FK</text>
+  <text x="665" y="461" font-size="15" font-weight="400" text-anchor="start" fill="var(--muted)" class="code" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">tipo</text>
+  <polyline points="365,224 177,224 177,350" fill="none" stroke="var(--green)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="593,224 786,224 786,350" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M365 224l-10 -6-10 6 10 6z" fill="var(--green)" />
+  <text x="319" y="213" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1</text>
+  <text x="190" y="333" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">0..*</text>
+  <text x="620" y="213" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">1</text>
+  <text x="800" y="333" font-size="16" font-weight="600" text-anchor="start" fill="var(--fg)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">0..*</text>
+  <text x="28" y="505" font-size="16" font-weight="400" text-anchor="start" fill="var(--muted)" paint-order="stroke" stroke="var(--paper)" stroke-width="1.35" stroke-linejoin="round">La interacción es única por usuario, convocatoria y tipo.</text>
+  </g>
+</svg>
